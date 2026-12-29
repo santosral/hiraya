@@ -26,3 +26,15 @@ func test_travel_turns_the_way_it_goes() -> void:
 	assert_true(villager.flip_h)
 	villager.travel(Vector3(-5, 0, 0), 1.0)
 	assert_false(villager.flip_h)
+
+
+func test_acting_once_returns_to_idle_but_acting_does_not() -> void:
+	var magellan: SpriteActor = SpriteActor.create("magellan")
+	add_child_autofree(magellan)
+	magellan.act_once(&"attack")
+	await wait_for_signal(magellan.animation_finished, 5.0)
+	assert_eq(magellan.animation, &"idle")
+	magellan.act_once(&"attack")
+	magellan.act(&"kneel")
+	await wait_for_signal(magellan.animation_finished, 5.0)
+	assert_eq(magellan.animation, &"kneel")

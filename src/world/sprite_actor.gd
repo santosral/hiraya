@@ -10,6 +10,8 @@ static var _cache: Dictionary[String, SpriteFrames] = {}
 var _flash: Tween
 var _travel: Tween
 var _faces: float = -1.0
+## The animation that returns to idling when it ends.
+var _once: StringName
 
 
 static func create(sprite: String, size_factor: float = 1.0) -> SpriteActor:
@@ -35,16 +37,23 @@ static func portrait(sprite: String) -> Texture2D:
 
 ## An attack starts over when it is repeated. A loop such as walking goes on without a hitch.
 func act(animation_name: StringName) -> void:
+	_once = &""
 	if animation == animation_name and not sprite_frames.get_animation_loop(animation_name):
 		stop()
 	play(animation_name)
 
 
 ## Plays an animation once, then goes back to idling.
+## Uses a signal, because Godot leaks what a paused `await` holds when its node is freed.
 func act_once(animation_name: StringName) -> void:
 	act(animation_name)
-	await animation_finished
-	if animation == animation_name:
+	_once = animation_name
+	if not animation_finished.is_connected(_rest):
+		animation_finished.connect(_rest, CONNECT_ONE_SHOT)
+
+
+func _rest() -> void:
+	if animation == _once:
 		play(&"idle")
 
 
