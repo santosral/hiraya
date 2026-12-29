@@ -16,7 +16,8 @@ This is not history. The real Ferdinand Magellan died at Mactan in 1521, fightin
   - Wears a red *baro*, a woven *tapis* with diamond bands, a *kamagi* gold chain, bangles and anklets, and goes barefoot.
   - Carries a carved hardwood staff with a white moonstone. It throws balls of white fire.
 - **Langit** ("sky"), the white dragon that guards the islands. Pearl scales, golden horns and wings like dawn clouds. Answers only a babaylan.
-- **Magellan**, the Dark Knight. The sea took him, and something in it gave him back. Black armor, a torn crimson cape, a full beard, and a long sword at his waist that cuts with darkness.
+- **Magellan**, the Dark Knight. The sea took him, and something in it gave him back. Black armor, a torn crimson cape and long hair bleached ash-grey by the sea.
+  - Carries a black greatsword at his waist, forged from the anchor of the ship he drowned with. A violet rift runs down its blade, and it cuts with darkness.
 - **Raja Alon** ("wave"), ruler of Tondo. Calm in danger. Gold headcloth, gold chains and a red cape.
 - **Warriors of Tondo**: *bahag*, *putong* headcloth and tattoos earned in battle. They fight with the *kampilan* (a long blade) or the bow.
 - **Knights of the Armada**: morion helmets and steel breastplates lit by ember cores. They fight with a sword or a machina musket.
