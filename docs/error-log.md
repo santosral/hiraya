@@ -8,6 +8,20 @@ Failures worth learning from, newest first. Raw failures are in `artifacts/error
 - **guarded:** a check, pin or hook now prevents or catches it
 - **documented:** written down, because a guard is not worth it
 
+## 2026-12-30: Freed nodes leak what a paused `await` holds
+
+- **Error:** `16 resources still in use at exit`
+- **Cause:** Godot 4.6.3 does not release the local variables of a coroutine when its node is freed first. A five-line project shows the same.
+- **Fix:** the game never leaves a battle midway, and tests let each battle finish (`tests/support/battle_driver.gd`).
+- **Status:** guarded, `verify` fails on any leaked object
+
+## 2026-12-30: Gamepad could not confirm or cancel
+
+- **Error:** A and B did nothing in menus
+- **Cause:** Godot's default `ui_accept` and `ui_cancel` have keyboard keys only.
+- **Fix:** added both buttons in `project.godot`.
+- **Status:** guarded by `tests/scene/test_main.gd`
+
 ## 2026-12-30: Kokoro crashed on import
 
 - **Error:** `module 'torch.jit' has no attribute 'script'`
