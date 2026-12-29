@@ -1,0 +1,490 @@
+{
+ "amihan": {
+  "size": [
+   112,
+   112
+  ],
+  "unit": 0.021875000000000002,
+  "origin": [
+   0,
+   47.09
+  ],
+  "animations": {
+   "idle": {
+    "frames": 6,
+    "loop": true
+   },
+   "walk": {
+    "frames": 8,
+    "loop": true
+   },
+   "cast": {
+    "frames": 6,
+    "loop": false
+   },
+   "hurt": {
+    "frames": 2,
+    "loop": false
+   },
+   "fall": {
+    "frames": 4,
+    "loop": false
+   },
+   "attack": {
+    "frames": 6,
+    "loop": false
+   }
+  }
+ },
+ "portrait_amihan": {
+  "size": [
+   48,
+   48
+  ],
+  "unit": 0.015,
+  "origin": [
+   -1.33,
+   84.67
+  ],
+  "animations": {
+   "face": {
+    "frames": 1,
+    "loop": false
+   }
+  }
+ },
+ "cloud_0": {
+  "size": [
+   176,
+   80
+  ],
+  "unit": 0.0375,
+  "origin": [
+   0,
+   22.67
+  ],
+  "animations": {
+   "drift": {
+    "frames": 1,
+    "loop": false
+   }
+  }
+ },
+ "cloud_1": {
+  "size": [
+   176,
+   80
+  ],
+  "unit": 0.0375,
+  "origin": [
+   0,
+   22.67
+  ],
+  "animations": {
+   "drift": {
+    "frames": 1,
+    "loop": false
+   }
+  }
+ },
+ "cloud_2": {
+  "size": [
+   176,
+   80
+  ],
+  "unit": 0.0375,
+  "origin": [
+   0,
+   22.67
+  ],
+  "animations": {
+   "drift": {
+    "frames": 1,
+    "loop": false
+   }
+  }
+ },
+ "warrior": {
+  "size": [
+   112,
+   112
+  ],
+  "unit": 0.021875000000000002,
+  "origin": [
+   0,
+   47.09
+  ],
+  "animations": {
+   "idle": {
+    "frames": 6,
+    "loop": true
+   },
+   "run": {
+    "frames": 8,
+    "loop": true
+   },
+   "cheer": {
+    "frames": 6,
+    "loop": true
+   },
+   "attack": {
+    "frames": 6,
+    "loop": false
+   },
+   "fall": {
+    "frames": 5,
+    "loop": false
+   }
+  }
+ },
+ "archer": {
+  "size": [
+   112,
+   112
+  ],
+  "unit": 0.021875000000000002,
+  "origin": [
+   0,
+   47.09
+  ],
+  "animations": {
+   "idle": {
+    "frames": 6,
+    "loop": true
+   },
+   "run": {
+    "frames": 8,
+    "loop": true
+   },
+   "attack": {
+    "frames": 6,
+    "loop": false
+   },
+   "fall": {
+    "frames": 5,
+    "loop": false
+   }
+  }
+ },
+ "villager_a": {
+  "size": [
+   112,
+   112
+  ],
+  "unit": 0.021875000000000002,
+  "origin": [
+   0,
+   47.09
+  ],
+  "animations": {
+   "idle": {
+    "frames": 6,
+    "loop": true
+   },
+   "run": {
+    "frames": 8,
+    "loop": true
+   }
+  }
+ },
+ "villager_b": {
+  "size": [
+   112,
+   112
+  ],
+  "unit": 0.021875000000000002,
+  "origin": [
+   0,
+   47.09
+  ],
+  "animations": {
+   "idle": {
+    "frames": 6,
+    "loop": true
+   },
+   "run": {
+    "frames": 8,
+    "loop": true
+   }
+  }
+ },
+ "villager_c": {
+  "size": [
+   112,
+   112
+  ],
+  "unit": 0.021875000000000002,
+  "origin": [
+   0,
+   47.09
+  ],
+  "animations": {
+   "idle": {
+    "frames": 6,
+    "loop": true
+   },
+   "run": {
+    "frames": 8,
+    "loop": true
+   }
+  }
+ },
+ "raja": {
+  "size": [
+   112,
+   112
+  ],
+  "unit": 0.021875000000000002,
+  "origin": [
+   0,
+   47.09
+  ],
+  "animations": {
+   "idle": {
+    "frames": 6,
+    "loop": true
+   },
+   "cheer": {
+    "frames": 6,
+    "loop": true
+   }
+  }
+ },
+ "knight_sword": {
+  "size": [
+   112,
+   112
+  ],
+  "unit": 0.021875000000000002,
+  "origin": [
+   0,
+   47.09
+  ],
+  "animations": {
+   "idle": {
+    "frames": 6,
+    "loop": true
+   },
+   "walk": {
+    "frames": 8,
+    "loop": true
+   },
+   "run": {
+    "frames": 8,
+    "loop": true
+   },
+   "attack": {
+    "frames": 6,
+    "loop": false
+   },
+   "fall": {
+    "frames": 5,
+    "loop": false
+   }
+  }
+ },
+ "knight_gun": {
+  "size": [
+   112,
+   112
+  ],
+  "unit": 0.021875000000000002,
+  "origin": [
+   0,
+   47.09
+  ],
+  "animations": {
+   "idle": {
+    "frames": 6,
+    "loop": true
+   },
+   "walk": {
+    "frames": 8,
+    "loop": true
+   },
+   "run": {
+    "frames": 8,
+    "loop": true
+   },
+   "attack": {
+    "frames": 4,
+    "loop": false
+   },
+   "fall": {
+    "frames": 5,
+    "loop": false
+   }
+  }
+ },
+ "magellan": {
+  "size": [
+   176,
+   144
+  ],
+  "unit": 0.021875,
+  "origin": [
+   0,
+   63.09
+  ],
+  "animations": {
+   "wait": {
+    "frames": 6,
+    "loop": true
+   },
+   "stride": {
+    "frames": 8,
+    "loop": true
+   },
+   "draw": {
+    "frames": 6,
+    "loop": false
+   },
+   "idle": {
+    "frames": 6,
+    "loop": true
+   },
+   "walk": {
+    "frames": 8,
+    "loop": true
+   },
+   "attack": {
+    "frames": 6,
+    "loop": false
+   },
+   "cast": {
+    "frames": 8,
+    "loop": true
+   },
+   "hurt": {
+    "frames": 2,
+    "loop": false
+   },
+   "kneel": {
+    "frames": 4,
+    "loop": false
+   }
+  }
+ },
+ "portrait_magellan": {
+  "size": [
+   48,
+   48
+  ],
+  "unit": 0.015833333333333335,
+  "origin": [
+   1.26,
+   81.47
+  ],
+  "animations": {
+   "face": {
+    "frames": 1,
+    "loop": false
+   }
+  }
+ },
+ "langit_ride": {
+  "size": [
+   304,
+   288
+  ],
+  "unit": 0.03194444444444444,
+  "origin": [
+   21.91,
+   21.91
+  ],
+  "animations": {
+   "fly": {
+    "frames": 10,
+    "loop": true
+   },
+   "breathe": {
+    "frames": 10,
+    "loop": true
+   }
+  }
+ },
+ "langit_hover": {
+  "size": [
+   304,
+   304
+  ],
+  "unit": 0.03026315789473684,
+  "origin": [
+   18.17,
+   24.78
+  ],
+  "animations": {
+   "fly": {
+    "frames": 10,
+    "loop": true
+   },
+   "breathe": {
+    "frames": 10,
+    "loop": true
+   },
+   "hurt": {
+    "frames": 2,
+    "loop": false
+   }
+  }
+ },
+ "langit": {
+  "size": [
+   264,
+   200
+  ],
+  "unit": 0.032,
+  "origin": [
+   21.87,
+   23.44
+  ],
+  "animations": {
+   "idle": {
+    "frames": 8,
+    "loop": true
+   },
+   "down": {
+    "frames": 4,
+    "loop": false
+   }
+  }
+ },
+ "galleon": {
+  "size": [
+   352,
+   224
+  ],
+  "unit": 0.03125,
+  "origin": [
+   12.8,
+   75.2
+  ],
+  "animations": {
+   "sail": {
+    "frames": 4,
+    "loop": true
+   },
+   "ruin": {
+    "frames": 4,
+    "loop": true
+   }
+  }
+ },
+ "palm": {
+  "size": [
+   176,
+   208
+  ],
+  "unit": 0.03173076923076923,
+  "origin": [
+   28.36,
+   92.97
+  ],
+  "animations": {
+   "sway": {
+    "frames": 6,
+    "loop": true
+   }
+  }
+ }
+}
