@@ -8,6 +8,8 @@ uniform float yaw = 0.0;
 uniform float pitch = 0.12;
 uniform vec3 light = vec3(-0.55, 0.75, 0.6);
 uniform float hurt = 0.0;
+// Lifts the dark tones, for things that light shines through.
+uniform float softness = 0.0;
 
 const int TONES = 6;
 
@@ -96,5 +98,6 @@ vec4 draw(vec2 uv) {
 	float facing = 1.0 - abs(dot(n, dir));
 	float rim = pow(facing, 3.0) * max(n.y, 0.0) * 0.35;
 	float value = (0.12 + 0.95 * lit) * mix(0.45, 1.0, occlusion(p, n)) + rim;
+	value = mix(value, 0.62 + 0.3 * value, softness);
 	return vec4(tone(base, band(value, uv * target_size)), 1.0);
 }
