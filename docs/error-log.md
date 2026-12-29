@@ -8,6 +8,13 @@ Failures worth learning from, newest first. Raw failures are in `artifacts/error
 - **guarded:** a check, pin or hook now prevents or catches it
 - **documented:** written down, because a guard is not worth it
 
+## 2026-12-30: Resources still in use after quitting
+
+- **Error:** `9 resources still in use at exit`, in some runs only
+- **Cause:** the audio thread still held the music when the game quit in the middle of a song.
+- **Fix:** every way out goes through `Main.quit()`, which silences the audio first and waits a moment.
+- **Status:** guarded, `tools/playtest.py` fails on any error the game prints
+
 ## 2026-12-30: Freed nodes leak what a paused `await` holds
 
 - **Error:** `16 resources still in use at exit`
