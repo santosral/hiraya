@@ -3,6 +3,7 @@ extends Act
 
 const HOVER: Vector3 = Vector3(7.0, 2.4, -2.4)
 const MOUTH: Vector3 = Vector3(-1.73, 1.15, 0.3)
+const SLASH_EVERY: float = 0.42
 ## Where each great slash starts beside Magellan, and its tilt.
 const SLASHES: Array[Vector3] = [
 	Vector3(0.6, 2.8, 0.3),
@@ -40,7 +41,8 @@ func schedule(start: float) -> float:
 	next = say(next + 0.3, "ending_shadow")
 	cut(next - 0.3, Vector3(0.8, 2.8, 17.0), Vector3(1.6, 2.5, 0.0), 38.0)
 	for index: int in SLASHES.size():
-		cue(next + index * 0.42, _great_slash.bind(index))
+		cue(next + index * SLASH_EVERY, _swing)
+		cue(next + index * SLASH_EVERY + 0.25, _great_slash.bind(index))
 	cue(next + 1.3, _hurt_langit)
 	cue(next + 2.3, _fell_both)
 	next += 4.6
@@ -148,9 +150,13 @@ func _gather_darkness() -> void:
 		)
 
 
+## Fast enough to finish the cut before the next one.
+func _swing() -> void:
+	cast.magellan.act(&"attack", 1.5)
+
+
 func _great_slash(index: int) -> void:
 	var shape: Vector3 = SLASHES[index]
-	cast.magellan.act(&"attack")
 	Audio.play_sfx("dark_slash", 3.0, 0.75 + 0.06 * index)
 	var from: Vector3 = cast.magellan.position + Vector3(shape.x, shape.y, 0.5)
 	Magic.slash(self, from, Vector3(13.0, shape.y + 0.8, 0.5), 2.7, 0.9, shape.z)

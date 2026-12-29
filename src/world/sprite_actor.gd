@@ -36,11 +36,11 @@ static func portrait(sprite: String) -> Texture2D:
 
 
 ## An attack starts over when it is repeated. A loop such as walking goes on without a hitch.
-func act(animation_name: StringName) -> void:
+func act(animation_name: StringName, speed: float = 1.0) -> void:
 	_once = &""
 	if animation == animation_name and not sprite_frames.get_animation_loop(animation_name):
 		stop()
-	play(animation_name)
+	play(animation_name, speed)
 
 
 ## Plays an animation once, then goes back to idling.

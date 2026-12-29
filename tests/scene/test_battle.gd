@@ -72,6 +72,23 @@ func test_the_summon_scene_can_be_skipped_and_still_hits() -> void:
 	assert_almost_eq(_camera.position, BattleMoves.CAMERA_FROM, Vector3.ONE * 1.2)
 
 
+func test_every_great_slash_has_a_full_swing() -> void:
+	await _menu_opened()
+	var magellan: SpriteActor = _battle.find_child("Magellan", true, false)
+	var cuts: Array[int] = [0]
+	magellan.frame_changed.connect(
+		func() -> void: cuts[0] += int(magellan.animation == &"attack" and magellan.frame == 5)
+	)
+	var ultimate: BattleAction = load("res://data/actions/eclipse.tres")
+	_battle.state.combatants[1].data = _battle.state.combatants[1].data.duplicate()
+	var only: Array[BattleAction] = [ultimate]
+	_battle.state.combatants[1].data.actions = only
+	Engine.time_scale = 3.0
+	_press_button("Attack")
+	await wait_until(func() -> bool: return _hp(0) < _max_hp(0), 30.0)
+	assert_eq(cuts[0], BattleMoves.GREAT_SLASHES.size())
+
+
 func test_summon_is_disabled_without_enough_mp() -> void:
 	_battle.state.combatants[0].mp = 0
 	await _menu_opened()

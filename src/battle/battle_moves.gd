@@ -128,13 +128,15 @@ func _play_eclipse(actor: Combatant, action: BattleAction, target: Combatant) ->
 	await _wait(0.35)
 	var to: Vector3 = _cast.body_of(target.data.id)
 	for shape: Vector3 in GREAT_SLASHES:
-		magellan.act(&"attack")
+		# Fast enough to finish the cut before the next one. The slash leaves on the downswing.
+		magellan.act(&"attack", 1.8)
+		await _wait(0.2)
 		Audio.play_sfx("dark_slash", 2.0, 0.85 + 0.1 * absf(shape.z))
 		var from: Vector3 = magellan.position + Vector3(shape.x + 1.0, shape.y, 0.4)
 		var past: Vector3 = to + (to - from).normalized() * 3.0
 		Magic.slash(self, from, past, 1.7, 0.55, shape.z)
 		_camera.shake(0.6)
-		await _wait(0.36)
+		await _wait(0.2)
 		Effects.dark_burst(self, to, 1.0)
 		_cast.actor_for(target.data.id).flash(HURT)
 	aura.emitting = false
