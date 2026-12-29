@@ -25,6 +25,11 @@ EFFECTS = {
 }
 
 
+def save_stamps(file: Path, stamps: dict[str, str], lines: dict) -> None:
+    kept = {key: stamps[key] for key in lines if key in stamps}
+    file.write_text(json.dumps(kept, indent=2) + "\n", newline="\n")
+
+
 def main() -> None:
     lines = json.loads((FOLDER / "lines.json").read_text(encoding="utf-8"))
     stamps_file = FOLDER / "stamps.json"
@@ -51,9 +56,11 @@ def main() -> None:
             check=True,
         )
         raw.unlink()
+        # Saved after each line, so an interrupted run never leaves a wrong stamp.
         stamps[line_id] = stamp
+        save_stamps(stamps_file, stamps, lines)
         print(f"made {target.name}")
-    stamps_file.write_text(json.dumps({key: stamps[key] for key in lines}, indent=2) + "\n", newline="\n")
+    save_stamps(stamps_file, stamps, lines)
 
 
 if __name__ == "__main__":
