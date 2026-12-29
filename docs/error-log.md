@@ -8,6 +8,20 @@ Failures worth learning from, newest first. Raw failures are in `artifacts/error
 - **guarded:** a check, pin or hook now prevents or catches it
 - **documented:** written down, because a guard is not worth it
 
+## 2026-12-30: Skipping a scene left it half done
+
+- **Error:** skipping the ending showed "Fin" over an unfinished fight, and skipping the summon put the damage number off screen
+- **Cause:** both skips stopped the clock but left the camera and running tweens where they were.
+- **Fix:** a skipped film jumps to its last act, and `CameraRig.cut` moves the camera at once.
+- **Status:** guarded by `test_main.gd` and `test_battle.gd`, which skip in the middle
+
+## 2026-12-30: Repeated attacks did not swing
+
+- **Error:** Magellan stood still during some of his great slashes
+- **Cause:** `AnimatedSprite3D.play()` does nothing while the same animation is still playing.
+- **Fix:** `SpriteActor.act()` restarts animations that do not loop.
+- **Status:** guarded by `test_sprite_actor.gd`
+
 ## 2026-12-30: Voice tool called a function that did not exist
 
 - **Error:** `make_voices.py` called `save_stamps`, which was never defined
