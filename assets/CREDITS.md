@@ -9,10 +9,13 @@
 - `music/sky_battle.ogg`: [A Legend Will Rise](https://opengameart.org/content/a-legend-will-rise-orchestral) by CodeManu
 - `music/dark.ogg`: [Dark Shrine (loop)](https://opengameart.org/content/dark-shrine-loop) by yd and qubodup
 - `music/battle.ogg`: [Boss Battle Music](https://opengameart.org/content/boss-battle-music) by Juhani Junkala (SubspaceAudio)
+- `music/tondo.ogg`: [Krakatoa](https://opengameart.org/content/krakatoa) by Kistol (2DPIXX)
+- `music/war.ogg`: [Horde War Drums loop](https://opengameart.org/content/horde-war-drums-loop) by William Hector (kptemreu)
+- `music/fall.ogg`: [Emotional Piano](https://opengameart.org/content/emotional-piano-0) by Centurion_of_war (DraymaDev)
 - `music/victory.ogg`: [Hero's Reprise](https://opengameart.org/content/heros-reprise) by nene
 
 ## Sound effects
-`sfx/wind.ogg`, `sfx/fire.ogg`, `sfx/wing.wav` and `sfx/rift.wav` are synthesized. The rest are mixed from these packs, all CC0:
+`sfx/wind.ogg`, `sfx/fire.ogg`, `sfx/wing.wav` and `sfx/rift.wav` are synthesized, and so are the sounds made by `tools/make_sounds.py`: agong, war_drum, gunshot, clash, white_blast, white_ball, dark_slash and waves. The rest are mixed from these packs, all CC0:
 - [80 CC0 creature SFX](https://opengameart.org/content/80-cc0-creature-sfx), [80 CC0 creature SFX #2](https://opengameart.org/content/80-cc0-creture-sfx-2), [80 CC0 RPG SFX](https://opengameart.org/content/80-cc0-rpg-sfx) and [25 CC0 bang / firework SFX](https://opengameart.org/content/25-cc0-bang-firework-sfx) by rubberduck
 - [CC0 Deep Monster Roar](https://opengameart.org/content/cc0-deep-monster-roar) by trazzz123
 - [Explosions](https://opengameart.org/content/explosions-4) by EZduzziteh
