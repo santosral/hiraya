@@ -124,7 +124,8 @@ func _take_shot() -> void:
 func _stop(code: int, reason: String) -> void:
 	set_process(false)
 	for stage: Main.Stage in _frames:
-		var fps: float = _frames[stage] / maxf(_spent[stage], 0.001)
+		# The slowest frame has its own limit, so one hitch does not lower the average too.
+		var fps: float = (_frames[stage] - 1) / maxf(_spent[stage] - _slowest[stage], 0.001)
 		var worst: float = _slowest[stage] * 1000.0
 		print(
 			(
