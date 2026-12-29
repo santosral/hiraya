@@ -11,6 +11,10 @@ Characters are sculpted as 3D shapes in shaders, rendered on the GPU at four tim
 
 Add a sprite name as the last argument of the first two programs to rebuild only sprites whose name starts with it.
 
+## One base for every character
+
+`head.gdshaderinc` holds the face, eye and fringe, so all human characters look like one cast. A new character uses it and the camera numbers of `amihan` in `sprites.json` (mirror `yaw` when facing right), with the head's center at y = 1.30. Give them their own hair, costume, colors and accessories on top. Do not tune an eye for one character: change the base.
+
 ## Style
 
 Measured from store screenshots of *Final Fantasy Resonance* and *Octopath Traveler II*. Follow these proportions with original designs: never trace a sprite, or copy a character's hair, costume or colors.
