@@ -52,9 +52,7 @@ func schedule(start: float) -> float:
 	cue(next + 0.5, _walk_over)
 	next = say(next + 0.9, "ending_claim")
 	cue(next - 0.2, screen.cover.bind(Color.BLACK, 0.9))
-	cue(next + 1.0, _last_view)
-	next = say(next + 2.2, "tale_end")
-	return next + 1.2
+	return next + 1.0
 
 
 func build() -> void:
@@ -183,12 +181,3 @@ func _fell_both() -> void:
 
 func _walk_over() -> void:
 	cast.magellan.travel(Vector3(-0.6, 0.0, 2.0), 3.4, &"walk")
-
-
-## Tondo burns while the storyteller ends the tale. This view stays behind the closing words.
-func _last_view() -> void:
-	cast.hide()
-	_langit.hide()
-	screen.reveal(1.4)
-	camera.cut(Vector3(1.0, 6.0, 21.0), Vector3(5.0, 3.6, -8.0), 40.0)
-	camera.glide(Vector3(-2.0, 8.0, 25.0), Vector3(3.0, 5.6, -8.0), 40.0, 11.0)

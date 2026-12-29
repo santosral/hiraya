@@ -113,7 +113,7 @@ func _end_battle(won: bool) -> void:
 
 func _show_thanks() -> void:
 	_hint.vanish()
-	Audio.play_music("fall", 1.0)
+	cinematic.show_last_act()
 	_show_result("Fin", THANKS, [TO_TITLE, RETRY])
 
 

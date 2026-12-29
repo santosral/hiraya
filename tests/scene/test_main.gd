@@ -38,6 +38,13 @@ func test_winning_leads_to_the_ending_then_thanks_and_the_title() -> void:
 	await _reach(Main.Stage.TITLE)
 
 
+func test_skipping_the_ending_still_shows_tondo_burning() -> void:
+	_main._start_battle()
+	await _finish_battle(true)
+	assert_eq(_main.cinematic.current.get_script(), Cinematic.ENDING[-1])
+	assert_eq(_main.cinematic.find_children("Magellan", "", true, false).size(), 0)
+
+
 func test_a_lost_battle_can_be_fought_again() -> void:
 	_press("ui_accept")
 	await _reach(Main.Stage.CINEMATIC)
