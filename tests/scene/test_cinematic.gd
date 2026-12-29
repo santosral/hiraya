@@ -71,6 +71,15 @@ func test_skip_ends_it_once_and_silences_it() -> void:
 	assert_false(Audio.is_speaking())
 
 
+func test_a_cut_moves_the_camera_and_its_focus_at_once() -> void:
+	_camera.cut(Vector3(0, 0, 6), Vector3.ZERO)
+	var near: float = (_camera.attributes as CameraAttributesPractical).dof_blur_far_distance
+	_camera.cut(Vector3(0, 0, 19), Vector3.ZERO)
+	var far: float = (_camera.attributes as CameraAttributesPractical).dof_blur_far_distance
+	assert_eq(_camera.position, Vector3(0, 0, 19))
+	assert_gt(far, near)
+
+
 func _film(acts: Array[GDScript]) -> Cinematic:
 	var film: Cinematic = Cinematic.new(_camera, _screen, acts)
 	add_child_autofree(film)

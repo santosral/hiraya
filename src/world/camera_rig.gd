@@ -31,7 +31,6 @@ func _process(delta: float) -> void:
 		var y: float = _noise.get_noise_2d(0.0, _time * 24.0)
 		position += basis * Vector3(x, y, 0.0) * _shake
 		rotation.z += _noise.get_noise_2d(_time * 20.0, 50.0) * _shake * 0.03
-	_focus(_from.distance_to(_target))
 
 
 func cut(from: Vector3, target: Vector3, view: float = 34.0) -> void:
@@ -60,6 +59,7 @@ func shake(strength: float) -> void:
 func _aim() -> void:
 	position = _from
 	look_at(_target)
+	_focus(_from.distance_to(_target))
 
 
 ## Sharp around the subject and soft elsewhere, like a miniature.
