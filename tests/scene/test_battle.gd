@@ -60,6 +60,7 @@ func test_the_summon_scene_can_be_skipped_and_still_hits() -> void:
 	_press_button("Summon")
 	await wait_until(func() -> bool: return _find("SummonScene") != null, 5.0)
 	var scene: SummonScene = _find("SummonScene")
+	await wait_until(func() -> bool: return scene.timeline.time > 1.0, 5.0)
 	var skip: InputEventAction = InputEventAction.new()
 	skip.action = "skip"
 	skip.pressed = true
@@ -67,6 +68,8 @@ func test_the_summon_scene_can_be_skipped_and_still_hits() -> void:
 	await wait_until(func() -> bool: return _hp(1) < _max_hp(1), 3.0)
 	assert_lt(_hp(1), _max_hp(1))
 	assert_true(not is_instance_valid(scene) or scene.timeline.time < 2.0)
+	# The camera must be back already, or the damage number appears off screen.
+	assert_almost_eq(_camera.position, BattleMoves.CAMERA_FROM, Vector3.ONE * 1.2)
 
 
 func test_summon_is_disabled_without_enough_mp() -> void:

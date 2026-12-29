@@ -25,8 +25,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	_time += delta
 	_shake = maxf(_shake - SHAKE_FADE * delta * maxf(_shake, 0.15), 0.0)
-	position = _from
-	look_at(_target)
+	_aim()
 	if _shake > 0.0:
 		var x: float = _noise.get_noise_2d(_time * 24.0, 0.0)
 		var y: float = _noise.get_noise_2d(0.0, _time * 24.0)
@@ -41,6 +40,8 @@ func cut(from: Vector3, target: Vector3, view: float = 34.0) -> void:
 	_from = from
 	_target = target
 	fov = view
+	# At once, so that anything placed on screen this frame lands in the right spot.
+	_aim()
 
 
 func glide(from: Vector3, target: Vector3, view: float, time: float) -> void:
@@ -54,6 +55,11 @@ func glide(from: Vector3, target: Vector3, view: float, time: float) -> void:
 
 func shake(strength: float) -> void:
 	_shake = maxf(_shake, strength)
+
+
+func _aim() -> void:
+	position = _from
+	look_at(_target)
 
 
 ## Sharp around the subject and soft elsewhere, like a miniature.

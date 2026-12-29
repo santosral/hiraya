@@ -85,7 +85,7 @@ func _play_summon(actor: Combatant, action: BattleAction, target: Combatant) -> 
 	scene.queue_free()
 	_hud.show()
 	Magic.white_burst(self, _cast.body_of(target.data.id), 1.0)
-	home_camera(0.5)
+	_camera.cut(CAMERA_FROM, CAMERA_TARGET, CAMERA_VIEW)
 	_cast.amihan.act(&"idle")
 	_land_hits(_state.use(actor, action, target))
 	await _wait(1.0)
