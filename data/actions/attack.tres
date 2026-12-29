@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BattleAction" format=3]
+
+[ext_resource type="Script" path="res://src/battle/rules/battle_action.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"attack"
+display_name = "Attack"
+description = "Strike one enemy with the staff. Restores 6 MP."
+kind = 0
+power = 1.0
+mp_cost = 0
+mp_gain = 6
+hits_all = false
+weight = 1.0

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CombatantData" format=3]
+
+[ext_resource type="Script" path="res://src/battle/rules/combatant_data.gd" id="1"]
+[ext_resource type="Script" path="res://src/battle/rules/battle_action.gd" id="9"]
+[ext_resource type="Resource" path="res://data/actions/attack.tres" id="2"]
+[ext_resource type="Resource" path="res://data/actions/summon.tres" id="3"]
+
+[resource]
+script = ExtResource("1")
+id = &"amihan"
+display_name = "Amihan"
+is_hero = true
+max_hp = 420
+max_mp = 40
+attack = 14
+magic = 15
+defense = 11
+spirit = 12
+speed = 15
+actions = Array[ExtResource("9")]([ExtResource("2"), ExtResource("3")])
