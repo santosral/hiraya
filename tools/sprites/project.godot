@@ -1,0 +1,13 @@
+; Offline sprite renderer. Not part of the game: it has its own project file so the game ignores it.
+config_version=5
+
+[application]
+
+config/name="Hiraya sprite renderer"
+config/features=PackedStringArray("4.6", "Forward Plus")
+run/main_scene="res://render.tscn"
+
+[display]
+
+window/size/viewport_width=320
+window/size/viewport_height=180
