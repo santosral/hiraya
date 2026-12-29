@@ -9,6 +9,7 @@
    0,
    47.09
   ],
+  "faces": -1,
   "animations": {
    "idle": {
     "frames": 6,
@@ -46,6 +47,7 @@
    -1.33,
    84.67
   ],
+  "faces": -1,
   "animations": {
    "face": {
     "frames": 1,
@@ -63,6 +65,7 @@
    0,
    22.67
   ],
+  "faces": -1,
   "animations": {
    "drift": {
     "frames": 1,
@@ -80,6 +83,7 @@
    0,
    22.67
   ],
+  "faces": -1,
   "animations": {
    "drift": {
     "frames": 1,
@@ -97,6 +101,7 @@
    0,
    22.67
   ],
+  "faces": -1,
   "animations": {
    "drift": {
     "frames": 1,
@@ -114,6 +119,7 @@
    0,
    47.09
   ],
+  "faces": -1,
   "animations": {
    "idle": {
     "frames": 6,
@@ -147,6 +153,7 @@
    0,
    47.09
   ],
+  "faces": -1,
   "animations": {
    "idle": {
     "frames": 6,
@@ -176,7 +183,12 @@
    0,
    47.09
   ],
+  "faces": -1,
   "animations": {
+   "walk": {
+    "frames": 8,
+    "loop": true
+   },
    "idle": {
     "frames": 6,
     "loop": true
@@ -197,7 +209,12 @@
    0,
    47.09
   ],
+  "faces": -1,
   "animations": {
+   "walk": {
+    "frames": 8,
+    "loop": true
+   },
    "idle": {
     "frames": 6,
     "loop": true
@@ -218,7 +235,12 @@
    0,
    47.09
   ],
+  "faces": -1,
   "animations": {
+   "walk": {
+    "frames": 8,
+    "loop": true
+   },
    "idle": {
     "frames": 6,
     "loop": true
@@ -239,7 +261,12 @@
    0,
    47.09
   ],
+  "faces": -1,
   "animations": {
+   "walk": {
+    "frames": 8,
+    "loop": true
+   },
    "idle": {
     "frames": 6,
     "loop": true
@@ -260,6 +287,7 @@
    0,
    47.09
   ],
+  "faces": 1,
   "animations": {
    "idle": {
     "frames": 6,
@@ -293,6 +321,7 @@
    0,
    47.09
   ],
+  "faces": 1,
   "animations": {
    "idle": {
     "frames": 6,
@@ -326,6 +355,7 @@
    0,
    63.09
   ],
+  "faces": 1,
   "animations": {
    "wait": {
     "frames": 6,
@@ -375,6 +405,7 @@
    1.26,
    81.47
   ],
+  "faces": 1,
   "animations": {
    "face": {
     "frames": 1,
@@ -392,6 +423,7 @@
    21.91,
    21.91
   ],
+  "faces": -1,
   "animations": {
    "fly": {
     "frames": 10,
@@ -405,14 +437,15 @@
  },
  "langit_hover": {
   "size": [
-   304,
+   352,
    304
   ],
   "unit": 0.03026315789473684,
   "origin": [
-   18.17,
+   11.57,
    24.78
   ],
+  "faces": -1,
   "animations": {
    "fly": {
     "frames": 10,
@@ -438,6 +471,7 @@
    21.87,
    23.44
   ],
+  "faces": -1,
   "animations": {
    "idle": {
     "frames": 8,
@@ -459,6 +493,7 @@
    12.8,
    75.2
   ],
+  "faces": 1,
   "animations": {
    "sail": {
     "frames": 4,
@@ -466,6 +501,24 @@
    },
    "ruin": {
     "frames": 4,
+    "loop": true
+   }
+  }
+ },
+ "bangka": {
+  "size": [
+   208,
+   104
+  ],
+  "unit": 0.03076923076923077,
+  "origin": [
+   0,
+   37.37
+  ],
+  "faces": -1,
+  "animations": {
+   "idle": {
+    "frames": 1,
     "loop": true
    }
   }
@@ -480,6 +533,7 @@
    28.36,
    92.97
   ],
+  "faces": -1,
   "animations": {
    "sway": {
     "frames": 6,

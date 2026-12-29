@@ -8,6 +8,8 @@ const FPS: float = 10.0
 static var _cache: Dictionary[String, SpriteFrames] = {}
 
 var _flash: Tween
+var _travel: Tween
+var _faces: float = -1.0
 
 
 static func create(sprite: String, size_factor: float = 1.0) -> SpriteActor:
@@ -17,10 +19,11 @@ static func create(sprite: String, size_factor: float = 1.0) -> SpriteActor:
 	actor.sprite_frames = _frames(sprite, info)
 	actor.pixel_size = info["unit"] * size_factor
 	actor.offset = Vector2(info["origin"][0], info["origin"][1])
+	actor._faces = info["faces"]
 	actor.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	actor.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
 	actor.shaded = true
-	for start: StringName in [&"idle", &"fly", &"drift", &"face"]:
+	for start: StringName in [&"idle", &"fly", &"drift", &"sail", &"sway", &"face"]:
 		if actor.sprite_frames.has_animation(start):
 			actor.act(start)
 	return actor
@@ -40,6 +43,24 @@ func act_once(animation_name: StringName) -> void:
 	await animation_finished
 	if animation == animation_name:
 		play(&"idle")
+
+
+## Turns to look left (below zero) or right (above zero).
+func face(direction: float) -> void:
+	flip_h = direction * _faces < 0.0
+
+
+## Goes somewhere while playing one animation, then changes to another.
+func travel(
+	to: Vector3, time: float, moving: StringName = &"run", after: StringName = &"idle"
+) -> void:
+	if _travel:
+		_travel.kill()
+	face(to.x - position.x)
+	act(moving)
+	_travel = create_tween()
+	_travel.tween_property(self, "position", to, time)
+	_travel.tween_callback(act.bind(after))
 
 
 func flash(color: Color, time: float = 0.3) -> void:
