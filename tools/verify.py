@@ -55,6 +55,7 @@ def main() -> int:
     results = [
         run("format", [str(SCRIPTS / "gdformat.exe"), "--check", *sources], 60),
         run("lint", [str(SCRIPTS / "gdlint.exe"), *sources], 60),
+        run("lint tools", [str(SCRIPTS / "ruff.exe"), "check", "tools", ".claude/hooks"], 60),
         run("import", [*godot, "--import"], 180, is_godot=True),
         run("tests", [*godot, "--verbose", "-s", "res://addons/gut/gut_cmdln.gd"], 180, is_godot=True),
     ]

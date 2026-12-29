@@ -9,6 +9,7 @@ dev = [
     "commitizen>=4,<5",
     "gdtoolkit==4.5.0",
     "pillow>=11,<13",
+    "ruff==0.15.12",
     "setuptools<81",
 ]
 # Offline voice generation. Install with: uv sync --group voice
