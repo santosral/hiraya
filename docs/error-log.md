@@ -8,6 +8,20 @@ Failures worth learning from, newest first. Raw failures are in `artifacts/error
 - **guarded:** a check, pin or hook now prevents or catches it
 - **documented:** written down, because a guard is not worth it
 
+## 2026-12-30: Voice tool called a function that did not exist
+
+- **Error:** `make_voices.py` called `save_stamps`, which was never defined
+- **Cause:** nothing checked the Python tools before they ran.
+- **Fix:** defined it, and added Ruff.
+- **Status:** guarded, `verify` lints `tools/`
+
+## 2026-12-30: Script errors hidden in unused files
+
+- **Error:** `verify` passed with an untyped script in `src/`
+- **Cause:** Godot compiles a script only when something loads it.
+- **Fix:** a test loads every script in `src/`.
+- **Status:** guarded by `tests/unit/test_scripts.gd`
+
 ## 2026-12-30: Resources still in use after quitting
 
 - **Error:** `9 resources still in use at exit`, in some runs only
