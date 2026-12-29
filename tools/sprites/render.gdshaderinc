@@ -1,5 +1,6 @@
 // Ray marching and pixel-art shading. Include after defining:
 //   vec2 scene(vec3 p), vec3 base_color(int id), float glow(int id)
+// A glow above 0 draws a flat color. One below 0 softens the shading, for skin.
 
 uniform vec2 target_size = vec2(96.0);
 uniform vec2 view_center = vec2(0.0);
@@ -64,8 +65,8 @@ float band(float value, vec2 pixel) {
 
 // Dark tones turn toward violet and light tones toward warm yellow.
 vec3 tone(vec3 base, float v) {
-	vec3 dark = base * vec3(0.24, 0.19, 0.36) + vec3(0.02, 0.01, 0.05);
-	vec3 bright = mix(base * 1.25, vec3(1.0, 0.94, 0.78), 0.32);
+	vec3 dark = base * vec3(0.17, 0.12, 0.27) + vec3(0.02, 0.01, 0.05);
+	vec3 bright = mix(base * 1.35, vec3(1.0, 0.95, 0.82), 0.42);
 	return v < 0.55 ? mix(dark, base, v / 0.55) : mix(base, bright, (v - 0.55) / 0.45);
 }
 
@@ -98,6 +99,8 @@ vec4 draw(vec2 uv) {
 	float facing = 1.0 - abs(dot(n, dir));
 	float rim = pow(facing, 3.0) * max(n.y, 0.0) * 0.35;
 	float value = (0.12 + 0.95 * lit) * mix(0.45, 1.0, occlusion(p, n)) + rim;
-	value = mix(value, 0.62 + 0.3 * value, softness);
+	// More contrast: small sprites need deep shadows and clear highlights to read.
+	value = clamp((value - 0.42) * 1.35 + 0.45, 0.0, 1.0);
+	value = mix(value, 0.62 + 0.3 * value, max(softness, -glow(id)));
 	return vec4(tone(base, band(value, uv * target_size)), 1.0);
 }
