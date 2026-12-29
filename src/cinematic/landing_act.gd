@@ -45,7 +45,7 @@ func schedule(start: float) -> float:
 	glide(next, Vector3(-1.6, 1.9, 10.0), Vector3(-0.6, 1.3, 0.0), 36.0, 2.0)
 	cue(next + 0.3, _charge)
 	for index: int in 20:
-		cue(next + 1.5 + index * 0.34, _trade_blows.bind(index))
+		cue(next + 1.7 + index * 0.3, _trade_blows.bind(index))
 	next = say(next + 2.0, "raja_hold")
 	for index: int in LINE.size():
 		cue(next + 0.4 + index * 0.8, _fell_warrior.bind(index))
@@ -123,7 +123,7 @@ func _loose_arrow(index: int) -> void:
 	if archer.animation == &"fall":
 		return
 	archer.act_once(&"attack")
-	var target: Vector3 = Vector3(-6.5 + 0.35 * (index % 5), 0.3 + 0.4 * (index % 3), -0.5)
+	var target: Vector3 = Vector3(-6.5 + 0.35 * (index % 5), 0.06, -1.2 + 0.7 * (index % 3))
 	Arrow.shoot(self, archer.position + Vector3(-0.5, 1.15, 0.2), target, 0.55)
 	Audio.play_sfx("slash", -12.0, 1.7)
 
