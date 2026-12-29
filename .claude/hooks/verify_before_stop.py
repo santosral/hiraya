@@ -9,7 +9,8 @@ from pathlib import Path
 
 ROOT = Path(os.environ["CLAUDE_PROJECT_DIR"])
 STAMP = ROOT / "artifacts" / "verified"
-WATCHED = ["src", "tests", "data", "assets", "tools", "project.godot"]
+# Everything git tracks except files no check reads.
+WATCHED = [".", ":!docs", ":!*.md", ":!.claude/skills"]
 
 
 def fingerprint() -> str:
@@ -40,7 +41,9 @@ def main() -> int:
     )
     if result.returncode == 0:
         STAMP.parent.mkdir(exist_ok=True)
-        STAMP.write_text(fingerprint())
+        # Files that changed during the run were not checked, so leave them for the next stop.
+        if fingerprint() == current:
+            STAMP.write_text(current)
         return 0
     # Block once per stop, so a problem Claude cannot fix does not trap the session.
     if json.load(sys.stdin).get("stop_hook_active"):
