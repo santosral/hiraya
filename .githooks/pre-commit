@@ -1,0 +1,2 @@
+#!/bin/sh
+exec .venv/Scripts/python.exe tools/check_commit_size.py
