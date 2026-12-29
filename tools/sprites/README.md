@@ -22,4 +22,4 @@ Measured from store screenshots of *Final Fantasy Resonance* and *Octopath Trave
 - **Costume:** two or three small bright details, such as trim, a jewel or a cape.
 - **Contrast:** near-black shadows and outline, clear highlights, strong colors.
 
-Keep reference images in `artifacts/references/`, which git ignores. Before accepting a new sprite, enlarge it next to a reference at the same scale and compare the points above.
+Keep reference images in `artifacts/references/`, which git ignores. Put crops of single characters in `artifacts/references/characters/`. After every change to a character, run `.venv/Scripts/python.exe tools/compare_sprites.py <sheet names>`, look at `artifacts/compare.png`, and check each point above before committing.
