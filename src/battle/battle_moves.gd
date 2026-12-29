@@ -7,6 +7,8 @@ const CAMERA_TARGET: Vector3 = Vector3(0.6, 1.5, 0.0)
 const CAMERA_VIEW: float = 31.0
 const HURT: Color = Color(3.0, 1.2, 1.2)
 const VOLLEY: int = 3
+## How long a great slash needs to reach Amihan.
+const SLASH_ARRIVES: float = 0.36
 ## Where the great slashes start above Magellan, and how each one tilts.
 const GREAT_SLASHES: Array[Vector3] = [
 	Vector3(-0.4, 2.6, 0.35), Vector3(-0.2, 0.9, -0.3), Vector3(-0.6, 1.8, 0.0)
@@ -136,9 +138,13 @@ func _play_eclipse(actor: Combatant, action: BattleAction, target: Combatant) ->
 		var past: Vector3 = to + (to - from).normalized() * 3.0
 		Magic.slash(self, from, past, 1.7, 0.55, shape.z)
 		_camera.shake(0.6)
+		var impact: Tween = create_tween()
+		impact.tween_interval(SLASH_ARRIVES)
+		impact.tween_callback(Effects.dark_burst.bind(self, to, 1.0))
+		impact.tween_callback(_cast.actor_for(target.data.id).flash.bind(HURT))
 		await _wait(0.2)
-		Effects.dark_burst(self, to, 1.0)
-		_cast.actor_for(target.data.id).flash(HURT)
+	# The damage lands together with the last slash.
+	await _wait(SLASH_ARRIVES - 0.2)
 	aura.emitting = false
 	_land_hits(_state.use(actor, action, target))
 	_camera.shake(1.0)
