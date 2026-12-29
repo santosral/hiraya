@@ -3,13 +3,8 @@ extends CanvasLayer
 ## Shows the line being spoken, with the speaker's name.
 
 const BOTTOM: float = 124.0
-const ABOVE_MENU: float = 400.0
-
-## Moves the text up, out of the way of the battle menu.
-var raised: bool = false:
-	set(value):
-		raised = value
-		_box.offset_bottom = -(ABOVE_MENU if raised else BOTTOM)
+## Space kept free on both sides, so long lines wrap.
+const SIDES: float = 330.0
 
 var _box: VBoxContainer = VBoxContainer.new()
 var _speaker: Label = UiTheme.label("", 34, UiTheme.GOLD, UiTheme.TITLE_FONT)
@@ -22,11 +17,14 @@ func _ready() -> void:
 	_box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_box.alignment = BoxContainer.ALIGNMENT_END
 	_box.offset_bottom = -BOTTOM
+	_box.offset_left = SIDES
+	_box.offset_right = -SIDES
 	_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_box.modulate.a = 0.0
 	add_child(_box)
 	for line: Label in [_speaker, _text]:
 		line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		_box.add_child(line)
 	Audio.line_started.connect(_on_line_started)
 	Audio.line_finished.connect(_fade_to.bind(0.0, 0.25))

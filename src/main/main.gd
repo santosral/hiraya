@@ -1,16 +1,20 @@
 class_name Main
 extends Node
-## Runs the game: title, cinematic, battle, result, and back again.
+## Runs the game: title, opening, battle, ending, and back again.
 
 signal stage_changed(stage: Stage)
 
-enum Stage { TITLE, CINEMATIC, BATTLE, RESULT }
+enum Stage { TITLE, CINEMATIC, BATTLE, ENDING, RESULT }
 
 const QUIT_DELAY: float = 0.15
 const START: String = "Begin"
 const QUIT: String = "Quit"
 const RETRY: String = "Fight again"
 const TO_TITLE: String = "Title screen"
+const THANKS: String = (
+	"This is the end of the demo. Amihan and Langit will return.\n"
+	+ "Thank you for testing Hiraya. Tell us what you felt, and what broke."
+)
 
 var stage: Stage = Stage.TITLE
 var battle: Battle
@@ -36,7 +40,7 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if stage == Stage.CINEMATIC and event.is_action_pressed("skip"):
+	if stage in [Stage.CINEMATIC, Stage.ENDING] and event.is_action_pressed("skip"):
 		get_viewport().set_input_as_handled()
 		cinematic.skip()
 
@@ -62,7 +66,7 @@ func _show_title() -> void:
 	Audio.play_music("title", 1.5)
 	Audio.play_ambience("wind", -14.0)
 	var choices: Array[String] = [START, QUIT]
-	_open_menu("Hiraya", "The Last Summoner", choices)
+	_open_menu("Hiraya", "The Fall of Tondo", choices)
 	_enter(Stage.TITLE)
 
 
@@ -70,12 +74,16 @@ func _start_cinematic() -> void:
 	_screen.cover(Color.BLACK, 0.7)
 	await _screen.settled
 	_clear()
-	cinematic = Cinematic.new(_camera, _screen)
-	cinematic.finished.connect(_start_battle)
+	_play_film(Cinematic.OPENING, _start_battle)
+	_enter(Stage.CINEMATIC)
+
+
+func _play_film(acts: Array[GDScript], then: Callable) -> void:
+	cinematic = Cinematic.new(_camera, _screen, acts)
+	cinematic.finished.connect(then)
 	_scenery = cinematic
 	add_child(cinematic)
 	_hint.appear()
-	_enter(Stage.CINEMATIC)
 
 
 func _start_battle() -> void:
@@ -85,21 +93,34 @@ func _start_battle() -> void:
 	if battle_seed >= 0:
 		rng.seed = battle_seed
 	battle = Battle.new(_camera, _screen, rng)
-	battle.finished.connect(_show_result)
+	battle.finished.connect(_end_battle)
 	_scenery = battle
 	add_child(battle)
-	_subtitles.raised = true
 	_enter(Stage.BATTLE)
 
 
-func _show_result(won: bool) -> void:
-	var choices: Array[String] = [TO_TITLE, RETRY]
-	if won:
-		_open_menu("Victory", "The city still burns, but its dead are free.", choices)
-	else:
-		choices.reverse()
-		_open_menu("Defeat", "The last summoner has fallen.", choices)
-	_screen.cover(Color(0.02, 0.0, 0.05, 0.55), 0.8)
+## Winning the duel does not save Tondo.
+func _end_battle(won: bool) -> void:
+	if not won:
+		_show_result("Defeat", "The sky will answer if you call again.", [RETRY, TO_TITLE])
+		return
+	_screen.cover(Color.BLACK, 0.7)
+	await _screen.settled
+	_clear()
+	_play_film(Cinematic.ENDING, _show_thanks)
+	_enter(Stage.ENDING)
+
+
+func _show_thanks() -> void:
+	_hint.vanish()
+	Audio.play_music("fall", 1.0)
+	_show_result("Fin", THANKS, [TO_TITLE, RETRY])
+
+
+func _show_result(heading: String, message: String, choices: Array[String]) -> void:
+	_open_menu(heading, message, choices)
+	_screen.show_bars(false)
+	_screen.cover(Color(0.02, 0.0, 0.05, 0.62), 0.8)
 	_enter(Stage.RESULT)
 
 
@@ -129,7 +150,6 @@ func _enter(next: Stage) -> void:
 ## Removes the current scene. Only one may exist, because each brings its own sky.
 func _clear() -> void:
 	Audio.stop_voice()
-	_subtitles.raised = false
 	_hint.vanish()
 	for node: Node in [_scenery, _menu]:
 		if is_instance_valid(node):

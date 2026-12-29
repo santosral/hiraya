@@ -3,7 +3,9 @@ extends Node
 ## Plays the game through real input events and takes screenshots.
 ## Start the game with `-- --bot [--skip] [--shots=<folder>]`. Exits 0 when it got through.
 
-const TIME_LIMIT: float = 330.0
+const TIME_LIMIT: float = 480.0
+## Frames that take longer are listed, in seconds.
+const SLOW_FRAME: float = 0.2
 const PRESS_EVERY: float = 0.6
 const SHOT_EVERY: float = 3.0
 
@@ -11,7 +13,6 @@ var _main: Main
 var _shots: String = ""
 var _skips: bool = false
 var _seen: Array[Main.Stage] = []
-var _battles: int = 0
 var _summoned: bool = false
 var _menus_shot: Array[String] = []
 var _until_press: float = 1.5
@@ -57,16 +58,15 @@ func _process(delta: float) -> void:
 
 func _on_stage_changed(stage: Main.Stage) -> void:
 	print("bot: %s at %.1f s" % [Main.Stage.keys()[stage], _elapsed])
-	if stage == Main.Stage.TITLE and Main.Stage.RESULT in _seen:
+	if stage == Main.Stage.TITLE and Main.Stage.ENDING in _seen:
 		_stop(0, "back at the title")
 	_seen.append(stage)
-	_battles += int(stage == Main.Stage.BATTLE)
 	_until_press = 2.0
 
 
 func _play() -> void:
 	match _main.stage:
-		Main.Stage.CINEMATIC:
+		Main.Stage.CINEMATIC, Main.Stage.ENDING:
 			if _skips:
 				_press("skip")
 		Main.Stage.BATTLE:
@@ -108,6 +108,8 @@ func _measure() -> void:
 	var spent: float = (now - _last_frame) / 1_000_000.0
 	_last_frame = now
 	var stage: Main.Stage = _main.stage
+	if spent > SLOW_FRAME:
+		print("bot: a frame took %.0f ms at %.1f s" % [spent * 1000.0, _elapsed])
 	_frames[stage] = _frames.get(stage, 0) + 1
 	_spent[stage] = _spent.get(stage, 0.0) + spent
 	_slowest[stage] = maxf(_slowest.get(stage, 0.0), spent)
