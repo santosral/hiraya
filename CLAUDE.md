@@ -22,6 +22,7 @@ Godot 4.7 and later APIs do not exist here. Check the 4.6 docs (https://docs.god
 Run from the repository root in Git Bash.
 
 - Check everything: `.venv/Scripts/python.exe tools/verify.py`
+- Let the bot play the whole game in a window: `.venv/Scripts/python.exe tools/playtest.py` (`--skip` skips the cinematic, `--build` tests the Windows export)
 - Format: `.venv/Scripts/gdformat.exe src tests`
 - One test file: `"$GODOT" --headless --path . -s res://addons/gut/gut_cmdln.gd -gtest=res://tests/scene/test_input.gd`
 - Fresh clone: `uv sync --group voice`, then `git config core.hooksPath .githooks`
@@ -34,6 +35,7 @@ Tool locations, if they are not on PATH:
 ## Layout
 
 - `src/`: game scenes and scripts
+- `data/`: fighters and actions as `.tres` files
 - `tests/unit/`: rules with no scene tree; `tests/scene/`: scenes and input
 - `assets/`: art, audio and fonts
 - `tools/`: Python tooling
@@ -48,9 +50,11 @@ Tool locations, if they are not on PATH:
 - Pass a seeded `RandomNumberGenerator` into anything random.
 - Signals go up, method calls go down. Use an autoload only for state that outlives a scene.
 - Read input through named actions, never raw key codes.
-- Tests wait on signals or conditions, not fixed delays.
+- Tests wait on signals or conditions, not fixed delays. They let a battle finish, because Godot leaks what a paused `await` holds when its node is freed.
 
 ## Done means
+
+The `/verify` skill runs all of this.
 
 1. `tools/verify.py` exits 0. Never weaken, skip or delete a check to get there.
 2. New behavior has a test that failed before the change.
