@@ -8,6 +8,13 @@ Failures worth learning from, newest first. Raw failures are in `artifacts/error
 - **guarded:** a check, pin or hook now prevents or catches it
 - **documented:** written down, because a guard is not worth it
 
+## 2026-12-30: A recording that stopped halfway
+
+- **Error:** the movie ended in the battle, followed by dozens of `Unreferenced static string` errors
+- **Cause:** `--write-movie` needs about 15 minutes for the whole game, and the command had a 10 minute limit.
+- **Fix:** record in the background without a time limit, and check that the bot printed PASS.
+- **Status:** documented
+
 ## 2026-12-30: Skipping a scene left it half done
 
 - **Error:** skipping the ending showed "Fin" over an unfinished fight, and skipping the summon put the damage number off screen
