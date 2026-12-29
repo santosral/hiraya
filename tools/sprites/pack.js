@@ -18,7 +18,10 @@ function toPixels(file, size, outline) {
 
 const index = {};
 for (const [name, sprite] of Object.entries(sprites)) {
-  index[name] = { size: sprite.size, animations: {} };
+  // World units per pixel, and where the sculpture's origin sits relative to the image center.
+  const unit = sprite.params.view_height / sprite.size[1];
+  const origin = sprite.params.view_center.map((v) => Math.round((v / unit) * 100) / 100);
+  index[name] = { size: sprite.size, unit, origin, animations: {} };
   for (const [animation, data] of Object.entries(sprite.animations)) {
     index[name].animations[animation] = { frames: data.frames, loop: !!data.loop };
     if (!name.startsWith(only)) continue;
