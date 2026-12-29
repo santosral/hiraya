@@ -30,6 +30,14 @@ func test_title_to_cinematic_to_battle_by_skipping() -> void:
 	await _finish_battle(true)
 
 
+func test_winning_leads_to_the_ending_then_thanks_and_the_title() -> void:
+	_main._start_battle()
+	await _finish_battle(true)
+	assert_eq(_stages.slice(-3), [Main.Stage.BATTLE, Main.Stage.ENDING, Main.Stage.RESULT])
+	_press("ui_accept")
+	await _reach(Main.Stage.TITLE)
+
+
 func test_a_lost_battle_can_be_fought_again() -> void:
 	_press("ui_accept")
 	await _reach(Main.Stage.CINEMATIC)
@@ -44,8 +52,8 @@ func test_a_lost_battle_can_be_fought_again() -> void:
 
 func test_subtitle_matches_the_spoken_line() -> void:
 	var subtitles: Subtitles = _main.find_children("*", "Subtitles", true, false)[0]
-	Audio.speak("amihan_burn")
-	assert_eq(subtitles.shown_text(), VoiceLines.text("amihan_burn"))
+	Audio.speak("amihan_home")
+	assert_eq(subtitles.shown_text(), VoiceLines.text("amihan_home"))
 	Audio.stop_voice()
 	await wait_until(func() -> bool: return subtitles.shown_text().is_empty(), 20.0)
 	assert_eq(subtitles.shown_text(), "")
@@ -65,6 +73,9 @@ func test_skip_and_menu_work_with_a_gamepad() -> void:
 
 func _finish_battle(won: bool) -> void:
 	BattleDriver.finish(_main.battle, won)
+	if won:
+		await _reach(Main.Stage.ENDING)
+		_press("skip")
 	await _reach(Main.Stage.RESULT)
 
 

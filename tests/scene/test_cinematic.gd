@@ -1,0 +1,77 @@
+extends GutTest
+
+var _camera: CameraRig
+var _screen: ScreenFade
+var _cinematic: Cinematic
+
+
+func before_each() -> void:
+	_camera = CameraRig.new()
+	_screen = ScreenFade.new()
+	add_child_autofree(_camera)
+	add_child_autofree(_screen)
+	_cinematic = _film(Cinematic.OPENING)
+
+
+func after_each() -> void:
+	Engine.time_scale = 1.0
+	Audio.silence()
+
+
+func test_voice_lines_never_overlap() -> void:
+	for film: Cinematic in [_cinematic, _film(Cinematic.ENDING)]:
+		var ids: Array[String] = []
+		ids.assign(film.voice_cues.keys())
+		assert_gt(ids.size(), 4)
+		for index: int in ids.size() - 1:
+			var ends: float = film.voice_cues[ids[index]]
+			ends += VoiceLines.stream(ids[index]).get_length()
+			assert_lt(ends, film.voice_cues[ids[index + 1]], "%s is cut off" % ids[index])
+		var last: float = film.voice_cues[ids[-1]] + VoiceLines.stream(ids[-1]).get_length()
+		assert_lt(last, film.timeline.duration(), "the last line is cut off")
+
+
+func test_every_line_in_the_script_is_used() -> void:
+	var ending: Cinematic = _film(Cinematic.ENDING)
+	for id: String in VoiceLines.ids():
+		if not id.begins_with("battle_"):
+			assert_true(_cinematic.voice_cues.has(id) or ending.voice_cues.has(id), id)
+
+
+func test_opening_plays_to_the_end_without_input() -> void:
+	watch_signals(_cinematic)
+	Engine.time_scale = 20.0
+	await wait_for_signal(_cinematic.finished, 600.0)
+	assert_signal_emit_count(_cinematic, "finished", 1)
+	var cast: BattleCast = _cinematic.current.get("cast")
+	assert_true(cast.magellan.visible)
+	assert_true(cast.amihan.visible)
+	# The battle starts from the same places, so the cut to it does not jump.
+	assert_almost_eq(cast.amihan.position, BattleCast.AMIHAN_AT, Vector3.ONE * 0.01)
+	assert_almost_eq(cast.magellan.position, BattleCast.MAGELLAN_AT, Vector3.ONE * 0.01)
+
+
+func test_ending_plays_to_the_end_without_input() -> void:
+	var ending: Cinematic = _film(Cinematic.ENDING)
+	remove_child(_cinematic)
+	_cinematic.free()
+	watch_signals(ending)
+	Engine.time_scale = 20.0
+	await wait_for_signal(ending.finished, 300.0)
+	assert_signal_emit_count(ending, "finished", 1)
+
+
+func test_skip_ends_it_once_and_silences_it() -> void:
+	watch_signals(_cinematic)
+	_cinematic.timeline.advance(3.0)
+	assert_true(Audio.is_speaking())
+	_cinematic.skip()
+	_cinematic.skip()
+	assert_signal_emit_count(_cinematic, "finished", 1)
+	assert_false(Audio.is_speaking())
+
+
+func _film(acts: Array[GDScript]) -> Cinematic:
+	var film: Cinematic = Cinematic.new(_camera, _screen, acts)
+	add_child_autofree(film)
+	return film
