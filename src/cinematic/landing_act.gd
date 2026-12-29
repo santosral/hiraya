@@ -38,11 +38,14 @@ func schedule(start: float) -> float:
 	for index: int in 9:
 		cue(start + 7.4 + index * 0.42, _land_knight.bind(index))
 
+	for index: int in 12:
+		cue(start + 7.0 + index * 0.55, _loose_arrow.bind(index))
+
 	# The clash, from close by.
 	glide(next, Vector3(-1.6, 1.9, 10.0), Vector3(-0.6, 1.3, 0.0), 36.0, 2.0)
 	cue(next + 0.3, _charge)
-	for index: int in 10:
-		cue(next + 1.7 + index * 0.62, _trade_blows.bind(index))
+	for index: int in 20:
+		cue(next + 1.5 + index * 0.34, _trade_blows.bind(index))
 	next = say(next + 2.0, "raja_hold")
 	for index: int in LINE.size():
 		cue(next + 0.4 + index * 0.8, _fell_warrior.bind(index))
@@ -115,6 +118,16 @@ func _land_knight(index: int) -> void:
 	knight.travel(at, 1.1)
 
 
+func _loose_arrow(index: int) -> void:
+	var archer: SpriteActor = _warriors[2 if index % 2 == 0 else 5]
+	if archer.animation == &"fall":
+		return
+	archer.act_once(&"attack")
+	var target: Vector3 = Vector3(-6.5 + 0.35 * (index % 5), 0.3 + 0.4 * (index % 3), -0.5)
+	Arrow.shoot(self, archer.position + Vector3(-0.5, 1.15, 0.2), target, 0.55)
+	Audio.play_sfx("slash", -12.0, 1.7)
+
+
 func _charge() -> void:
 	for index: int in _knights.size():
 		var knight: SpriteActor = _knights[index]
@@ -128,6 +141,8 @@ func _charge() -> void:
 
 func _trade_blows(index: int) -> void:
 	var knight: SpriteActor = _knights[index % _knights.size()]
+	if knight.animation == &"fall":
+		return
 	knight.act_once(&"attack")
 	var is_gun: bool = index % 3 == 2
 	Audio.play_sfx("gunshot" if is_gun else "clash", -5.0, randf_range(0.9, 1.1))
@@ -136,8 +151,8 @@ func _trade_blows(index: int) -> void:
 	if warrior.animation != &"fall":
 		warrior.act_once(&"attack")
 	# Some knights fall too.
-	if index in [4, 7]:
-		_knights[index - 1].act(&"fall")
+	if index in [6, 13]:
+		knight.act(&"fall")
 
 
 func _fell_warrior(index: int) -> void:
