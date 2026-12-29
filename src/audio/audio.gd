@@ -1,0 +1,90 @@
+extends Node
+## Plays music, ambience and effects. An autoload, so music survives scene changes.
+
+const SFX_PLAYERS: int = 16
+const SILENT_DB: float = -60.0
+
+var current_music: String = ""
+
+var _music: AudioStreamPlayer
+var _ambience: AudioStreamPlayer
+var _sfx: Array[AudioStreamPlayer] = []
+var _next_sfx: int = 0
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	_music = _add_player(&"Music")
+	_ambience = _add_player(&"SFX")
+	for i: int in SFX_PLAYERS:
+		_sfx.append(_add_player(&"SFX"))
+
+
+## Fades from the current track to another one. An empty name fades to silence.
+func play_music(track: String, fade: float = 1.0) -> void:
+	if track == current_music:
+		return
+	current_music = track
+	_fade_out(_music, fade)
+	_music = _add_player(&"Music")
+	if not track.is_empty():
+		_start_loop(_music, "res://assets/audio/music/%s.ogg" % track, 0.0, minf(fade, 0.4))
+
+
+func play_ambience(sound: String, volume_db: float = 0.0, fade: float = 1.0) -> void:
+	_fade_out(_ambience, fade)
+	_ambience = _add_player(&"SFX")
+	if not sound.is_empty():
+		_start_loop(_ambience, "res://assets/audio/sfx/%s.ogg" % sound, volume_db, fade)
+
+
+func play_sfx(sound: String, volume_db: float = 0.0, pitch: float = 1.0) -> void:
+	var player: AudioStreamPlayer = _sfx[_next_sfx]
+	_next_sfx = (_next_sfx + 1) % SFX_PLAYERS
+	player.stream = load("res://assets/audio/sfx/%s.wav" % sound)
+	player.volume_db = volume_db
+	player.pitch_scale = pitch
+	player.play()
+
+
+## Stops everything at once, without fading.
+func silence() -> void:
+	current_music = ""
+	for player: AudioStreamPlayer in find_children("*", "AudioStreamPlayer", true, false):
+		player.stop()
+
+
+func _exit_tree() -> void:
+	silence()
+
+
+func stop_sfx() -> void:
+	for player: AudioStreamPlayer in _sfx:
+		player.stop()
+
+
+func _add_player(bus: StringName) -> AudioStreamPlayer:
+	var player: AudioStreamPlayer = AudioStreamPlayer.new()
+	player.bus = bus
+	add_child(player)
+	return player
+
+
+func _start_loop(player: AudioStreamPlayer, path: String, volume_db: float, fade: float) -> void:
+	var stream: AudioStreamOggVorbis = load(path)
+	stream.loop = true
+	player.stream = stream
+	player.volume_db = SILENT_DB
+	player.play()
+	(
+		create_tween()
+		. tween_property(player, "volume_db", volume_db, fade)
+		. set_ease(Tween.EASE_OUT)
+		. set_trans(Tween.TRANS_EXPO)
+	)
+
+
+func _fade_out(player: AudioStreamPlayer, fade: float) -> void:
+	var tween: Tween = create_tween()
+	tween.tween_property(player, "volume_db", SILENT_DB, fade).set_ease(Tween.EASE_IN)
+	tween.tween_callback(player.queue_free)
