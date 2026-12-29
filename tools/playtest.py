@@ -1,0 +1,83 @@
+"""Let the bot play the whole game in a window. Exits 0 only when it gets through cleanly.
+
+--skip   skip the cinematic
+--build  export the Windows build first and play that instead of the project
+"""
+
+import argparse
+import re
+import shutil
+import subprocess
+import sys
+
+from verify import GODOT, GODOT_ERROR, ROOT
+
+MINIMUM_FPS = 60
+BUILD = ROOT / "build" / "Hiraya.exe"
+SHOTS = ROOT / "artifacts" / "playtest"
+
+
+def run(command: list[str], timeout: int) -> tuple[int, str]:
+    try:
+        result = subprocess.run(
+            command,
+            cwd=ROOT,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            encoding="utf-8",
+            errors="replace",
+            timeout=timeout,
+        )
+    except subprocess.TimeoutExpired:
+        return 1, f"timed out after {timeout}s"
+    return result.returncode, result.stdout
+
+
+def export() -> bool:
+    BUILD.parent.mkdir(exist_ok=True)
+    BUILD.unlink(missing_ok=True)
+    code, output = run(
+        [GODOT, "--headless", "--path", str(ROOT), "--export-release", "Windows", str(BUILD)], 240
+    )
+    passed = code == 0 and BUILD.exists() and not GODOT_ERROR.search(output)
+    print(f"{'PASS' if passed else 'FAIL'} export")
+    if not passed:
+        print(output)
+    return passed
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--skip", action="store_true")
+    parser.add_argument("--build", action="store_true")
+    options = parser.parse_args()
+    game = [GODOT, "--path", str(ROOT)]
+    if options.build:
+        if not export():
+            return 1
+        # The console wrapper passes on the game's output.
+        game = [str(BUILD.with_name("Hiraya.console.exe"))]
+    shutil.rmtree(SHOTS, ignore_errors=True)
+    SHOTS.mkdir(parents=True)
+    bot = ["--", "--bot", f"--shots={SHOTS.as_posix()}"] + (["--skip"] if options.skip else [])
+    code, output = run([*game, *bot], 360)
+    problems = []
+    if code != 0 or "bot: PASS" not in output:
+        problems.append("the bot did not finish")
+    if GODOT_ERROR.search(output):
+        problems.append("the game printed errors")
+    slow = [
+        line for line in output.splitlines()
+        if (match := re.search(r"ran at (\d+) fps", line)) and int(match[1]) < MINIMUM_FPS
+    ]
+    problems += slow
+    print("\n".join(line for line in output.splitlines() if line.startswith("bot:")))
+    print(f"{'FAIL' if problems else 'PASS'} playtest {'; '.join(problems)}")
+    if problems:
+        print(output)
+    print(f"Look at the screenshots in {SHOTS}")
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
