@@ -33,18 +33,20 @@ def run(name: str, command: list[str], timeout: int, is_godot: bool = False) -> 
     passed = result.returncode == 0
     if is_godot and GODOT_ERROR.search(result.stdout):
         passed = False
-    if name == "tests" and "All tests passed!" not in result.stdout:
+    if name == "tests" and (
+        "All tests passed!" not in result.stdout or "Leaked instance" in result.stdout
+    ):
         passed = False
     print(f"{'PASS' if passed else 'FAIL'} {name}")
     if not passed:
-        print(result.stdout)
+        print(re.sub(r"(?m)^Loading resource: .*\n", "", result.stdout))
     return passed
 
 
 def main() -> int:
     sources = [
         str(path.relative_to(ROOT))
-        for folder in ("src", "tests")
+        for folder in ("src", "tests", "tools")
         for path in sorted((ROOT / folder).rglob("*.gd"))
     ]
     godot = [GODOT, "--headless", "--path", str(ROOT)]
@@ -52,7 +54,7 @@ def main() -> int:
         run("format", [str(SCRIPTS / "gdformat.exe"), "--check", *sources], 60),
         run("lint", [str(SCRIPTS / "gdlint.exe"), *sources], 60),
         run("import", [*godot, "--import"], 180, is_godot=True),
-        run("tests", [*godot, "-s", "res://addons/gut/gut_cmdln.gd"], 180, is_godot=True),
+        run("tests", [*godot, "--verbose", "-s", "res://addons/gut/gut_cmdln.gd"], 180, is_godot=True),
     ]
     return 0 if all(results) else 1
 
