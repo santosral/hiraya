@@ -18,6 +18,7 @@ var _until_press: float = 1.5
 var _until_shot: float = 1.0
 var _elapsed: float = 0.0
 var _shot_count: int = 0
+var _last_frame: int = 0
 var _slowest: Dictionary[Main.Stage, float] = {}
 var _frames: Dictionary[Main.Stage, int] = {}
 var _spent: Dictionary[Main.Stage, float] = {}
@@ -33,13 +34,14 @@ func _ready() -> void:
 			_shots = argument.trim_prefix("--shots=")
 		elif argument == "--skip":
 			_skips = true
+	_last_frame = Time.get_ticks_usec()
 	_main.battle_seed = 3
 	_main.stage_changed.connect(_on_stage_changed)
 
 
 func _process(delta: float) -> void:
 	_elapsed += delta
-	_measure(delta)
+	_measure()
 	if _elapsed > TIME_LIMIT:
 		_stop(1, "out of time in stage %s" % Main.Stage.keys()[_main.stage])
 		return
@@ -100,11 +102,15 @@ func _press(action: StringName) -> void:
 		Input.parse_input_event(event)
 
 
-func _measure(delta: float) -> void:
+## Uses the clock, because Godot caps `delta` after a freeze.
+func _measure() -> void:
+	var now: int = Time.get_ticks_usec()
+	var spent: float = (now - _last_frame) / 1_000_000.0
+	_last_frame = now
 	var stage: Main.Stage = _main.stage
 	_frames[stage] = _frames.get(stage, 0) + 1
-	_spent[stage] = _spent.get(stage, 0.0) + delta
-	_slowest[stage] = maxf(_slowest.get(stage, 0.0), delta)
+	_spent[stage] = _spent.get(stage, 0.0) + spent
+	_slowest[stage] = maxf(_slowest.get(stage, 0.0), spent)
 
 
 func _take_shot() -> void:
