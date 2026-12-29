@@ -16,10 +16,11 @@ Add a sprite name as the last argument of the first two programs to rebuild only
 Measured from store screenshots of *Final Fantasy Resonance* and *Octopath Traveler II*. Follow these proportions with original designs: never trace a sprite, or copy a character's hair, costume or colors.
 
 - **Body:** 3 to 3.5 heads tall for heroes. Feet apart, as if ready to fight.
-- **Face:** a wide, round cheek with a small chin. Hair ends at the lash line.
-- **Eye:** only the near eye shows. It is about 4 pixels wide and 5 tall, a little behind the middle of the face, with a dark lash line on top, a colored iris below and white toward the ear.
+- **Face:** small, about 40% of the head's width, with straight cheeks and a rounded, U-shaped chin. Neither a ball nor a point.
+- **Hair placement:** it frames the face. A lock hangs in front of it, another falls behind the eye, and the fringe reaches the lashes. No bare forehead.
+- **Eye:** only the near eye shows. It is about 4 pixels wide and 5 tall, right under the fringe and close to the rear lock, with a dark lash line on top, a colored iris below and white toward the ear.
 - **Hair:** separate strands with highlights and loose tips, not a smooth cap.
 - **Costume:** two or three small bright details, such as trim, a jewel or a cape.
 - **Contrast:** near-black shadows and outline, clear highlights, strong colors.
 
-Keep reference images in `artifacts/references/`, which git ignores. Put crops of single characters in `artifacts/references/characters/`. After every change to a character, run `.venv/Scripts/python.exe tools/compare_sprites.py <sheet names>`, look at `artifacts/compare.png`, and check each point above before committing.
+Keep reference images in `artifacts/references/`, which git ignores. Put crops of single characters in `artifacts/references/characters/`, and of their heads, from hair top to chin, in `artifacts/references/heads/`. After every change to a character, run `.venv/Scripts/python.exe tools/compare_sprites.py <sheet names>`, look at `artifacts/compare.png`, and check each point above before committing.
