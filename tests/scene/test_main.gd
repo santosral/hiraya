@@ -66,6 +66,39 @@ func test_subtitle_matches_the_spoken_line() -> void:
 	assert_eq(subtitles.shown_text(), "")
 
 
+func test_a_gamepad_begins_and_skips() -> void:
+	for step: Array in [
+		[JOY_BUTTON_A, Main.Stage.CINEMATIC], [JOY_BUTTON_START, Main.Stage.BATTLE]
+	]:
+		for is_down: bool in [true, false]:
+			var event: InputEventJoypadButton = InputEventJoypadButton.new()
+			event.button_index = step[0]
+			event.pressed = is_down
+			Input.parse_input_event(event)
+		await _reach(step[1])
+	await _finish_battle(true)
+
+
+func test_a_mouse_click_attacks() -> void:
+	_main._start_battle()
+	await wait_until(
+		func() -> bool: return BattleDriver.button(_main.battle, "Attack") != null, 60.0
+	)
+	var attack: Button = BattleDriver.button(_main.battle, "Attack")
+	await wait_process_frames(2)
+	for is_down: bool in [true, false]:
+		var click: InputEventMouseButton = InputEventMouseButton.new()
+		click.button_index = MOUSE_BUTTON_LEFT
+		click.pressed = is_down
+		click.position = attack.get_global_rect().get_center()
+		click.global_position = click.position
+		get_viewport().push_input(click, true)
+	var magellan: Combatant = _main.battle.state.combatants[1]
+	await wait_until(func() -> bool: return magellan.hp < magellan.data.max_hp, 30.0)
+	assert_lt(magellan.hp, magellan.data.max_hp)
+	await _finish_battle(true)
+
+
 func test_skip_and_menu_work_with_a_gamepad() -> void:
 	var start: InputEventJoypadButton = InputEventJoypadButton.new()
 	start.button_index = JOY_BUTTON_START
