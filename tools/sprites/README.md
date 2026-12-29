@@ -13,7 +13,7 @@ Add a sprite name as the last argument of the first two programs to rebuild only
 
 ## One base for every character
 
-`head.gdshaderinc` holds the face, eye and fringe, so all human characters look like one cast. A new character uses it and the camera numbers of `amihan` in `sprites.json` (mirror `yaw` when facing right), with the head's center at y = 1.30. Give them their own hair, costume, colors and accessories on top. Do not tune an eye for one character: change the base.
+`head.gdshaderinc` holds the face, eye and fringe, so all human characters look like one cast. A new character uses it and the camera numbers of `amihan` in `sprites.json` (mirror `yaw` when facing right), with the head's center at y = 1.30. `body.gdshaderinc` holds the legs, torso, arms and poses. Give them their own hair, costume, colors and accessories on top. Do not tune an eye for one character: change the base.
 
 ## Style
 
@@ -22,8 +22,8 @@ Measured from store screenshots of *Final Fantasy Resonance* and *Octopath Trave
 - **Body:** 3 to 3.5 heads tall for heroes. Feet apart, as if ready to fight.
 - **Face:** small, about 40% of the head's width, with straight cheeks and a rounded, U-shaped chin. Neither a ball nor a point.
 - **Hair placement:** it frames the face. A lock hangs in front of it, another falls behind the eye, and the fringe reaches the lashes. No bare forehead.
-- **Eye:** only the near eye shows. It is about 4 pixels wide and 5 tall, right under the fringe and close to the rear lock, with a dark lash line on top, a colored iris below and white toward the ear.
-- **Hair:** separate strands with highlights and loose tips, not a smooth cap.
+- **Eye:** only the near eye shows, at the edge of the visible face: right against the near hair lock, 50 to 90% of the way back, with bare cheek in front of it. Never in the middle. It is about 4 pixels wide and 5 tall, right under the fringe, with a dark lash line on top and toward the nose, a colored iris below and white toward the ear.
+- **Hair:** wavy and a bit spiky, never a smooth cap or straight curtains. Pointed fringe locks end at different heights, small spikes break the outline, and long hair fans out into several pointed tips.
 - **Costume:** two or three small bright details, such as trim, a jewel or a cape.
 - **Contrast:** near-black shadows and outline, clear highlights, strong colors.
 
