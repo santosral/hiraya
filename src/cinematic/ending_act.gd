@@ -35,7 +35,7 @@ func schedule(start: float) -> float:
 	cue(next + 2.9, _strike_amihan)
 	next += 4.2
 
-	cut(next, Vector3(-3.4, 1.1, 8.0), Vector3(-2.6, 2.0, 1.6), 34.0)
+	push_in(next, Vector3(-3.4, 1.1, 8.6), Vector3(-2.6, 2.0, 1.6), 34.0, 4.0)
 	cue(next, _gather_darkness)
 	next = say(next + 0.3, "ending_shadow")
 	cut(next - 0.3, Vector3(0.8, 2.8, 17.0), Vector3(1.6, 2.5, 0.0), 38.0)
@@ -48,7 +48,7 @@ func schedule(start: float) -> float:
 	cut(next, Vector3(4.6, 1.3, 9.4), Vector3(5.8, 1.3, 0.0), 36.0)
 	glide(next + 0.05, Vector3(5.6, 1.7, 10.6), Vector3(6.4, 1.5, 0.0), 37.0, 5.0)
 	next = say(next + 0.6, "ending_fall")
-	cut(next + 0.5, Vector3(-0.8, 0.9, 8.2), Vector3(-0.9, 1.7, 1.6), 34.0)
+	push_in(next + 0.5, Vector3(-0.8, 0.9, 8.8), Vector3(-0.9, 1.7, 1.6), 34.0, 6.0)
 	cue(next + 0.5, _walk_over)
 	next = say(next + 0.9, "ending_claim")
 	cue(next - 0.2, screen.cover.bind(Color.BLACK, 0.9))

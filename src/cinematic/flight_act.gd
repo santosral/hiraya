@@ -37,15 +37,16 @@ func schedule(start: float) -> float:
 
 	# Magellan watches from the deck of his ship on the shore.
 	next += 2.7
-	cut(next, DECK_AT + Vector3(0.8, 1.2, 6.4), DECK_AT + Vector3(0.3, 1.35, 0), 30.0)
+	push_in(next, DECK_AT + Vector3(0.8, 1.2, 6.6), DECK_AT + Vector3(0.3, 1.35, 0), 30.0, 5.2)
 	cue(next, Audio.play_music.bind("dark", 0.8))
 	cue(next + 0.3, _draw_sword)
 	next = say(next + 0.4, "magellan_sky")
 	cue(next - 0.7, _swing)
 	cut(next, Vector3(0.0, 4.6, 19.0), Vector3(-0.6, 5.4, 0.0), 44.0)
 	cue(next + 0.05, _slash_sky)
-	cue(next + 0.55, _roll_away)
+	cue(next + 0.2, _dive_under)
 	cue(next + 1.5, _slash_again)
+	cue(next + 1.6, _climb_over)
 	next = say(next + 2.8, "amihan_beach")
 	cue(next - 0.6, _dive)
 	cue(next + 0.4, screen.cover.bind(Color(1.0, 0.5, 0.25), 0.5))
@@ -125,23 +126,34 @@ func _slash_sky() -> void:
 	Audio.play_sfx("dark_slash", 2.0, 0.8)
 	camera.shake(0.8)
 	screen.flash(Color(0.5, 0.2, 0.75, 0.8), 0.5)
-	Magic.slash(self, Vector3(-13.0, 0.5, 1.0), Vector3(17.0, 10.5, 1.0), 4.2, 1.2)
+	Magic.slash(self, Vector3(-13.0, 2.5, 1.0), Vector3(17.0, 12.5, 1.0), 3.0, 1.25)
 
 
-func _roll_away() -> void:
+## The first slash passes just above them, the second just below.
+func _dive_under() -> void:
 	Audio.play_sfx("wing", 3.0)
-	var tween: Tween = create_tween().set_trans(Tween.TRANS_SINE)
-	tween.tween_property(self, "_home", HOME + Vector3(-1.0, -3.2, 0), 0.45)
-	tween.tween_property(self, "_home", HOME + Vector3(0.6, 1.2, 0), 1.3)
+	_swerve(HOME + Vector3(-0.6, -3.7, 0), 0.4)
 	var roll: Tween = create_tween().set_trans(Tween.TRANS_SINE)
-	roll.tween_property(_langit, "rotation:z", 0.5, 0.35)
-	roll.tween_property(_langit, "rotation:z", 0.0, 0.9)
+	roll.tween_property(_langit, "rotation:z", 0.5, 0.3)
+	roll.tween_property(_langit, "rotation:z", -0.4, 0.9)
+	roll.tween_property(_langit, "rotation:z", 0.0, 0.8)
+
+
+func _climb_over() -> void:
+	Audio.play_sfx("wing", 3.0, 1.1)
+	_swerve(HOME + Vector3(0.6, 3.9, 0), 0.5).tween_property(self, "_home", HOME, 1.1)
+
+
+func _swerve(to: Vector3, time: float) -> Tween:
+	var tween: Tween = create_tween().set_trans(Tween.TRANS_SINE)
+	tween.tween_property(self, "_home", to, time)
+	return tween
 
 
 func _slash_again() -> void:
 	Audio.play_sfx("dark_slash", 0.0, 1.0)
 	camera.shake(0.6)
-	Magic.slash(self, Vector3(-14.0, 11.5, -3.0), Vector3(16.0, -1.0, -3.0), 3.6, 1.2)
+	Magic.slash(self, Vector3(-14.0, 11.5, -3.0), Vector3(16.0, -2.0, -1.0), 2.5, 1.2)
 
 
 func _dive() -> void:

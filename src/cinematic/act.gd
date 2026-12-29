@@ -47,6 +47,12 @@ func glide(at: float, from: Vector3, target: Vector3, view: float, time: float) 
 	cue(at, camera.glide.bind(from, target, view, time))
 
 
+## Cuts to a shot that keeps creeping closer, so that nobody talks in a frozen frame.
+func push_in(at: float, from: Vector3, target: Vector3, view: float, time: float) -> void:
+	cut(at, from, target, view)
+	glide(at + 0.02, from.lerp(target, 0.16), target, view, time)
+
+
 func spawn(sprite: String, at: Vector3, size: float = 1.0) -> SpriteActor:
 	var actor: SpriteActor = SpriteActor.create(sprite, size)
 	actor.position = at
