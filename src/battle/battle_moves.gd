@@ -7,6 +7,10 @@ const CAMERA_TARGET: Vector3 = Vector3(0.6, 1.5, 0.0)
 const CAMERA_VIEW: float = 31.0
 const HURT: Color = Color(3.0, 1.2, 1.2)
 const VOLLEY: int = 3
+## Where the great slashes start above Magellan, and how each one tilts.
+const GREAT_SLASHES: Array[Vector3] = [
+	Vector3(-0.4, 2.6, 0.35), Vector3(-0.2, 0.9, -0.3), Vector3(-0.6, 1.8, 0.0)
+]
 
 var _state: BattleState
 var _hud: BattleHud
@@ -35,6 +39,8 @@ func play(actor: Combatant, action: BattleAction, target: Combatant) -> void:
 			await _play_summon(actor, action, target)
 		&"slash":
 			await _play_slash(actor, action, target)
+		&"eclipse":
+			await _play_eclipse(actor, action, target)
 		_:
 			push_error("No animation for action %s" % action.id)
 			_land_hits(_state.use(actor, action, target))
@@ -99,6 +105,43 @@ func _play_slash(actor: Combatant, action: BattleAction, target: Combatant) -> v
 	await _wait(0.55)
 	magellan.act(&"walk")
 	await _move(magellan, BattleCast.MAGELLAN_AT, 0.6)
+	magellan.act(&"idle")
+
+
+## The ultimate: great dark slashes cross the whole beach.
+func _play_eclipse(actor: Combatant, action: BattleAction, target: Combatant) -> void:
+	var magellan: SpriteActor = _cast.magellan
+	_say("battle_ultimate")
+	magellan.act(&"cast")
+	Audio.play_sfx("rift")
+	_camera.glide(Vector3(-3.4, 1.4, 8.4), Vector3(-2.6, 1.8, 1.5), 34.0, 0.6)
+	var aura: GPUParticles3D = Effects.rift(1.2)
+	aura.position = magellan.position + Vector3(0, 0.05, -1.2)
+	add_child(aura)
+	for pulse: int in 3:
+		await _wait(0.5)
+		Effects.dark_burst(
+			self, _cast.body_of(&"magellan") + Vector3(0, 1.2, -1.0), 0.7 + 0.3 * pulse
+		)
+		_camera.shake(0.2 + 0.1 * pulse)
+	home_camera(0.4)
+	await _wait(0.35)
+	var to: Vector3 = _cast.body_of(target.data.id)
+	for shape: Vector3 in GREAT_SLASHES:
+		magellan.act(&"attack")
+		Audio.play_sfx("dark_slash", 2.0, 0.85 + 0.1 * absf(shape.z))
+		var from: Vector3 = magellan.position + Vector3(shape.x + 1.0, shape.y, 0.4)
+		var past: Vector3 = to + (to - from).normalized() * 3.0
+		Magic.slash(self, from, past, 1.7, 0.55, shape.z)
+		_camera.shake(0.6)
+		await _wait(0.36)
+		Effects.dark_burst(self, to, 1.0)
+		_cast.actor_for(target.data.id).flash(HURT)
+	aura.emitting = false
+	_land_hits(_state.use(actor, action, target))
+	_camera.shake(1.0)
+	await _wait(0.9)
+	aura.queue_free()
 	magellan.act(&"idle")
 
 
