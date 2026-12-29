@@ -1,0 +1,36 @@
+[project]
+name = "hiraya-tools"
+version = "0.0.0"
+description = "Development tools for the hiraya game"
+requires-python = "==3.12.*"
+
+[dependency-groups]
+dev = [
+    "commitizen>=4,<5",
+    "gdtoolkit==4.5.0",
+    "pillow>=11,<13",
+    "setuptools<81",
+]
+# Offline voice generation. Install with: uv sync --group voice
+voice = [
+    "en-core-web-sm",
+    "kokoro==0.9.4",
+    "soundfile>=0.13,<1",
+    "torch==2.8.*",
+    "transformers>=4.50,<5",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+en-core-web-sm = { url = "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl" }
+
+[tool.commitizen]
+name = "cz_customize"
+
+[tool.commitizen.customize]
+schema_pattern = '(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)!?: [a-z0-9][^\r\n]{0,60}[^\s.]\Z'
+schema = "<type>: <lowercase summary>"
+example = "feat: add turn order queue"
+info = "Title only: no scope, no body, no trailers."
