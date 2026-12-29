@@ -127,4 +127,4 @@ func _stop(code: int, reason: String) -> void:
 			)
 		)
 	print("bot: %s, %s" % ["PASS" if code == 0 else "FAIL", reason])
-	get_tree().quit(code)
+	_main.quit(code)

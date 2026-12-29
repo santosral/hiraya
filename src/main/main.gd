@@ -6,6 +6,7 @@ signal stage_changed(stage: Stage)
 
 enum Stage { TITLE, CINEMATIC, BATTLE, RESULT }
 
+const QUIT_DELAY: float = 0.15
 const START: String = "Begin"
 const QUIT: String = "Quit"
 const RETRY: String = "Fight again"
@@ -26,6 +27,7 @@ var _menu: MenuScreen
 
 
 func _ready() -> void:
+	get_tree().auto_accept_quit = false
 	for node: Node in [_camera, _screen, _subtitles, _hint]:
 		add_child(node)
 	_show_title()
@@ -37,6 +39,18 @@ func _unhandled_input(event: InputEvent) -> void:
 	if stage == Stage.CINEMATIC and event.is_action_pressed("skip"):
 		get_viewport().set_input_as_handled()
 		cinematic.skip()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		quit()
+
+
+## The audio thread needs a moment to let go of the music, or Godot reports leaks.
+func quit(code: int = 0) -> void:
+	Audio.silence()
+	await get_tree().create_timer(QUIT_DELAY, true, false, true).timeout
+	get_tree().quit(code)
 
 
 func _show_title() -> void:
@@ -104,7 +118,7 @@ func _on_picked(choice: String) -> void:
 		TO_TITLE:
 			_show_title()
 		QUIT:
-			get_tree().quit()
+			quit()
 
 
 func _enter(next: Stage) -> void:
