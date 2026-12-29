@@ -66,7 +66,9 @@ float band(float value, vec2 pixel) {
 // Dark tones turn toward violet and light tones toward warm yellow.
 vec3 tone(vec3 base, float v) {
 	vec3 dark = base * vec3(0.17, 0.12, 0.27) + vec3(0.02, 0.01, 0.05);
-	vec3 bright = mix(base * 1.35, vec3(1.0, 0.95, 0.82), 0.42);
+	// Dark materials keep dark highlights, or black hair would turn gray.
+	float shine = mix(0.16, 0.42, smoothstep(0.15, 0.45, max(base.r, max(base.g, base.b))));
+	vec3 bright = mix(base * 1.35, vec3(1.0, 0.95, 0.82), shine);
 	return v < 0.55 ? mix(dark, base, v / 0.55) : mix(base, bright, (v - 0.55) / 0.45);
 }
 
