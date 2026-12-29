@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BattleAction" format=3]
+
+[ext_resource type="Script" path="res://src/battle/rules/battle_action.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"summon"
+display_name = "Summon"
+description = "Call Langit, the white dragon, for a blast of great power."
+kind = 1
+power = 2.8
+mp_cost = 14
+mp_gain = 0
+hits_all = false
+weight = 1.0

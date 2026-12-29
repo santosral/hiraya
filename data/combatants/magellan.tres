@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CombatantData" format=3]
+
+[ext_resource type="Script" path="res://src/battle/rules/combatant_data.gd" id="1"]
+[ext_resource type="Script" path="res://src/battle/rules/battle_action.gd" id="9"]
+[ext_resource type="Resource" path="res://data/actions/slash.tres" id="2"]
+[ext_resource type="Resource" path="res://data/actions/eclipse.tres" id="3"]
+
+[resource]
+script = ExtResource("1")
+id = &"magellan"
+display_name = "Magellan"
+is_hero = false
+max_hp = 760
+max_mp = 0
+attack = 14
+magic = 14
+defense = 12
+spirit = 11
+speed = 11
+actions = Array[ExtResource("9")]([ExtResource("2"), ExtResource("3")])
