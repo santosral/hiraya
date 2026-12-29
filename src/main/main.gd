@@ -29,6 +29,8 @@ func _ready() -> void:
 	for node: Node in [_camera, _screen, _subtitles, _hint]:
 		add_child(node)
 	_show_title()
+	if "--bot" in OS.get_cmdline_user_args():
+		add_child(PlaytestBot.new(self))
 
 
 func _unhandled_input(event: InputEvent) -> void:
