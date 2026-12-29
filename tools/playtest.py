@@ -47,6 +47,7 @@ def export() -> bool:
 
 
 def main() -> int:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--skip", action="store_true")
     parser.add_argument("--build", action="store_true")

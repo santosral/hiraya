@@ -44,6 +44,8 @@ def run(name: str, command: list[str], timeout: int, is_godot: bool = False) -> 
 
 
 def main() -> int:
+    # A pipe on Windows defaults to cp1252, which cannot hold all tool output.
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     sources = [
         str(path.relative_to(ROOT))
         for folder in ("src", "tests", "tools")
