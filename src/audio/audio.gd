@@ -1,5 +1,8 @@
 extends Node
-## Plays music, ambience and effects. An autoload, so music survives scene changes.
+## Plays music, ambience, effects and voices. An autoload, so music survives scene changes.
+
+signal line_started(id: String)
+signal line_finished
 
 const SFX_PLAYERS: int = 16
 const SILENT_DB: float = -60.0
@@ -8,6 +11,7 @@ var current_music: String = ""
 
 var _music: AudioStreamPlayer
 var _ambience: AudioStreamPlayer
+var _voice: AudioStreamPlayer
 var _sfx: Array[AudioStreamPlayer] = []
 var _next_sfx: int = 0
 
@@ -16,6 +20,8 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_music = _add_player(&"Music")
 	_ambience = _add_player(&"SFX")
+	_voice = _add_player(&"Voice")
+	_voice.finished.connect(line_finished.emit)
 	for i: int in SFX_PLAYERS:
 		_sfx.append(_add_player(&"SFX"))
 
@@ -45,6 +51,25 @@ func play_sfx(sound: String, volume_db: float = 0.0, pitch: float = 1.0) -> void
 	player.volume_db = volume_db
 	player.pitch_scale = pitch
 	player.play()
+
+
+## Speaks a line, cutting off the previous one, and returns how long it takes.
+func speak(id: String) -> float:
+	stop_voice()
+	_voice.stream = VoiceLines.stream(id)
+	_voice.play()
+	line_started.emit(id)
+	return _voice.stream.get_length()
+
+
+func is_speaking() -> bool:
+	return _voice.playing
+
+
+func stop_voice() -> void:
+	if _voice.playing:
+		_voice.stop()
+		line_finished.emit()
 
 
 ## Stops everything at once, without fading.
