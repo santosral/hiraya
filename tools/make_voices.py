@@ -20,6 +20,11 @@ LEVEL = "loudnorm=I=-17:TP=-1.5:LRA=7"
 EFFECTS = {
     "": LEVEL,
     "radio": f"highpass=f=350,lowpass=f=3400,acompressor=ratio=6,aecho=0.8:0.5:90:0.25,{LEVEL}",
+    "tale": f"bass=g=3,aecho=0.8:0.4:60:0.12,{LEVEL}",
+    # Many voices out of one.
+    "crowd": "asplit=4[a][b][c][d];[b]asetrate=22000,aresample=24000,adelay=60[b1];"
+    "[c]asetrate=26000,aresample=24000,adelay=110[c1];[d]asetrate=20500,aresample=24000,adelay=30[d1];"
+    f"[a][b1][c1][d1]amix=inputs=4:normalize=0,aecho=0.8:0.5:120|210:0.3|0.2,{LEVEL}",
     # Lower and slower, with a cathedral-like echo.
     "dark": f"asetrate={RATE}*0.88,aresample={RATE},aecho=0.8:0.7:70|140|260:0.35|0.25|0.15,bass=g=4,{LEVEL}",
 }
