@@ -1,0 +1,33 @@
+{
+  "extraKnownMarketplaces": {
+    "skillsmith": {
+      "source": {
+        "source": "github",
+        "repo": "jame581/skillsmith"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "godot-prompter@skillsmith": true
+  },
+  "attribution": {
+    "commit": "",
+    "sessionUrl": false
+  },
+  "hooks": {
+    "PostToolUseFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PROJECT_DIR}/.venv/Scripts/python.exe",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/log_failure.py"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
