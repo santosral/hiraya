@@ -77,7 +77,7 @@ Headless Godot renders nothing, so screenshots and `--write-movie` need a window
 
 ## Assets
 
-- Use original characters, names, story and music. Resonance and Octopath are references for style only.
+- Use original characters, names, story and music. Resonance and Octopath are references for style only: follow the proportions in `tools/sprites/README.md`, and keep reference images in `artifacts/references/`, never in the repository.
 - Third-party assets must be CC0 or similarly free. Record source, author and licence in `assets/CREDITS.md` in the same commit.
 - Voice tools must be free and open source. Do not use ElevenLabs. Never clone a real person's voice.
 

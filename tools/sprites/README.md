@@ -10,3 +10,16 @@ Characters are sculpted as 3D shapes in shaders, rendered on the GPU at four tim
     "$NODE" tools/sprites/textures.js assets/textures
 
 Add a sprite name as the last argument of the first two programs to rebuild only sprites whose name starts with it.
+
+## Style
+
+Measured from store screenshots of *Final Fantasy Resonance* and *Octopath Traveler II*. Follow these proportions with original designs: never trace a sprite, or copy a character's hair, costume or colors.
+
+- **Body:** 3 to 3.5 heads tall for heroes. Feet apart, as if ready to fight.
+- **Face:** a wide, round cheek with a small chin. Hair ends at the lash line.
+- **Eye:** only the near eye shows. It is about 4 pixels wide and 5 tall, a little behind the middle of the face, with a dark lash line on top, a colored iris below and white toward the ear.
+- **Hair:** separate strands with highlights and loose tips, not a smooth cap.
+- **Costume:** two or three small bright details, such as trim, a jewel or a cape.
+- **Contrast:** near-black shadows and outline, clear highlights, strong colors.
+
+Keep reference images in `artifacts/references/`, which git ignores. Before accepting a new sprite, enlarge it next to a reference at the same scale and compare the points above.
