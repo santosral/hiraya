@@ -10,7 +10,7 @@
       "walk_back": {"frames": 8, "loop": true, "params": {"yaw": -0.85, "walk": [0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1], "stride": 0.55, "stance": 0, "wind": [0, 0.5, 1], "gust": 0.2}},
       "cast": {"frames": 6, "params": {"raise": [0, 1, 1], "wind": [0, 0.5, 1], "gust": [0.12, 0.35, 0.4], "lean": [0, -0.08, 0.06]}},
       "hurt": {"frames": 2, "params": {"lean": [-0.1, -0.28], "hurt": [1, 0.4], "gust": 0.3}},
-      "fall": {"frames": 4, "params": {"kneel": [0, 1, 1.05], "lean": [-0.1, 0.5, 0.75], "gust": [0.2, 0.1]}},
+      "fall": {"frames": 4, "params": {"kneel": [0, 0.5, 0], "prone": [0, 0.45, 1], "stance": [0.13, 0.03], "raise": [0, 0.3, 0.7], "gust": [0.2, 0.02]}},
       "attack": {"frames": 6, "params": {"raise": [0, 1.15, 0.2, 0], "lean": [0, -0.2, 0.35, 0.05], "gust": [0.1, 0.3, 0.45, 0.15], "wind": [0, 1]}}
     }
   },
@@ -25,7 +25,7 @@
   "kaito": {
     "shader": "kaito",
     "size": [144, 112],
-    "params": {"view_center": [0.0, 1.03], "view_height": 2.45, "yaw": 0.75, "stance": 0.17, "stride": 0, "walk": 0, "lean": 0, "kneel": 0, "fallen": 0, "breath": 0, "wind": 0, "gust": 0.12, "near_arm": 0.55, "near_elbow": 0.75, "far_arm": 0.5, "far_elbow": 0.8, "weapon_angle": 1.95, "hurt": 0, "drawn": true, "carries": false},
+    "params": {"view_center": [0.0, 1.03], "view_height": 2.45, "yaw": 0.75, "stance": 0.17, "stride": 0, "walk": 0, "lean": 0, "kneel": 0, "prone": 0, "breath": 0, "wind": 0, "gust": 0.12, "near_arm": 0.55, "near_elbow": 0.75, "far_arm": 0.5, "far_elbow": 0.8, "weapon_angle": 1.95, "hurt": 0, "drawn": true, "carries": false},
     "animations": {
       "idle": {"frames": 6, "loop": true, "params": {"breath": [0, 1, 0], "wind": [0, 0.5, 1]}},
       "rest": {"frames": 6, "loop": true, "params": {"breath": [0, 1, 0], "wind": [0, 0.5, 1], "drawn": false, "near_arm": 0.45, "near_elbow": 0.75, "stance": 0.07}},
@@ -37,7 +37,7 @@
       "heavy": {"frames": 8, "params": {"near_arm": [1.4, 2.8, 3.0, 2.6, 0.9, 0.6, 0.6], "near_elbow": [0.7, 0.8, 0.8, 0.3, 0.1, 0.2, 0.3], "weapon_angle": [2.4, 4.0, 4.2, 3.2, 1.2, 0.9, 1.0], "far_arm": [1.2, 2.6, 2.8, 2.3, 0.8, 0.5, 0.5], "lean": [0, -0.15, -0.2, 0.2, 0.42, 0.4, 0.3], "stance": [0.17, 0.14, 0.14, 0.24, 0.28, 0.28, 0.24], "wind": [0, 1], "gust": [0.1, 0.2, 0.3, 0.45, 0.4, 0.2]}},
       "block": {"frames": 4, "params": {"near_arm": [1.0, 2.15, 2.05], "near_elbow": [0.8, 0.45, 0.5], "weapon_angle": [2.4, 1.9, 1.95], "far_arm": [1.0, 2.1, 2.0], "far_elbow": 0.6, "lean": [0.1, -0.06, 0.02], "stance": [0.17, 0.27, 0.27], "gust": [0.3, 0.45, 0.3], "wind": [0, 1]}},
       "hurt": {"frames": 2, "params": {"lean": [-0.12, -0.28], "hurt": [1, 0.4], "gust": 0.3}},
-      "fall": {"frames": 4, "params": {"kneel": [0, 1, 1], "lean": [0, 0.4, 0.5], "near_arm": [0.55, 0.7, 0.7], "near_elbow": 0.4, "weapon_angle": [1.6, 0.5, 0.35], "gust": [0.2, 0.08]}},
+      "fall": {"frames": 4, "params": {"prone": [0, 0.45, 1], "stance": [0.17, 0.03], "near_arm": [0.55, 1.6, 2.75], "near_elbow": [0.75, 0.4, 0.3], "far_arm": [0.5, 0.3, 0.15], "far_elbow": [0.8, 0.3, 0.2], "weapon_angle": [1.95, 2.6, 2.9], "gust": [0.2, 0.02]}},
       "kneel": {"frames": 6, "loop": true, "params": {"breath": [0, 1, 0], "wind": [0, 0.5, 1], "drawn": false, "near_arm": 0.45, "near_elbow": 0.75, "stance": 0.07, "kneel": 1, "lean": 0.08}},
       "carry": {"frames": 8, "loop": true, "params": {"walk": [0.0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1.0], "stride": 0.8, "stance": 0, "lean": 0.12, "wind": [0, 0.5, 1], "gust": 0.3, "near_arm": 0.35, "near_elbow": 1.3, "far_arm": 0.35, "far_elbow": 1.3, "drawn": false, "carries": true}}
     }
@@ -45,7 +45,7 @@
   "portrait_kaito": {
     "shader": "kaito",
     "size": [48, 48],
-    "params": {"view_center": [-0.02, 1.27], "view_height": 0.72, "yaw": 0.95, "stance": 0.12, "stride": 0, "walk": 0, "lean": 0, "kneel": 0, "fallen": 0, "breath": 0, "wind": 0, "gust": 0.12, "near_arm": 0.35, "near_elbow": 0.55, "far_arm": 0.0, "far_elbow": 0.5, "weapon_angle": 1.25, "hurt": 0, "drawn": false, "carries": false},
+    "params": {"view_center": [-0.02, 1.27], "view_height": 0.72, "yaw": 0.95, "stance": 0.12, "stride": 0, "walk": 0, "lean": 0, "kneel": 0, "prone": 0, "breath": 0, "wind": 0, "gust": 0.12, "near_arm": 0.35, "near_elbow": 0.55, "far_arm": 0.0, "far_elbow": 0.5, "weapon_angle": 1.25, "hurt": 0, "drawn": false, "carries": false},
     "animations": {
       "face": {"frames": 1, "params": {}}
     }
@@ -80,30 +80,30 @@
   "warrior": {
     "shader": "native",
     "size": [112, 112],
-    "params": {"view_center": [0.0, 1.03], "view_height": 2.45, "yaw": 0.75, "stance": 0.12, "stride": 0, "walk": 0, "lean": 0, "kneel": 0, "fallen": 0, "breath": 0, "wind": 0, "gust": 0.12, "near_arm": 0.35, "near_elbow": 0.7, "far_arm": 0.1, "far_elbow": 0.6, "weapon_angle": 2.2, "hurt": 0, "role": 0, "weapon": 1, "dye": 0, "draw_bow": 0},
+    "params": {"view_center": [0.0, 1.03], "view_height": 2.45, "yaw": 0.75, "stance": 0.12, "stride": 0, "walk": 0, "lean": 0, "kneel": 0, "prone": 0, "breath": 0, "wind": 0, "gust": 0.12, "near_arm": 0.35, "near_elbow": 0.7, "far_arm": 0.1, "far_elbow": 0.6, "weapon_angle": 2.2, "hurt": 0, "role": 0, "weapon": 1, "dye": 0, "draw_bow": 0},
     "animations": {
       "idle": {"frames": 6, "loop": true, "params": {"breath": [0, 1, 0], "wind": [0, 0.5, 1]}},
       "run": {"frames": 8, "loop": true, "params": {"walk": [0.0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1.0], "stride": 0.95, "stance": 0, "lean": 0.22, "wind": [0, 0.5, 1], "gust": 0.3, "near_arm": 0.9, "near_elbow": 1.0, "weapon_angle": 2.6}},
       "cheer": {"frames": 6, "loop": true, "params": {"near_arm": [2.5, 2.9, 2.5], "near_elbow": [0.4, 0.1, 0.4], "weapon_angle": [3.0, 3.2, 3.0], "breath": [0, 1, 0], "wind": [0, 0.5, 1]}},
       "attack": {"frames": 6, "params": {"near_arm": [1.4, 2.9, 2.7, 0.9, 0.6], "near_elbow": [0.7, 0.9, 0.4, 0.1, 0.3], "weapon_angle": [2.4, 4.2, 3.6, 1.3, 1.0], "lean": [0, -0.15, 0.1, 0.35, 0.25], "stance": [0.12, 0.12, 0.2, 0.24, 0.2], "wind": [0, 1]}},
-      "fall": {"frames": 5, "params": {"weapon_angle": [2.2, 2.8, 3.1], "fallen": [0, 0.35, 1, 1], "hurt": [1, 0.5, 0], "near_arm": [0.6, 2.0, 2.4], "far_arm": [0.4, 1.6, 2.0], "gust": [0.2, 0]}}
+      "fall": {"frames": 5, "params": {"prone": [0, 0.3, 1, 1], "hurt": [1, 0.5, 0], "stance": [0.12, 0.03], "near_arm": [0.6, 1.6, 2.75], "near_elbow": [0.7, 0.3], "far_arm": [0.4, 0.2, 0.15], "far_elbow": [0.6, 0.2], "weapon_angle": [2.2, 2.6, 2.9], "gust": [0.2, 0.02]}}
     }
   },
   "archer": {
     "shader": "native",
     "size": [112, 112],
-    "params": {"view_center": [0.0, 1.03], "view_height": 2.45, "yaw": 0.75, "stance": 0.12, "stride": 0, "walk": 0, "lean": 0, "kneel": 0, "fallen": 0, "breath": 0, "wind": 0, "gust": 0.12, "near_arm": 0.2, "near_elbow": 0.4, "far_arm": 0.8, "far_elbow": 0.5, "weapon_angle": 1.7, "hurt": 0, "role": 0, "weapon": 2, "dye": 1, "draw_bow": 0},
+    "params": {"view_center": [0.0, 1.03], "view_height": 2.45, "yaw": 0.75, "stance": 0.12, "stride": 0, "walk": 0, "lean": 0, "kneel": 0, "prone": 0, "breath": 0, "wind": 0, "gust": 0.12, "near_arm": 0.2, "near_elbow": 0.4, "far_arm": 0.8, "far_elbow": 0.5, "weapon_angle": 1.7, "hurt": 0, "role": 0, "weapon": 2, "dye": 1, "draw_bow": 0},
     "animations": {
       "idle": {"frames": 6, "loop": true, "params": {"breath": [0, 1, 0], "wind": [0, 0.5, 1]}},
       "run": {"frames": 8, "loop": true, "params": {"walk": [0.0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1.0], "stride": 0.95, "stance": 0, "lean": 0.22, "wind": [0, 0.5, 1], "gust": 0.3}},
       "attack": {"frames": 6, "params": {"far_arm": 1.5, "far_elbow": 0.05, "near_arm": [1.2, 1.0, 0.8, 0.8], "near_elbow": [0.4, 1.2, 1.7, 1.7], "weapon_angle": [1.6, 1.65, 1.7, 1.7], "draw_bow": [0, 0.5, 1, 1], "lean": [0, -0.06]}},
-      "fall": {"frames": 5, "params": {"weapon_angle": [1.7, 2.4, 2.9], "fallen": [0, 0.35, 1, 1], "hurt": [1, 0.5, 0], "near_arm": [0.6, 2.0, 2.4], "far_arm": [0.4, 1.6, 2.0], "gust": [0.2, 0], "draw_bow": 0}}
+      "fall": {"frames": 5, "params": {"prone": [0, 0.3, 1, 1], "hurt": [1, 0.5, 0], "stance": [0.12, 0.03], "near_arm": [0.6, 1.6, 2.75], "near_elbow": [0.7, 0.3], "far_arm": [0.4, 0.2, 0.15], "far_elbow": [0.6, 0.2], "weapon_angle": [1.7, 1.7], "gust": [0.2, 0.02], "draw_bow": 0}}
     }
   },
   "villager_a": {
     "shader": "native",
     "size": [112, 112],
-    "params": {"view_center": [0.0, 1.03], "view_height": 2.45, "yaw": 0.75, "stance": 0.12, "stride": 0, "walk": 0, "lean": 0, "kneel": 0, "fallen": 0, "breath": 0, "wind": 0, "gust": 0.12, "near_arm": 0.35, "near_elbow": 0.7, "far_arm": 0.1, "far_elbow": 0.6, "weapon_angle": 2.2, "hurt": 0, "role": 1, "weapon": 0, "dye": 0, "draw_bow": 0},
+    "params": {"view_center": [0.0, 1.03], "view_height": 2.45, "yaw": 0.75, "stance": 0.12, "stride": 0, "walk": 0, "lean": 0, "kneel": 0, "prone": 0, "breath": 0, "wind": 0, "gust": 0.12, "near_arm": 0.35, "near_elbow": 0.7, "far_arm": 0.1, "far_elbow": 0.6, "weapon_angle": 2.2, "hurt": 0, "role": 1, "weapon": 0, "dye": 0, "draw_bow": 0},
     "animations": {
       "walk": {"frames": 8, "loop": true, "params": {"walk": [0.0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1.0], "stride": 0.55, "stance": 0, "wind": [0, 0.5, 1], "gust": 0.2}},
       "idle": {"frames": 6, "loop": true, "params": {"breath": [0, 1, 0], "wind": [0, 0.5, 1]}},
@@ -113,7 +113,7 @@
   "villager_b": {
     "shader": "native",
     "size": [112, 112],
-    "params": {"view_center": [0.0, 1.03], "view_height": 2.45, "yaw": 0.75, "stance": 0.12, "stride": 0, "walk": 0, "lean": 0, "kneel": 0, "fallen": 0, "breath": 0, "wind": 0, "gust": 0.12, "near_arm": 0.35, "near_elbow": 0.7, "far_arm": 0.1, "far_elbow": 0.6, "weapon_angle": 2.2, "hurt": 0, "role": 1, "weapon": 0, "dye": 2, "draw_bow": 0},
+    "params": {"view_center": [0.0, 1.03], "view_height": 2.45, "yaw": 0.75, "stance": 0.12, "stride": 0, "walk": 0, "lean": 0, "kneel": 0, "prone": 0, "breath": 0, "wind": 0, "gust": 0.12, "near_arm": 0.35, "near_elbow": 0.7, "far_arm": 0.1, "far_elbow": 0.6, "weapon_angle": 2.2, "hurt": 0, "role": 1, "weapon": 0, "dye": 2, "draw_bow": 0},
     "animations": {
       "walk": {"frames": 8, "loop": true, "params": {"walk": [0.0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1.0], "stride": 0.55, "stance": 0, "wind": [0, 0.5, 1], "gust": 0.2}},
       "idle": {"frames": 6, "loop": true, "params": {"breath": [0, 1, 0], "wind": [0, 0.5, 1]}},
@@ -123,7 +123,7 @@
   "villager_c": {
     "shader": "native",
     "size": [112, 112],
-    "params": {"view_center": [0.0, 1.03], "view_height": 2.45, "yaw": 0.75, "stance": 0.12, "stride": 0, "walk": 0, "lean": 0, "kneel": 0, "fallen": 0, "breath": 0, "wind": 0, "gust": 0.12, "near_arm": 0.35, "near_elbow": 0.7, "far_arm": 0.1, "far_elbow": 0.6, "weapon_angle": 2.2, "hurt": 0, "role": 0, "weapon": 0, "dye": 1, "draw_bow": 0},
+    "params": {"view_center": [0.0, 1.03], "view_height": 2.45, "yaw": 0.75, "stance": 0.12, "stride": 0, "walk": 0, "lean": 0, "kneel": 0, "prone": 0, "breath": 0, "wind": 0, "gust": 0.12, "near_arm": 0.35, "near_elbow": 0.7, "far_arm": 0.1, "far_elbow": 0.6, "weapon_angle": 2.2, "hurt": 0, "role": 0, "weapon": 0, "dye": 1, "draw_bow": 0},
     "animations": {
       "walk": {"frames": 8, "loop": true, "params": {"walk": [0.0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1.0], "stride": 0.55, "stance": 0, "wind": [0, 0.5, 1], "gust": 0.2}},
       "idle": {"frames": 6, "loop": true, "params": {"breath": [0, 1, 0], "wind": [0, 0.5, 1]}},
@@ -133,7 +133,7 @@
   "raja": {
     "shader": "native",
     "size": [112, 112],
-    "params": {"view_center": [0.0, 1.03], "view_height": 2.45, "yaw": 0.75, "stance": 0.12, "stride": 0, "walk": 0, "lean": 0, "kneel": 0, "fallen": 0, "breath": 0, "wind": 0, "gust": 0.12, "near_arm": 0.3, "near_elbow": 0.5, "far_arm": 0.1, "far_elbow": 0.6, "weapon_angle": 0.75, "hurt": 0, "role": 2, "weapon": 1, "dye": 0, "draw_bow": 0},
+    "params": {"view_center": [0.0, 1.03], "view_height": 2.45, "yaw": 0.75, "stance": 0.12, "stride": 0, "walk": 0, "lean": 0, "kneel": 0, "prone": 0, "breath": 0, "wind": 0, "gust": 0.12, "near_arm": 0.3, "near_elbow": 0.5, "far_arm": 0.1, "far_elbow": 0.6, "weapon_angle": 0.75, "hurt": 0, "role": 2, "weapon": 1, "dye": 0, "draw_bow": 0},
     "animations": {
       "walk": {"frames": 8, "loop": true, "params": {"walk": [0.0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1.0], "stride": 0.55, "stance": 0, "wind": [0, 0.5, 1], "gust": 0.2}},
       "idle": {"frames": 6, "loop": true, "params": {"breath": [0, 1, 0], "wind": [0, 0.5, 1]}},
@@ -143,31 +143,31 @@
   "knight_sword": {
     "shader": "soldier",
     "size": [112, 112],
-    "params": {"view_center": [0.0, 1.03], "view_height": 2.45, "yaw": -0.75, "stance": 0.12, "stride": 0, "walk": 0, "lean": 0, "kneel": 0, "fallen": 0, "breath": 0, "wind": 0, "gust": 0.12, "near_arm": 0.35, "near_elbow": 0.7, "far_arm": 0.1, "far_elbow": 0.6, "weapon_angle": 2.2, "hurt": 0, "weapon": 1},
+    "params": {"view_center": [0.0, 1.03], "view_height": 2.45, "yaw": -0.75, "stance": 0.12, "stride": 0, "walk": 0, "lean": 0, "kneel": 0, "prone": 0, "breath": 0, "wind": 0, "gust": 0.12, "near_arm": 0.35, "near_elbow": 0.7, "far_arm": 0.1, "far_elbow": 0.6, "weapon_angle": 2.2, "hurt": 0, "weapon": 1},
     "animations": {
       "idle": {"frames": 6, "loop": true, "params": {"breath": [0, 1, 0], "wind": [0, 0.5, 1]}},
       "walk": {"frames": 8, "loop": true, "params": {"walk": [0.0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1.0], "stride": 0.55, "stance": 0, "wind": [0, 0.5, 1], "gust": 0.2}},
       "run": {"frames": 8, "loop": true, "params": {"walk": [0.0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1.0], "stride": 0.95, "stance": 0, "lean": 0.22, "wind": [0, 0.5, 1], "gust": 0.3, "near_arm": 0.9, "near_elbow": 1.0, "weapon_angle": 2.6}},
       "attack": {"frames": 6, "params": {"near_arm": [1.4, 2.9, 2.7, 0.9, 0.6], "near_elbow": [0.7, 0.9, 0.4, 0.1, 0.3], "weapon_angle": [2.4, 4.2, 3.6, 1.3, 1.0], "lean": [0, -0.15, 0.1, 0.35, 0.25], "stance": [0.12, 0.12, 0.2, 0.24, 0.2], "wind": [0, 1]}},
-      "fall": {"frames": 5, "params": {"weapon_angle": [2.2, 2.8, 3.1], "fallen": [0, 0.35, 1, 1], "hurt": [1, 0.5, 0], "near_arm": [0.6, 2.0, 2.4], "far_arm": [0.4, 1.6, 2.0], "gust": [0.2, 0]}}
+      "fall": {"frames": 5, "params": {"prone": [0, 0.3, 1, 1], "hurt": [1, 0.5, 0], "stance": [0.12, 0.03], "near_arm": [0.6, 1.6, 2.75], "near_elbow": [0.7, 0.3], "far_arm": [0.4, 0.2, 0.15], "far_elbow": [0.6, 0.2], "weapon_angle": [2.2, 2.6, 2.9], "gust": [0.2, 0.02]}}
     }
   },
   "knight_gun": {
     "shader": "soldier",
     "size": [112, 112],
-    "params": {"view_center": [0.0, 1.03], "view_height": 2.45, "yaw": -0.75, "stance": 0.12, "stride": 0, "walk": 0, "lean": 0, "kneel": 0, "fallen": 0, "breath": 0, "wind": 0, "gust": 0.12, "near_arm": 0.35, "near_elbow": 1.0, "far_arm": 0.5, "far_elbow": 1.1, "weapon_angle": 2.25, "hurt": 0, "weapon": 2},
+    "params": {"view_center": [0.0, 1.03], "view_height": 2.45, "yaw": -0.75, "stance": 0.12, "stride": 0, "walk": 0, "lean": 0, "kneel": 0, "prone": 0, "breath": 0, "wind": 0, "gust": 0.12, "near_arm": 0.35, "near_elbow": 1.0, "far_arm": 0.5, "far_elbow": 1.1, "weapon_angle": 2.25, "hurt": 0, "weapon": 2},
     "animations": {
       "idle": {"frames": 6, "loop": true, "params": {"breath": [0, 1, 0], "wind": [0, 0.5, 1]}},
       "walk": {"frames": 8, "loop": true, "params": {"walk": [0.0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1.0], "stride": 0.55, "stance": 0, "wind": [0, 0.5, 1], "gust": 0.2}},
       "run": {"frames": 8, "loop": true, "params": {"walk": [0.0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1.0], "stride": 0.95, "stance": 0, "lean": 0.22, "wind": [0, 0.5, 1], "gust": 0.3}},
       "attack": {"frames": 4, "loop": false, "params": {"near_arm": [1.25, 1.2, 1.45, 1.25], "near_elbow": 0.25, "far_arm": 1.35, "far_elbow": 0.3, "weapon_angle": [1.57, 1.57, 1.85, 1.57], "lean": [0, 0, -0.12, 0]}},
-      "fall": {"frames": 5, "params": {"weapon_angle": [2.2, 2.8, 3.1], "fallen": [0, 0.35, 1, 1], "hurt": [1, 0.5, 0], "near_arm": [0.6, 2.0, 2.4], "far_arm": [0.4, 1.6, 2.0], "gust": [0.2, 0]}}
+      "fall": {"frames": 5, "params": {"prone": [0, 0.3, 1, 1], "hurt": [1, 0.5, 0], "stance": [0.12, 0.03], "near_arm": [0.6, 1.6, 2.75], "near_elbow": [0.7, 0.3], "far_arm": [0.4, 0.2, 0.15], "far_elbow": [0.6, 0.2], "weapon_angle": [2.2, 2.6, 2.9], "gust": [0.2, 0.02]}}
     }
   },
   "portrait_knight_sword": {
     "shader": "soldier",
     "size": [48, 48],
-    "params": {"view_center": [0.02, 1.29], "view_height": 0.76, "yaw": -0.95, "stance": 0.12, "stride": 0, "walk": 0, "lean": 0, "kneel": 0, "fallen": 0, "breath": 0, "wind": 0, "gust": 0.12, "hurt": 0, "near_arm": 0.35, "near_elbow": 1.5, "far_arm": 0.1, "far_elbow": 0.6, "weapon_angle": 2.6, "weapon": 1},
+    "params": {"view_center": [0.02, 1.29], "view_height": 0.76, "yaw": -0.95, "stance": 0.12, "stride": 0, "walk": 0, "lean": 0, "kneel": 0, "prone": 0, "breath": 0, "wind": 0, "gust": 0.12, "hurt": 0, "near_arm": 0.35, "near_elbow": 1.5, "far_arm": 0.1, "far_elbow": 0.6, "weapon_angle": 2.6, "weapon": 1},
     "animations": {
       "face": {"frames": 1, "params": {}}
     }
@@ -175,7 +175,7 @@
   "portrait_knight_gun": {
     "shader": "soldier",
     "size": [48, 48],
-    "params": {"view_center": [0.02, 1.29], "view_height": 0.76, "yaw": -0.95, "stance": 0.12, "stride": 0, "walk": 0, "lean": 0, "kneel": 0, "fallen": 0, "breath": 0, "wind": 0, "gust": 0.12, "hurt": 0, "near_arm": 0.35, "near_elbow": 1.0, "far_arm": 0.5, "far_elbow": 1.1, "weapon_angle": 2.6, "weapon": 2},
+    "params": {"view_center": [0.02, 1.29], "view_height": 0.76, "yaw": -0.95, "stance": 0.12, "stride": 0, "walk": 0, "lean": 0, "kneel": 0, "prone": 0, "breath": 0, "wind": 0, "gust": 0.12, "hurt": 0, "near_arm": 0.35, "near_elbow": 1.0, "far_arm": 0.5, "far_elbow": 1.1, "weapon_angle": 2.6, "weapon": 2},
     "animations": {
       "face": {"frames": 1, "params": {}}
     }
@@ -184,7 +184,7 @@
     "shader": "magellan",
     "size": [176, 144],
     "outline": [16, 10, 24],
-    "params": {"view_center": [0.0, 1.38], "view_height": 3.15, "yaw": -0.75, "stance": 0.12, "stride": 0, "walk": 0, "lean": 0, "kneel": 0, "fallen": 0, "breath": 0, "wind": 0, "gust": 0.16, "near_arm": 0.35, "near_elbow": 0.55, "far_arm": 0.0, "far_elbow": 0.5, "weapon_angle": 1.25, "hurt": 0, "drawn": true, "dark_edge": 0},
+    "params": {"view_center": [0.0, 1.38], "view_height": 3.15, "yaw": -0.75, "stance": 0.12, "stride": 0, "walk": 0, "lean": 0, "kneel": 0, "prone": 0, "breath": 0, "wind": 0, "gust": 0.16, "near_arm": 0.35, "near_elbow": 0.55, "far_arm": 0.0, "far_elbow": 0.5, "weapon_angle": 1.25, "hurt": 0, "drawn": true, "dark_edge": 0},
     "animations": {
       "wait": {"frames": 6, "loop": true, "params": {"drawn": false, "breath": [0, 1, 0], "wind": [0, 0.5, 1], "near_arm": 0.75, "near_elbow": 0.35, "stance": 0.07}},
       "stride": {"frames": 8, "loop": true, "params": {"walk": [0.0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1.0], "stride": 0.55, "stance": 0, "wind": [0, 0.5, 1], "gust": 0.3, "drawn": false, "near_arm": 0.2}},
@@ -201,7 +201,7 @@
     "shader": "magellan",
     "size": [48, 48],
     "outline": [16, 10, 24],
-    "params": {"view_center": [0.02, 1.29], "view_height": 0.76, "yaw": -0.95, "stance": 0.12, "stride": 0, "walk": 0, "lean": 0, "kneel": 0, "fallen": 0, "breath": 0, "wind": 0, "gust": 0.16, "near_arm": 0.35, "near_elbow": 0.55, "far_arm": 0.0, "far_elbow": 0.5, "weapon_angle": 1.25, "hurt": 0, "drawn": false, "dark_edge": 0},
+    "params": {"view_center": [0.02, 1.29], "view_height": 0.76, "yaw": -0.95, "stance": 0.12, "stride": 0, "walk": 0, "lean": 0, "kneel": 0, "prone": 0, "breath": 0, "wind": 0, "gust": 0.16, "near_arm": 0.35, "near_elbow": 0.55, "far_arm": 0.0, "far_elbow": 0.5, "weapon_angle": 1.25, "hurt": 0, "drawn": false, "dark_edge": 0},
     "animations": {
       "face": {"frames": 1, "params": {}}
     }

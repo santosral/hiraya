@@ -23,6 +23,8 @@ uniform float gust = 0.15;
 uniform float kneel = 0.0;
 // How far apart her feet are, for a fighting pose.
 uniform float stance = 0.0;
+// 1 lies flat on the chest, with the staff beside her.
+uniform float prone = 0.0;
 uniform bool has_staff = true;
 
 vec3 amihan_color(int id) {
@@ -46,6 +48,7 @@ vec2 amihan_scene(vec3 p) {
 	// Mirrored so that the staff is in the far hand and leaves the face clear.
 	p.z = -p.z;
 	float ground = -p.y;
+	p = fall_forward(p, prone);
 	p.y += kneel * 0.34;
 	p.xy = turn(-lean * smoothstep(0.0, 1.0, p.y)) * p.xy;
 	float swing = sin(walk * TAU) * stride;
@@ -84,6 +87,7 @@ vec2 amihan_scene(vec3 p) {
 	// Her shawl flies behind her, with woven stripes near its end.
 	float drape = sin(p.z * 26.0) * 0.012 * smoothstep(1.0, 0.6, p.y);
 	vec3 shawl_end = vec3(0.34 + gust * 0.85, 0.44 + gust * 0.35 + sway, 0.0);
+	shawl_end = mix(shawl_end, vec3(0.10, 0.36, -0.12), prone);
 	vec3 cp = vec3(p.xy, p.z * 0.62);
 	float along = dot(p - vec3(0.09, 0.99 + bob, 0.0), normalize(shawl_end - vec3(0.09, 0.99 + bob, 0.0)));
 	float reach = length(shawl_end - vec3(0.09, 0.99 + bob, 0.0));
@@ -110,7 +114,7 @@ vec2 amihan_scene(vec3 p) {
 
 	// Head.
 	vec3 head = vec3(-0.03, 1.30 + head_bob(breath), 0.0);
-	vec3 h = p - head;
+	vec3 h = look_aside(p - head, prone);
 	d = join(d, vec2(tube(p, vec3(0.0, 1.05, 0.0), head, 0.05, 0.05), float(SKIN)));
 	int eye = head_eye(h);
 	int part = eye == EYE_LASH ? EYE : eye == EYE_WHITE ? SHINE : eye == EYE_IRIS ? IRIS : SKIN;
@@ -136,6 +140,7 @@ vec2 amihan_scene(vec3 p) {
 
 	// A carved staff: a horned crescent holds a moonstone, with feathers tied below.
 	if (has_staff) {
+		p = let_go(p, near_hand, vec3(-0.07, 0.70, -0.74), prone);
 		vec3 up = normalize(mix(vec3(-0.10, 1.0, 0.0), vec3(-0.38, 1.0, 0.0), raise));
 		vec3 top = near_hand + up * 0.62;
 		d = join(d, vec2(tube(p, near_hand - up * 0.72, top, 0.036, 0.036) + 0.006 * sin(dot(p, up) * 46.0), float(WOOD)));
@@ -148,5 +153,5 @@ vec2 amihan_scene(vec3 p) {
 		d = join(d, vec2(tube(p, knot, knot + vec3(0.10 + gust * 0.3, -0.18 + sway, 0.02), 0.022, 0.030), float(SHAWL)));
 		d = join(d, vec2(tube(p, knot, knot + vec3(0.03 + gust * 0.2, -0.21 + sway, -0.03), 0.020, 0.026), float(BARO)));
 	}
-	return vec2(max(d.x, ground * step(0.01, kneel)), d.y);
+	return vec2(max(d.x, ground * step(0.01, kneel + prone)), d.y);
 }

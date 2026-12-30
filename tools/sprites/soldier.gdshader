@@ -30,7 +30,7 @@ vec2 wear(vec2 d, float shape, int id) {
 vec2 scene(vec3 world) {
 	Body b = pose_body(to_rig(world, true));
 	vec3 p = b.p;
-	vec3 h = p - b.head;
+	vec3 h = head_space(b);
 	vec3 hm = vec3(h.xy, abs(h.z));
 	vec2 d = vec2(100.0, 0.0);
 	float around = atan(p.z, p.x);
@@ -72,6 +72,7 @@ vec2 scene(vec3 world) {
 	float brim = max(length(h.xz * vec2(0.80, 1.05) - vec2(0.02, 0.0)) - 0.27, abs(h.y - rise) - 0.016);
 	d = wear(d, brim * 0.7, IRON);
 
+	p = weapon_space(b);
 	if (weapon == 1) {
 		vec3 way = aim(weapon_angle);
 		vec3 edge = vec3(way.y, -way.x, 0.0);

@@ -7,8 +7,8 @@ uniform float stride = 0.0;
 uniform float stance = 0.12;
 uniform float lean = 0.0;
 uniform float kneel = 0.0;
-// 1 lies flat on the back.
-uniform float fallen = 0.0;
+// 1 lies flat on the chest.
+uniform float prone = 0.0;
 uniform float breath = 0.0;
 uniform float wind = 0.0;
 uniform float gust = 0.12;
@@ -50,9 +50,7 @@ vec3 aim(float angle) {
 Body pose_body(vec3 p) {
 	Body b;
 	b.ground = -p.y;
-	// Falls over backward, onto the ground, and stays in the middle of the picture.
-	p -= vec3(-0.62, 0.13, 0.0) * fallen;
-	p.xy = turn(fallen * 1.5) * p.xy;
+	p = fall_forward(p, prone);
 	p.y += kneel * 0.30;
 	p.xy = turn(-lean * smoothstep(0.0, 1.0, p.y)) * p.xy;
 	b.p = p;
@@ -81,9 +79,18 @@ Body pose_body(vec3 p) {
 	return b;
 }
 
+// Where the head and what the near hand holds are, for `head_*` and weapons.
+vec3 head_space(Body b) {
+	return look_aside(b.p - b.head, prone);
+}
+
+vec3 weapon_space(Body b) {
+	return let_go(b.p, b.near_hand, vec3(-0.05, 0.62, -0.78), prone);
+}
+
 // Keeps what a kneeling or falling character wears from sinking into the ground.
 float above_ground(Body b, float d) {
-	return kneel + fallen > 0.01 ? max(d, b.ground) : d;
+	return kneel + prone > 0.01 ? max(d, b.ground) : d;
 }
 
 float body_legs(Body b, float thigh, float ankle) {

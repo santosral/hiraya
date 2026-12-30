@@ -65,7 +65,7 @@ vec2 amihan(vec2 d, vec3 p, float sway) {
 vec2 scene(vec3 world) {
 	Body b = pose_body(to_rig(world, false));
 	vec3 p = b.p;
-	vec3 h = p - b.head;
+	vec3 h = head_space(b);
 	vec2 d = vec2(100.0, 0.0);
 	float around = atan(p.z, p.x);
 
@@ -108,11 +108,12 @@ vec2 scene(vec3 world) {
 	float belt = tube(p, vec3(0.0, 0.70, 0.0), vec3(0.0, 0.77, 0.0), 0.150, 0.146);
 	d = wear(d, max(belt, abs(p.y - 0.735) - 0.055), diamond < 0.045 ? GOLD : SASH);
 	vec3 loose = vec3(0.28 + gust * 0.6, 0.44 + gust * 0.3 + b.sway, -0.10);
+	loose = mix(loose, vec3(0.17, 0.46, -0.16), prone);
 	d = wear(d, tube(p, vec3(0.13, 0.74, -0.08), loose, 0.030, 0.050), length(p - loose) < 0.075 ? GOLD : SASH);
 
 	// The scabbard, with the hilt above it when the blade is put away.
 	vec3 mouth = vec3(-0.17, 0.78, -0.19);
-	vec3 back = normalize(vec3(0.92, -0.34, -0.06));
+	vec3 back = normalize(mix(vec3(0.92, -0.34, -0.06), vec3(0.10, -1.0, -0.10), prone));
 	d = wear(d, tube(p, mouth, mouth + back * 0.80, 0.030, 0.024), dot(p - mouth, back) > 0.74 ? GOLD : LACQUER);
 	if (!drawn) {
 		d = wear(d, ball(p, mouth, 0.046), GOLD);
@@ -134,7 +135,7 @@ vec2 scene(vec3 world) {
 	if (carries) {
 		d = amihan(d, p, b.sway);
 	} else if (drawn) {
-		d = katana(d, p, b.near_hand, aim(weapon_angle));
+		d = katana(d, weapon_space(b), b.near_hand, aim(weapon_angle));
 	}
 	return vec2(above_ground(b, d.x), d.y);
 }

@@ -66,7 +66,7 @@ vec2 bow(vec2 d, vec3 p, vec3 hand, vec3 string_hand) {
 vec2 scene(vec3 world) {
 	Body b = pose_body(to_rig(world, false));
 	vec3 p = b.p;
-	vec3 h = p - b.head;
+	vec3 h = head_space(b);
 	vec3 hm = vec3(h.xy, abs(h.z));
 	bool bare = role == WARRIOR;
 	vec2 d = vec2(100.0, 0.0);
@@ -144,10 +144,11 @@ vec2 scene(vec3 world) {
 		}
 	}
 
+	p = weapon_space(b);
 	if (weapon == 1) {
 		d = kampilan(d, p, b.near_hand);
 	} else if (weapon == 2) {
-		d = bow(d, p, b.far_hand, b.near_hand);
+		d = bow(d, p + (b.far_hand - b.near_hand) * prone, b.far_hand, b.near_hand);
 	}
 	return vec2(above_ground(b, d.x), d.y);
 }

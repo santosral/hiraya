@@ -18,6 +18,27 @@ mat2 turn(float a) {
 	return mat2(vec2(cos(a), sin(a)), vec2(-sin(a), cos(a)));
 }
 
+// Turns a standing figure onto its chest, in the middle of the picture. Faces -x.
+vec3 fall_forward(vec3 p, float prone) {
+	p -= vec3(0.66, 0.15, 0.0) * prone;
+	p.xy = turn(-prone * 1.5) * p.xy;
+	return p;
+}
+
+// Turns the head of someone who lies on the chest, so that a cheek rests on the ground.
+vec3 look_aside(vec3 h, float prone) {
+	h.xz = turn(-prone * 1.15) * h.xz;
+	return h;
+}
+
+// The space of something held in a hand. When its owner falls, it ends up flat on the
+// ground at `rest`, beside the body.
+vec3 let_go(vec3 p, vec3 hand, vec3 rest, float prone) {
+	vec3 q = p - mix(hand, rest, prone);
+	q.xz = turn(prone * TAU * 0.25) * q.xz;
+	return q + hand;
+}
+
 float ball(vec3 p, vec3 center, float r) {
 	return length(p - center) - r;
 }

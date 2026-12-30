@@ -31,6 +31,12 @@ static func bottom_of(actor: SpriteActor) -> float:
 	return bottom
 
 
+## How much room the visible part of the current frame takes.
+static func size_of(actor: SpriteActor) -> Vector2:
+	var texture: Texture2D = actor.sprite_frames.get_frame_texture(actor.animation, actor.frame)
+	return Vector2(texture.get_image().get_used_rect().size) * actor.pixel_size
+
+
 ## The lowest visible pixel of every column of the current frame, seen from the sprite's origin.
 static func outline_of(actor: SpriteActor) -> PackedVector2Array:
 	var texture: Texture2D = actor.sprite_frames.get_frame_texture(actor.animation, actor.frame)
