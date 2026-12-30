@@ -4,9 +4,11 @@ extends PanelContainer
 ## Works with keyboard, gamepad and mouse, because every entry is a focusable button.
 
 signal chosen(action: BattleAction, target: Combatant)
+## Whom to point at: the actor, the target in focus, or nobody.
+signal aimed(fighter: Combatant)
 
 var _actor: Combatant
-var _targets: Array[Combatant] = []
+var _state: BattleState
 var _action: BattleAction
 var _title: Label = UiTheme.label("", 28, UiTheme.GOLD, UiTheme.TITLE_FONT)
 var _list: VBoxContainer = VBoxContainer.new()
@@ -32,9 +34,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		_list_actions()
 
 
-func open(actor: Combatant, targets: Array[Combatant]) -> void:
+func open(actor: Combatant, state: BattleState) -> void:
 	_actor = actor
-	_targets = targets
+	_state = state
 	show()
 	_list_actions()
 
@@ -42,7 +44,8 @@ func open(actor: Combatant, targets: Array[Combatant]) -> void:
 func _list_actions() -> void:
 	var previous: BattleAction = _action
 	_action = null
-	_clear(_actor.data.display_name)
+	_clear(_actor.label)
+	aimed.emit(_actor)
 	for action: BattleAction in _actor.data.actions:
 		var label: String = action.display_name
 		if action.mp_cost > 0:
@@ -61,14 +64,17 @@ func _pick_action(action: BattleAction) -> void:
 	if action.hits_all:
 		_finish(action, null)
 		return
-	if _targets.size() == 1:
-		_finish(action, _targets[0])
+	var targets: Array[Combatant] = _state.targets_for(_actor, action)
+	if targets.size() == 1:
+		_finish(action, targets[0])
 		return
 	_action = action
 	_clear("%s: choose a target" % action.display_name)
-	for target: Combatant in _targets:
+	for target: Combatant in targets:
 		var health: String = "%d of %d HP" % [target.hp, target.data.max_hp]
-		_add_entry(target.data.display_name, health, _pick_target.bind(target))
+		_add_entry(target.label, health, _pick_target.bind(target)).focus_entered.connect(
+			aimed.emit.bind(target)
+		)
 	_focus_first()
 
 
@@ -80,6 +86,7 @@ func _pick_target(target: Combatant) -> void:
 func _finish(action: BattleAction, target: Combatant) -> void:
 	_action = null
 	hide()
+	aimed.emit(null)
 	chosen.emit(action, target)
 
 

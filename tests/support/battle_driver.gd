@@ -18,8 +18,10 @@ static func press(battle: Battle, text: String) -> void:
 ## Ends the battle at the next chance. Godot leaks what a paused coroutine holds when its
 ## node is freed, so tests let every battle finish.
 static func finish(battle: Battle, won: bool) -> void:
+	# The menu of either hero, then its list of targets.
+	for attempt: int in 2:
+		if button(battle, "") != null:
+			press(battle, "")
 	for combatant: Combatant in battle.state.combatants:
 		if combatant.data.is_hero != won:
 			combatant.hp = 0
-	if button(battle, "Attack") != null:
-		press(battle, "Attack")

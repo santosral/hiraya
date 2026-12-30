@@ -43,6 +43,7 @@ func refresh() -> void:
 	_mp_text.text = "MP  %d / %d" % [_hero.mp, _hero.data.max_mp]
 	var is_low: bool = _hero.hp <= _hero.data.max_hp * LOW_HP
 	_hp_text.add_theme_color_override("font_color", UiTheme.ENEMY if is_low else Color.WHITE)
+	modulate = Color.WHITE if _hero.is_alive() else Color(0.55, 0.5, 0.55)
 	var tween: Tween = create_tween().set_parallel()
 	tween.tween_property(_hp, "value", _hero.hp, 0.35)
 	tween.tween_property(_mp, "value", _hero.mp, 0.35)

@@ -14,9 +14,7 @@ func _init(enemy: Combatant) -> void:
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_theme_constant_override("separation", 2)
-	var title: Label = UiTheme.label(
-		combatant.data.display_name, 28, Color.WHITE, UiTheme.BOLD_FONT
-	)
+	var title: Label = UiTheme.label(combatant.label, 28, Color.WHITE, UiTheme.BOLD_FONT)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(title)
 	add_child(_bar)

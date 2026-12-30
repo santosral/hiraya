@@ -20,12 +20,12 @@ func show_turns(turns: Array[Combatant]) -> void:
 		remove_child(child)
 		child.queue_free()
 	for index: int in turns.size():
-		var data: CombatantData = turns[index].data
-		shown.append(data.id)
-		add_child(_card(data, index))
+		shown.append(turns[index].key)
+		add_child(_card(turns[index], index))
 
 
-func _card(data: CombatantData, index: int) -> Control:
+func _card(fighter: Combatant, index: int) -> Control:
+	var data: CombatantData = fighter.data
 	var is_now: bool = index == 0
 	var side: float = NOW_SIZE if is_now else NEXT_SIZE
 	var column: VBoxContainer = VBoxContainer.new()
@@ -48,7 +48,7 @@ func _card(data: CombatantData, index: int) -> Control:
 	frame.add_child(face)
 	column.add_child(frame)
 	if index < 2:
-		var caption: Label = UiTheme.label(data.display_name if is_now else "Next", 26)
+		var caption: Label = UiTheme.label(fighter.label if is_now else "Next", 26)
 		caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		column.add_child(caption)
 	return column

@@ -34,6 +34,15 @@ func shown_text() -> String:
 	return _text.text if _box.modulate.a > 0.0 else ""
 
 
+## Makes room below, for panels that reach across the bottom of the screen.
+func lift(room: float) -> void:
+	_box.offset_bottom = -maxf(BOTTOM, room)
+
+
+func area() -> Rect2:
+	return _speaker.get_global_rect().merge(_text.get_global_rect())
+
+
 func _on_line_started(id: String) -> void:
 	_speaker.text = VoiceLines.speaker(id)
 	_text.text = VoiceLines.text(id)

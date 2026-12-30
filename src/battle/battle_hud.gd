@@ -5,6 +5,8 @@ extends CanvasLayer
 signal chosen(action: BattleAction, target: Combatant)
 
 const MARGIN: float = 44.0
+## The height that the panels of a party take at the bottom.
+const PANEL_ROOM: float = 256.0
 
 var _state: BattleState
 var _cast: BattleCast
@@ -12,7 +14,10 @@ var _camera: Camera3D
 var _root: Control = Control.new()
 var _turns: TurnBar = TurnBar.new()
 var _menu: CommandMenu = CommandMenu.new()
-var _status: PartyStatus
+var _party: HBoxContainer = HBoxContainer.new()
+var _statuses: Array[PartyStatus] = []
+var _marker: TargetMarker = TargetMarker.new()
+var _marked: Combatant
 var _banner: Label = UiTheme.label("", 40, UiTheme.GOLD, UiTheme.TITLE_FONT)
 var _banner_tween: Tween
 var _enemy_bars: Array[EnemyBar] = []
@@ -34,20 +39,30 @@ func _ready() -> void:
 		var bar: EnemyBar = EnemyBar.new(enemy)
 		_root.add_child(bar)
 		_enemy_bars.append(bar)
-	_status = PartyStatus.new(_state.living(true)[0])
+	for hero: Combatant in _state.living(true):
+		_statuses.append(PartyStatus.new(hero))
+		_party.add_child(_statuses[-1])
+	_root.add_child(_marker)
 	_pin(_turns, Control.PRESET_CENTER_TOP, 22.0)
 	_pin(_banner, Control.PRESET_CENTER_TOP, 190.0)
 	_pin(_menu, Control.PRESET_BOTTOM_LEFT, MARGIN)
-	_pin(_status, Control.PRESET_BOTTOM_RIGHT, MARGIN)
+	_pin(_party, Control.PRESET_BOTTOM_RIGHT, MARGIN)
 	_menu.chosen.connect(chosen.emit)
+	_menu.aimed.connect(_mark)
 	_banner.modulate.a = 0.0
 
 
 func _process(_delta: float) -> void:
 	for bar: EnemyBar in _enemy_bars:
-		var head: Vector3 = _cast.head_of(bar.combatant.data.id)
+		var head: Vector3 = _cast.head_of(bar.combatant.key)
 		var at: Vector2 = _camera.unproject_position(head)
 		bar.position = at - Vector2(bar.size.x / 2.0, bar.size.y)
+	_marker.visible = _marked != null
+	if _marked != null:
+		# Above the name and the HP bar of an enemy.
+		var gap: float = 10.0 if _marked.data.is_hero else 64.0
+		var above: Vector2 = _camera.unproject_position(_cast.head_of(_marked.key))
+		_marker.position = above - Vector2(0.0, gap)
 
 
 func show_turns(turns: Array[Combatant]) -> void:
@@ -55,11 +70,17 @@ func show_turns(turns: Array[Combatant]) -> void:
 
 
 func ask(actor: Combatant) -> void:
-	_menu.open(actor, _state.targets_for(actor))
+	_menu.open(actor, _state)
+
+
+## Points at a fighter, or at nobody.
+func _mark(fighter: Combatant) -> void:
+	_marked = fighter
 
 
 func refresh() -> void:
-	_status.refresh()
+	for status: PartyStatus in _statuses:
+		status.refresh()
 	for bar: EnemyBar in _enemy_bars:
 		bar.refresh()
 
@@ -76,7 +97,14 @@ func announce(text: String) -> void:
 
 ## A number that pops out of whoever was hit.
 func show_damage(at: Vector3, amount: int, on_hero: bool) -> void:
-	var color: Color = Color(1.0, 0.45, 0.4) if on_hero else Color.WHITE
+	_pop_number(at, amount, Color(1.0, 0.45, 0.4) if on_hero else Color.WHITE)
+
+
+func show_healing(at: Vector3, amount: int) -> void:
+	_pop_number(at, amount, Color(0.55, 1.0, 0.6))
+
+
+func _pop_number(at: Vector3, amount: int, color: Color) -> void:
 	var number: Label = UiTheme.label(str(amount), 72, color, UiTheme.BOLD_FONT)
 	_root.add_child(number)
 	number.position = _camera.unproject_position(at) - number.size / 2.0
