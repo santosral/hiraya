@@ -75,6 +75,21 @@ static func embers(area: Vector3, amount: int, drift: Vector3) -> GPUParticles3D
 	return ash
 
 
+## Pollen and dust that hang in the sunlight.
+static func motes(area: Vector3, amount: int) -> GPUParticles3D:
+	var pale: Array[Color] = [
+		Color(1.0, 0.95, 0.75, 0.0), Color(1.0, 0.95, 0.75, 0.55), Color(1.0, 0.95, 0.75, 0.0)
+	]
+	var dust: GPUParticles3D = Particles.emitter(amount, 7.0, pale, 0.055, true)
+	var process: ParticleProcessMaterial = dust.process_material
+	Particles.box(process, area)
+	process.gravity = Vector3(0.02, -0.01, 0.0)
+	process.turbulence_enabled = true
+	process.turbulence_noise_strength = 0.3
+	dust.preprocess = 7.0
+	return dust
+
+
 static func explosion(parent: Node3D, at: Vector3, size: float) -> void:
 	var blast: GPUParticles3D = Particles.burst(parent, at, 46, 0.8, FIRE_COLORS, 1.6 * size, true)
 	Particles.spray(blast, 5.0 * size, 180.0, Vector3(0, 1.5, 0), 5.0 * size)

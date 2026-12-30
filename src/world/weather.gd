@@ -84,6 +84,17 @@ static func ashen() -> Weather:
 	)
 
 
+## A clear, quiet morning under tall bamboo.
+static func clear() -> Weather:
+	return Weather.new(
+		(
+			[0x3f7cb8ff, 0x8fc4d8ff, 0xf4ecc8ff, 0x7fa99cff, 0xa8bccaff]
+			+ [0xffeec8ff, 0xc6dcc4ff, 0x143c48ff, 0x2f7068ff]
+		),
+		0.5
+	)
+
+
 ## Lights a scene. Only one may exist at a time.
 func apply(parent: Node3D, fog_from: float, fog_to: float) -> void:
 	var world: WorldEnvironment = WorldEnvironment.new()
