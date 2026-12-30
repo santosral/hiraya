@@ -63,7 +63,7 @@ Python only runs the tools. The game itself is all GDScript.
 | `tests/` | Rules in `unit/`, scenes and input in `scene/` |
 | `assets/` | Sprites, textures, music, sounds, voices and fonts |
 | `tools/` | Checks, the playtest, and the makers of sprites, sounds and voices |
-| `docs/` | Specs, decisions, lore and the error log |
+| `docs/` | Specs, decisions, reviews, lore and the error log |
 
 Start with [the spec of the current chapter](docs/specs/road-to-cainta.md). [CLAUDE.md](CLAUDE.md) holds the rules for code, commits and assets, and people follow them too.
 

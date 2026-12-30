@@ -1,6 +1,6 @@
 # Movement, light and sound
 
-**Status:** in progress. Requested by the owner on 2026-12-30, after the town of `road-to-cainta.md`.
+**Status:** built. The owner has still to judge the last point. Requested by the owner on 2026-12-30, after the town of `road-to-cainta.md`.
 
 ## Intent
 
@@ -37,22 +37,22 @@ Each step has its test first, then `/verify` and `/code-review`.
 ## Acceptance criteria
 
 ### Movement
-- [ ] Each of the eight directions shows its own view, and standing still keeps it
-- [ ] One step covers the same ground at every speed, within 10%
-- [ ] Hair and cloth swing on after she stops, then settle (before and after images)
-- [ ] Running works with keyboard and gamepad, and Kaito stays close
-- [ ] No battle starts in town when running either
+- [x] Each of the eight directions shows its own view, and standing still keeps it (`test_gait.gd`)
+- [x] One step covers the same ground at every speed, within 10% (`test_gait.gd`)
+- [x] Hair and cloth swing on after she stops, then settle (`test_gait.gd`, picture series)
+- [x] Running works with keyboard and gamepad, and Kaito stays close (`test_road.gd`, with simulated input; no real gamepad was used)
+- [x] No battle starts in town when running either (`test_calm.gd`)
 
 ### Light
-- [ ] Every human who appears in the world has a normal map (test)
-- [ ] The camp fire and the smithy light the near side only (before and after images)
-- [ ] 60 FPS or more in every part
+- [x] Every human who appears in the world has a normal map (`test_sprite_actor.gd`)
+- [x] The camp fire and the smithy light the near side only (before and after images)
+- [x] 60 FPS or more in every part (`tools/playtest.py --build`: 74 or more)
 
 ### Sound
-- [ ] Every sword sound comes from a recording and is credited
-- [ ] Repeated hits and steps vary (test)
-- [ ] Steps on the bridge sound like wood (test)
-- [ ] All music is within 2 dB of the same loudness (measured)
+- [x] Every sword sound comes from a recording and is credited (`tools/make_blades.py`, `assets/CREDITS.md`)
+- [x] Repeated hits and steps vary (`test_audio.gd`)
+- [x] Steps on the bridge sound like wood (`test_audio.gd`)
+- [x] All music is within 2 dB of the same loudness (measured with ebur128: 0.8 dB apart)
 
 ### For the owner to judge
 - [ ] How walking and running feel, whether the swords sound real, and the music

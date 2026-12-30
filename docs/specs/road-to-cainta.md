@@ -1,6 +1,6 @@
 # Chapter 2: the road to Cainta
 
-**Status:** story and scope approved by the owner on 2026-12-30. Steps 1 to 3 are built; 4 and 5 are not.
+**Status:** story and scope approved by the owner on 2026-12-30. All steps are built. The owner has still to judge the points at the end.
 
 ## Intent
 
@@ -65,7 +65,7 @@ Each step can be played, passes `/verify` and is reviewed before the next one st
 
 ## Acceptance criteria
 
-Steps 1 to 3 were checked on 2026-12-30. Each proof names the test, or what was looked at.
+Everything was checked on 2026-12-30. Each proof names the test, or what was looked at.
 
 Not every test was seen failing before its feature was written. To make up for that, 20 behaviours were removed one at a time in a copy of the game, and each removal made its test fail. One test had to be made stricter first, and one was missing.
 
@@ -79,35 +79,35 @@ Not every test was seen failing before its feature was written. To make up for t
 - [x] Amihan walks in every direction with keyboard and gamepad, and Kaito follows without getting stuck (`test_road.gd`)
 - [x] Nobody can leave the area or walk through houses, trees or water (`test_road.gd`, `test_road_map.gd`)
 - [x] The trail leads to the gate of Cainta (`test_road.gd`, bot)
-- [ ] The gate leads into the town. Until step 4 it shows a temporary demo message.
+- [x] The gate leads into the town (`test_main.gd`, bot)
 
 ### Battles
 - [x] The same seed and path give the same encounters, and the minimum distance is respected (`test_encounters.gd`)
 - [x] No battle starts during dialogue (`test_main.gd`)
-- [ ] No battle starts in the town
+- [x] No battle starts in the town (`test_calm.gd`: walks four times the longest encounter distance in the streets, at the gate and in both houses, and runs it in the streets)
 - [x] Both heroes take turns, choose actions and targets, and can be knocked out (`test_skirmish.gd`, `test_skirmish_rules.gd`)
 - [x] Heal never goes above full HP, and Langit's Breath works once per battle (`test_skirmish_rules.gd`)
 - [x] Simulated battles show that sensible play wins and that careless play can lose (`test_skirmish_rules.gd`: 100 of 100 sensible; 22 to 56 of 100 careless against two knights)
 - [x] After a win the party is back on the same spot with full HP and MP (`test_main.gd`)
 
 ### Town
-- [ ] The guest house and the smithy can be entered and left, and Kaito comes along
-- [ ] At least five people can be talked to, besides the leader
-- [ ] Nobody walks through houses or water, and the bridge joins the two halves
-- [ ] The leader shows the demo message, which no longer appears after the duel; walking works afterwards
-- [ ] Nothing in the town suggests an exit or quest that does not exist
+- [x] The guest house and the smithy can be entered and left, and Kaito comes along (`test_calm.gd`, bot, screenshots)
+- [x] At least five people can be talked to, besides the leader (`test_town.gd`, `test_town_tour.gd`: five in the streets and one in each house)
+- [x] Nobody walks through houses or water, and the bridge joins the two halves (`test_town.gd`, `test_town_map.gd`)
+- [x] The leader shows the demo message, which no longer appears after the duel; walking works afterwards (`test_main.gd`, bot)
+- [x] Nothing in the town suggests an exit or quest that does not exist (`test_town.gd` checks every line for such words; all lines were read)
 
 ### Whole game
 - [x] Music, effects and subtitles in every part so far; voices in the rescue and the camp
-- [ ] The same in the town, with voices in the leader's scene
+- [x] The same in the town, with voices in the leader's scene (bot, recording)
 - [x] Kaito uses the shared base sprite design and was compared with the references (`tools/compare_sprites.py`)
-- [ ] The townspeople do too
+- [x] The townspeople do too (`tools/compare_sprites.py`)
 - [x] A bot plays the exported build from the title to the gate with no errors, at 74 FPS or more
-- [ ] It does so up to the final demo message in the town
+- [x] It does so up to the final demo message in the town (`tools/playtest.py --build`: through both houses to the message, then walks on, 74 FPS or more in every part)
 
 ### Flaws from the first three steps
-- [ ] No part of Langit is ever below the ground
-- [ ] Everyone who is knocked out lies on the chest
+- [x] No part of Langit is ever below the ground (`test_langit.gd`, before and after images)
+- [x] Everyone who is knocked out lies on the chest (`test_fallen.gd`, before and after images. No Resonance or Octopath picture of a knocked-out character was found, so the pose follows the owner's description)
 
 ### For the owner to judge
 - [ ] Kaito's look and voice, how walking feels, how often battles start, and how hard they are
