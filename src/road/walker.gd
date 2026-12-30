@@ -40,11 +40,12 @@ func _physics_process(delta: float) -> void:
 	elif _goal_time > 0.0:
 		_goal_time -= delta
 		wish = Vector2(_goal.x - position.x, _goal.z - position.z).limit_length()
-		if wish.length() < 0.1:
+		if wish.length() < 0.1 or _goal_time <= 0.0:
 			_goal_time = 0.0
 			wish = Vector2.ZERO
 			velocity = Vector3.ZERO
 			actor.face(_look)
+			_faces_away = false
 	velocity = velocity.move_toward(Vector3(wish.x, 0.0, wish.y) * SPEED, ACCELERATION * delta)
 	move_and_slide()
 	position.y = 0.0
