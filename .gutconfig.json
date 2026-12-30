@@ -4,5 +4,6 @@
   "prefix": "test_",
   "suffix": ".gd",
   "should_exit": true,
+  "post_run_script": "res://tests/after_all_tests.gd",
   "log_level": 1
 }
