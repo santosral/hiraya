@@ -33,3 +33,33 @@ func test_every_music_track_is_credited() -> void:
 	for file: String in DirAccess.get_files_at("res://assets/audio/music"):
 		if file.ends_with(".ogg"):
 			assert_string_contains(credits, "music/%s" % file)
+
+
+func test_every_sound_in_the_code_exists_and_every_sound_file_is_used() -> void:
+	var code: String = _read_scripts("res://src")
+	var calls: RegEx = RegEx.create_from_string(
+		'play_(music|sfx|ambience)(?:\\.bind)?\\("([a-z_]+)"'
+	)
+	for call: RegExMatch in calls.search_all(code):
+		var path: String = {
+			"music": "res://assets/audio/music/%s.ogg",
+			"sfx": "res://assets/audio/sfx/%s.wav",
+			"ambience": "res://assets/audio/sfx/%s.ogg",
+		}[call.get_string(1)]
+		assert_true(ResourceLoader.exists(path % call.get_string(2)), call.get_string())
+	for folder: String in ["music", "sfx"]:
+		for file: String in DirAccess.get_files_at("res://assets/audio/%s" % folder):
+			if not file.ends_with(".import"):
+				assert_true(
+					code.contains('"%s"' % file.get_basename()), "%s is never played" % file
+				)
+
+
+func _read_scripts(folder: String) -> String:
+	var code: String = ""
+	for file: String in DirAccess.get_files_at(folder):
+		if file.ends_with(".gd"):
+			code += FileAccess.get_file_as_string("%s/%s" % [folder, file])
+	for inner: String in DirAccess.get_directories_at(folder):
+		code += _read_scripts("%s/%s" % [folder, inner])
+	return code
