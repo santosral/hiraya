@@ -1,5 +1,5 @@
 class_name RoadWalls
-extends StaticBody3D
+extends Walls
 ## Keeps walkers on the road: the edges of the area, and everything that stands on it.
 
 const SLICE: float = 2.0
@@ -17,13 +17,3 @@ func _ready() -> void:
 		add(Rect2(side, RoadMap.WALL_Z - THICK, THICK, 24.0))
 	for block: Rect2 in RoadStage.blocks():
 		add(block)
-
-
-## Blocks a piece of ground, seen from above.
-func add(area: Rect2) -> void:
-	var wall: CollisionShape3D = CollisionShape3D.new()
-	var box: BoxShape3D = BoxShape3D.new()
-	box.size = Vector3(area.size.x, 3.0, area.size.y)
-	wall.shape = box
-	wall.position = Vector3(area.get_center().x, 1.5, area.get_center().y)
-	add_child(wall)
