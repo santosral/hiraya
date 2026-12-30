@@ -20,7 +20,7 @@ const CAMERA_SPEED: float = 5.0
 
 var walker: Walker = Walker.new()
 var follower: Follower
-var hud: RoadHud = RoadHud.new()
+var hud: RoadHud = RoadHud.new("The road to Cainta")
 
 var _camera: CameraRig
 var _journey: Journey

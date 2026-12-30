@@ -5,13 +5,17 @@ extends CanvasLayer
 const CONTROLS: String = "Walk: arrows, WASD or stick     Talk: Enter / A     Menu: Esc / Start"
 const MARGIN: int = 44
 
-var _place: Label = UiTheme.label("The road to Cainta", 64, UiTheme.GOLD, UiTheme.TITLE_FONT)
+var _place: Label
 var _controls: Label = UiTheme.label(CONTROLS, 28, Color(1, 1, 1, 0.8))
 var _prompt: PanelContainer = PanelContainer.new()
 var _prompt_label: Label = UiTheme.label("", 34, Color.WHITE, UiTheme.BOLD_FONT)
 var _box: PanelContainer = PanelContainer.new()
 var _speaker: Label = UiTheme.label("", 32, UiTheme.GOLD, UiTheme.TITLE_FONT)
 var _line: Label = UiTheme.label("", 40)
+
+
+func _init(title: String) -> void:
+	_place = UiTheme.label(title, 64, UiTheme.GOLD, UiTheme.TITLE_FONT)
 
 
 func _ready() -> void:
