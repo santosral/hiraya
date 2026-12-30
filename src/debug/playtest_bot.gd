@@ -89,9 +89,11 @@ func _play() -> void:
 func _play_road() -> void:
 	var talk: Talk = _next_talk()
 	if _main.road.is_talking():
+		# Counted here and not when the button is pressed, because the talk may fail to start.
+		if _main.road.current_talk() not in _talked:
+			_talked.append(_main.road.current_talk())
 		_press("ui_accept")
 	elif talk != null and _main.road.hud.prompt_text() == "Talk":
-		_talked.append(talk)
 		_press("ui_accept")
 	elif _main.road.hud.prompt_text().begins_with("Enter"):
 		if _talked.size() < Road.TALKS.size():
