@@ -10,7 +10,8 @@ uniform float side = 1.0;
 
 // Bright side, half light and shadow, never a smooth gradient.
 const float STEPS = 4.0;
-const float LAMP = 4.0;
+const float LAMP = 7.0;
+const float GLOW = 0.2;
 
 varying vec3 facing;
 varying vec3 bent;
@@ -38,9 +39,14 @@ void light() {
 	if (LIGHT_IS_DIRECTIONAL) {
 		DIFFUSE_LIGHT += max(dot(NORMAL, LIGHT), 0.0) * ATTENUATION * LIGHT_COLOR / PI;
 	} else {
-		float turned = max(dot(normalize(bent), LIGHT), 0.0);
-		vec3 lamp = LAMP * ceil(turned * STEPS - 0.35) / STEPS * ATTENUATION * LIGHT_COLOR / PI;
+		// A lamp counts by its side, not by how far in front of the person it stands.
+		vec3 flat_way = LIGHT - NORMAL * dot(LIGHT, NORMAL) * 0.75;
+		float turned = max(dot(normalize(bent), normalize(flat_way)), 0.0);
+		vec3 lamp = LAMP * ceil(turned * STEPS - 0.9) / STEPS * sqrt(ATTENUATION) * LIGHT_COLOR / PI;
 		// Close to a fire the bright side is bright, but never white.
-		DIFFUSE_LIGHT += lamp / (1.0 + max(lamp.r, max(lamp.g, lamp.b)));
+		lamp /= 1.0 + max(lamp.r, max(lamp.g, lamp.b));
+		DIFFUSE_LIGHT += lamp;
+		// Dark hair and blue cloth would swallow the color of a fire. White lamps and black outlines stay as they are.
+		SPECULAR_LIGHT += (lamp - min(lamp.g, lamp.b)) * GLOW * step(0.03, dot(ALBEDO, vec3(0.33)));
 	}
 }
