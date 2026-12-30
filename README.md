@@ -8,7 +8,7 @@ An HD-2D role-playing game prototype: pixel-art characters in a lit 3D world. It
 
 The armada of Magellan attacks Tondo at night. Amihan, a summoner, calls the white dragon Langit to defend her home and loses. A swordsman named Kaito saves her, and the two walk through the burned fields to Cainta, a walled river town.
 
-The characters and the story are invented. The people and places borrow names from history, but this is not a history lesson. [Decision 0009](docs/decisions/0009-cainta-of-1571.md) says what in Cainta comes from sources and what is a guess.
+The characters and the story are invented. The people and places borrow names from history, but this is not a history lesson. [Decision 0009](docs/decisions/0009-cainta-of-1571.md) says what in Cainta comes from sources and what is a guess, and [decision 0011](docs/decisions/0011-clothing-from-the-boxer-codex.md) checks the clothing against the Boxer Codex.
 
 ## What you can play
 

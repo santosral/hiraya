@@ -32,7 +32,7 @@ Turn the lost ending of `prototype.md` into the start of a journey. A stranger s
 ### Cainta
 - The time is around 1571, before Spanish rule. The main source is the 1572 account in Blair and Robertson, volume 3: about a thousand people, very tall and dense bamboo thickets, a wall, a few small culverins, and a branch of the river that divides the village in two. `docs/decisions/0009-cainta-of-1571.md` tells sources from guesses.
 - It has bamboo around the wall, a bamboo bridge between the two halves, boats at a landing, small bronze cannons, bamboo and nipa houses on stilts, gardens, woven cloth and drying fish. It has no churches, Spanish buildings, modern items or tile roofs.
-- Clothing follows the Boxer Codex. The culture is treated with respect.
+- Clothing follows the Boxer Codex (`docs/decisions/0011-clothing-from-the-boxer-codex.md`). The culture is treated with respect.
 - The look is compared with the towns of *Final Fantasy Resonance*: lively water, dappled light, blurred plants in front, depth in layers, small props. No layout or design is copied.
 - The guest house (the inn) and the smithy can be entered and left.
 - At least five people can be talked to, besides the leader, who is an invented character.

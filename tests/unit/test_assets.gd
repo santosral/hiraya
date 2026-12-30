@@ -65,3 +65,25 @@ func _read_scripts(folder: String) -> String:
 	for inner: String in DirAccess.get_directories_at(folder):
 		code += _read_scripts("%s/%s" % [folder, inner])
 	return code
+
+
+## The Boxer Codex: only the men wear ornaments on their legs. See docs/decisions/0011.
+func test_women_wear_no_anklets() -> void:
+	assert_gt(_gold_at_the_ankles("guard"), 0, "men do")
+	for woman: String in ["villager_a", "villager_b", "loom_woman", "innkeeper"]:
+		assert_eq(_gold_at_the_ankles(woman), 0, woman)
+
+
+func _gold_at_the_ankles(sprite: String) -> int:
+	var actor: SpriteActor = SpriteActor.create(sprite)
+	var picture: Image = actor.sprite_frames.get_frame_texture(&"idle", 0).get_image()
+	actor.free()
+	picture.decompress()
+	var used: Rect2i = picture.get_used_rect()
+	var gold: int = 0
+	for y: int in range(used.end.y - 9, used.end.y - 5):
+		for x: int in range(used.position.x, used.end.x):
+			var color: Color = picture.get_pixel(x, y)
+			if color.a > 0.5 and color.g > 0.7 and color.b < 0.5:
+				gold += 1
+	return gold

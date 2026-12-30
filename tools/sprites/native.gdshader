@@ -114,11 +114,13 @@ vec2 scene(vec3 world) {
 	bool has_ink = bare && tattooed;
 	vec2 d = vec2(100.0, 0.0);
 
-	// Bare legs and feet with a gold anklet.
+	// Bare legs and feet. Only the men wear anklets: see docs/decisions/0011.
 	d = wear(d, body_legs(b, 0.078, 0.048), SKIN);
 	d = wear(d, body_feet(b, 0.95), SKIN);
-	d = wear(d, min(egg(p, b.near_foot + vec3(0.0, 0.07, 0.0), vec3(0.068, 0.02, 0.068)),
-			egg(p, b.far_foot + vec3(0.0, 0.07, 0.0), vec3(0.068, 0.02, 0.068))), GOLD);
+	if (role != VILLAGER) {
+		d = wear(d, min(egg(p, b.near_foot + vec3(0.0, 0.07, 0.0), vec3(0.068, 0.02, 0.068)),
+				egg(p, b.far_foot + vec3(0.0, 0.07, 0.0), vec3(0.068, 0.02, 0.068))), GOLD);
+	}
 
 	// Torso and arms. A warrior's skin carries bands of tattoos.
 	float around = atan(p.z, p.x);
