@@ -75,6 +75,30 @@ func _put(at: Vector3) -> void:
 	_town.follower.follow_again()
 
 
+func test_at_least_five_people_talk_and_say_all_their_lines() -> void:
+	assert_gte(_town.talks.size(), 5)
+	for talk: Talk in _town.talks:
+		assert_gte(talk.lines.size(), 2, talk.sprite)
+		_put(talk.at + Vector3(-1.1, 0.0, 0.7))
+		await wait_process_frames(3)
+		assert_eq(_town.hud.prompt_text(), "Talk", talk.sprite)
+		for line: String in talk.lines:
+			await _accept()
+			assert_eq(_town.hud.dialogue_text(), Talk.text_of(line))
+			assert_true(get_viewport().get_visible_rect().encloses(_town.hud.dialogue_area()), line)
+		await _accept()
+		assert_false(_town.is_talking())
+
+
+## Whoever is told about a task or a way out will look for it.
+func test_nobody_promises_what_the_town_does_not_have() -> void:
+	assert_gte(_town.talks.size(), 5)
+	for talk: Talk in _town.talks:
+		for line: String in talk.lines:
+			for word: String in ["quest", "reward", "find my", "bring me", "come back", "for sale"]:
+				assert_false(line.to_lower().contains(word), line)
+
+
 func _hold(actions: Array, frames: int) -> void:
 	for action: StringName in actions:
 		Input.action_press(action)

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Talk" format=3]
+
+[ext_resource type="Script" path="res://src/road/talk.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+sprite = "child"
+at = Vector3(10.2, 0, 2.4)
+faces = 1.0
+lines = PackedStringArray("Child: The hens are not scared of the dragon. I asked them!", "Amihan: Langit is not scared of hens either. But only just.", "Child: Is it really asleep in that stone? I will whisper, then.")

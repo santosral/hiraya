@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Talk" format=3]
+
+[ext_resource type="Script" path="res://src/road/talk.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+sprite = "fisher"
+at = Vector3(-8.2, 0, -2.6)
+faces = -1.0
+lines = PackedStringArray("Fisher: Small fish, laid out in the morning sun. By evening they will keep for a month.", "Kaito: They smell strong.", "Fisher: They smell like nobody goes hungry. Mind the landing, it is wet.")

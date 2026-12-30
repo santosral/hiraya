@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Talk" format=3]
+
+[ext_resource type="Script" path="res://src/road/talk.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+sprite = "loom_woman"
+at = Vector3(7.6, 0, -2.4)
+faces = 1.0
+lines = PackedStringArray("Weaver: The river on this cloth has two banks and one bridge. That is Cainta.", "Amihan: And this thin white line above it?", "Weaver: I began it last night, when the sky turned white over Tondo. Now I know what it is.")

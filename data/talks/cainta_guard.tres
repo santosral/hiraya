@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Talk" format=3]
+
+[ext_resource type="Script" path="res://src/road/talk.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+sprite = "guard"
+at = Vector3(-22.2, 0, -1.9)
+faces = -1.0
+lines = PackedStringArray("Guard: The gate is shut again. Nobody goes out while the knights are on the road.", "Kaito: Good. Then for once nobody is behind us.", "Guard: Bamboo so thick a cat gets lost in it, a wall of palm trunks and earth, and four small cannons. Sleep well tonight.")

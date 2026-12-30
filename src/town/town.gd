@@ -2,6 +2,14 @@ class_name Town
 extends Stroll
 ## Cainta. Nobody attacks here, because only the road knows about encounters.
 
+const TALKS: Array[Talk] = [
+	preload("res://data/talks/cainta_guard.tres"),
+	preload("res://data/talks/cainta_gardener.tres"),
+	preload("res://data/talks/cainta_fisher.tres"),
+	preload("res://data/talks/cainta_weaver.tres"),
+	preload("res://data/talks/cainta_child.tres"),
+]
+
 var _visit: Visit
 
 
@@ -11,6 +19,7 @@ func _init(camera: CameraRig, visit: Visit) -> void:
 
 
 func _ready() -> void:
+	talks = TALKS
 	doors = TownMap.doors()
 	var walls: Walls = Walls.new()
 	for block: Rect2 in TownMap.blocks():
