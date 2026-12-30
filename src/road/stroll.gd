@@ -78,6 +78,10 @@ func is_talking() -> bool:
 	return _talk != null
 
 
+func current_talk() -> Talk:
+	return _talk
+
+
 func _begin_talk(talk: Talk) -> void:
 	_talk = talk
 	_next_line = 0

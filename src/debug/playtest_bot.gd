@@ -3,16 +3,19 @@ extends Node
 ## Plays the game through real input events and takes screenshots.
 ## Start the game with `-- --bot [--skip] [--shots=<folder>]`. Exits 0 when it got through.
 
-const TIME_LIMIT: float = 780.0
+const TIME_LIMIT: float = 1020.0
 ## Frames that take longer are listed, in seconds.
 const SLOW_FRAME: float = 0.2
 const PRESS_EVERY: float = 0.6
 const SHOT_EVERY: float = 3.0
 
+## For tests: plays without ending the game.
+var is_quiet: bool = false
+var tour: TownTour = TownTour.new()
+
 var _main: Main
 var _shots: String = ""
 var _skips: bool = false
-var _seen: Array[Main.Stage] = []
 var _summoned: bool = false
 var _talked: Array[Talk] = []
 var _menus_shot: Array[String] = []
@@ -60,15 +63,14 @@ func _process(delta: float) -> void:
 
 func _on_stage_changed(stage: Main.Stage) -> void:
 	print("bot: %s at %.1f s" % [Main.Stage.keys()[stage], _elapsed])
-	if stage == Main.Stage.TITLE and Main.Stage.RESULT in _seen:
-		_stop(0, "back at the title")
-	_seen.append(stage)
+	if stage in [Main.Stage.ROOM, Main.Stage.LEADER]:
+		tour.move_on()
 	_until_press = 2.0
 
 
 func _play() -> void:
 	match _main.stage:
-		Main.Stage.CINEMATIC, Main.Stage.ENDING, Main.Stage.RESCUE:
+		Main.Stage.CINEMATIC, Main.Stage.ENDING, Main.Stage.RESCUE, Main.Stage.LEADER:
 			if _skips:
 				_press("skip")
 		Main.Stage.BATTLE:
@@ -77,6 +79,8 @@ func _play() -> void:
 			_play_skirmish()
 		Main.Stage.TRAIL:
 			_play_road()
+		Main.Stage.TOWN, Main.Stage.ROOM:
+			_play_town()
 		_:
 			_press("ui_accept")
 
@@ -93,6 +97,19 @@ func _play_road() -> void:
 		if _talked.size() < Road.TALKS.size():
 			_stop(1, "missed somebody on the road")
 			return
+		_press("ui_accept")
+
+
+## Visits everything, meets the leader, and stops once she has walked on after the message.
+func _play_town() -> void:
+	var place: Stroll = _main.stroll
+	if place.is_talking():
+		tour.hear(place.current_talk(), place)
+		_press("ui_accept")
+	elif tour.is_at_the_end(place):
+		tour.move_on()
+		_stop(0, "walked on through Cainta after the demo message")
+	elif tour.is_there(place):
 		_press("ui_accept")
 
 
@@ -114,6 +131,8 @@ func _walk() -> void:
 			wanted = RoadGuide.steer(at)
 		else:
 			wanted = RoadGuide.toward(at, talk.at + Vector3(-1.1, 0.0, 0.7))
+	elif _main.stroll != null and not _main.stroll.is_talking():
+		wanted = tour.steer(_main.stroll)
 	for action: StringName in [&"walk_left", &"walk_right", &"walk_up", &"walk_down"]:
 		if action in wanted:
 			Input.action_press(action)
@@ -201,6 +220,8 @@ func _take_shot() -> void:
 
 func _stop(code: int, reason: String) -> void:
 	set_process(false)
+	if is_quiet:
+		return
 	for stage: Main.Stage in _frames:
 		# The slowest frame has its own limit, so one hitch does not lower the average too.
 		var fps: float = (_frames[stage] - 1) / maxf(_spent[stage] - _slowest[stage], 0.001)
