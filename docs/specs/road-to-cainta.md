@@ -54,6 +54,8 @@ Each step can be played, passes `/verify` and is reviewed before the next one st
 
 Steps 1 to 3 were checked on 2026-12-30. Each proof names the test, or what was looked at.
 
+Not every test was seen failing before its feature was written. To make up for that, 20 behaviours were removed one at a time in a copy of the game, and each removal made its test fail. One test had to be made stricter first, and one was missing.
+
 ### Story
 - [x] The rescue follows the lost ending without a return to the title (`test_main.gd`)
 - [x] Kaito blocks one blow and escapes; he does not defeat Magellan (`test_cinematic.gd`, screenshots)

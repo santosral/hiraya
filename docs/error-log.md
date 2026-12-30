@@ -8,6 +8,13 @@ Failures worth learning from, newest first. Raw failures are in `artifacts/error
 - **guarded:** a check, pin or hook now prevents or catches it
 - **documented:** written down, because a guard is not worth it
 
+## 2026-12-30: Tests that could not fail
+
+- **Error:** the test for returning to the same spot passed with that feature removed, and no test skipped the rescue
+- **Cause:** the test compared a saved value with itself. Some tests were written together with the code, so nobody saw them fail.
+- **Fix:** made both checks strict, and removed each behaviour once to see its test fail.
+- **Status:** open. Nothing enforces a failing test first; removing the behaviour afterwards is the fallback.
+
 ## 2026-12-30: Every press opened another menu at the gate
 
 - **Error:** the "Fin" screen could not be left; each press put a new copy on top
