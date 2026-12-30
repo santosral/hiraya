@@ -33,7 +33,11 @@ func schedule(start: float) -> float:
 	cue(next + 0.2, _set_out)
 	next = say(next + 0.2, "camp_go")
 	glide(
-		next - 3.0, RoadCamera.offset(), Vector3(0.0, RoadCamera.LOOK_UP, 0.0), RoadCamera.VIEW, 3.2
+		next - 3.0,
+		RoadCamera.position_for(RoadMap.CAMP),
+		RoadCamera.target_for(RoadMap.CAMP),
+		RoadCamera.VIEW,
+		3.2
 	)
 	return next + 0.7
 
@@ -90,6 +94,5 @@ func _put_away() -> void:
 
 ## They end up where the player takes over.
 func _set_out() -> void:
-	_amihan.travel(RoadMap.CAMP + Vector3(0.6, 0, 1.0), 2.6, &"walk")
-	_kaito.travel(RoadMap.CAMP + Vector3(-0.6, 0, 1.0), 2.6, &"walk", &"rest")
-	_amihan.face(1.0)
+	_amihan.travel(RoadMap.CAMP, 1.4, &"walk")
+	_kaito.travel(RoadMap.CAMP - RoadMap.APART, 2.4, &"walk", &"rest")

@@ -3,7 +3,10 @@ extends RefCounted
 ## The shape of the road from the camp to Cainta. The road runs along x, with the river
 ## behind it. Matches road.gdshaderinc.
 
-const CAMP: Vector3 = Vector3(0.0, 0.0, 0.6)
+## Where the player starts, next to the camp fire.
+const CAMP: Vector3 = Vector3(2.4, 0.0, 1.2)
+## How far behind Amihan Kaito walks.
+const APART: Vector3 = Vector3(1.3, 0.0, 0.0)
 ## Where the road ends, in front of the gate.
 const GATE: Vector3 = Vector3(94.0, 0.0, -5.6)
 const WEST: float = -4.0
