@@ -95,7 +95,7 @@ Use these without being asked. Subagents too.
 | An engine bug, or slow frames | `godot-debugging`, `godot-optimization` |
 | Pixel art | `codixel` |
 | Before a commit that changes the game | `/verify` |
-| After each part of a goal | `/code-review`, then fix the findings |
+| After each part of a goal | `/code-review high`, then fix the findings and review the fixes |
 
 - GodotPrompter: this file wins where they disagree, and its Godot 4.7+ and C# advice does not apply. Extending a system that exists needs no skill.
 - Codixel asks the user to approve each step. In an unattended run, use placeholders and list the art that needs review.
