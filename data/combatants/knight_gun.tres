@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CombatantData" format=3]
+
+[ext_resource type="Script" path="res://src/battle/rules/combatant_data.gd" id="1"]
+[ext_resource type="Script" path="res://src/battle/rules/battle_action.gd" id="9"]
+[ext_resource type="Resource" path="res://data/actions/shot.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"knight_gun"
+display_name = "Musketeer"
+is_hero = false
+size = 1.05
+height = 2.0
+max_hp = 290
+max_mp = 0
+attack = 30
+magic = 8
+defense = 10
+spirit = 10
+speed = 11
+actions = Array[ExtResource("9")]([ExtResource("2")])

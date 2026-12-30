@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="CombatantData" format=3]
+
+[ext_resource type="Script" path="res://src/battle/rules/combatant_data.gd" id="1"]
+[ext_resource type="Script" path="res://src/battle/rules/battle_action.gd" id="9"]
+[ext_resource type="Resource" path="res://data/actions/cut.tres" id="2"]
+[ext_resource type="Resource" path="res://data/actions/ember_cut.tres" id="3"]
+
+[resource]
+script = ExtResource("1")
+id = &"knight_sword"
+display_name = "Knight"
+is_hero = false
+size = 1.05
+height = 2.0
+max_hp = 320
+max_mp = 0
+attack = 24
+magic = 8
+defense = 12
+spirit = 10
+speed = 12
+actions = Array[ExtResource("9")]([ExtResource("2"), ExtResource("3")])
