@@ -1,0 +1,90 @@
+# Chapter 2: the road to Cainta
+
+**Status:** story and scope approved by the owner on 2026-12-30, not built
+
+## Intent
+
+Turn the lost ending of `prototype.md` into the start of a journey. A stranger saves Amihan, and the player walks for the first time: one trail, a few random battles, and one town. The story stops in the town. *Octopath Traveler* is the reference for walking through an HD-2D world. Characters, art and story are original.
+
+## Player experience
+
+1. **Rescue, under a minute.** Continues straight from "Tondo is mine." Magellan raises his sword over Amihan. Kaito blocks it and his sword cracks. A burning house falls between them, and Kaito carries Amihan to a boat.
+2. **Camp at dawn, about a minute.** Amihan wakes by the river. Langit is alive but weak, a faint light in the moonstone. Kaito gives his name and joins her. They set out for Cainta, the nearest town.
+3. **Trail, three to five minutes.** The player walks through burned fields to the gate of Cainta, with random battles on the way.
+4. **Cainta.** The player walks around the town, enters the inn and the smithy, and talks to people. Talking to the town's leader shows the demo message. The player can keep walking afterwards.
+
+## Rules
+
+### Walking
+- The player moves Amihan with the keyboard or a gamepad. Kaito follows her.
+- The camera follows, and stays inside the edges of the area.
+- One button talks to people and opens doors. A prompt shows when it can be used.
+- The menu button pauses and offers Resume and Quit to title.
+
+### Random battles
+- Only on the trail, never in the town, during dialogue or right after entering an area.
+- Triggered by distance walked, with a random number generator that takes a seed. There is a minimum distance between battles.
+- About three or four on one straight walk to the gate.
+- One or two knights of the armada, with a sword or a musket.
+- Winning returns the party to the same spot. HP and MP refill after every battle.
+- Losing offers to try the same battle again or quit to the title.
+
+### Party
+
+| Fighter | Actions |
+|---|---|
+| Amihan | Attack: white fire, restores MP. Heal: costs MP, restores one ally's HP. Langit's Breath: a small white blast, once per battle |
+| Kaito | Quick Slash: free, restores MP. Heavy Slash: costs MP, high damage |
+
+- The full Summon is not available in this chapter. The duel with Magellan does not change.
+- The player chooses a target when there is more than one.
+- A fighter at 0 HP is out until the battle ends. The battle is lost when both are out.
+
+## Build order
+
+Each step can be played, passes `/verify` and is reviewed before the next one starts.
+
+1. Rescue and camp
+2. Walking and the trail, without battles
+3. Party of two and random battles
+4. Cainta and the demo message
+5. Full playtest, review, judgement and a new recording
+
+## Acceptance criteria
+
+### Story
+- [ ] The rescue follows the lost ending without a return to the title
+- [ ] Kaito blocks one blow and escapes; he does not defeat Magellan
+- [ ] The camp shows that Langit is weak but alive, and why they go to Cainta
+- [ ] Both scenes can be skipped, and no voice line cuts off another
+
+### Walking
+- [ ] Amihan walks in every direction with keyboard and gamepad, and Kaito follows without getting stuck
+- [ ] Nobody can leave the area or walk through houses, trees or water
+- [ ] The trail leads to the gate of Cainta, and the gate leads into the town
+
+### Battles
+- [ ] The same seed and path give the same encounters, and the minimum distance is respected
+- [ ] No battle starts in the town or during dialogue
+- [ ] Both heroes take turns, choose actions and targets, and can be knocked out
+- [ ] Heal never goes above full HP, and Langit's Breath works once per battle
+- [ ] Simulated battles show that sensible play wins and that careless play can lose
+- [ ] After a win the party is back on the same spot with full HP and MP
+
+### Town
+- [ ] The inn and the smithy can be entered and left
+- [ ] At least five people can be talked to, besides the leader
+- [ ] The leader shows the demo message, which no longer appears after the duel; walking works afterwards
+- [ ] Nothing in the town suggests an exit or quest that does not exist
+
+### Whole game
+- [ ] Music, effects and subtitles in every part; voices in the rescue, the camp and the leader's scene
+- [ ] Kaito and the townspeople use the shared base sprite design and were compared with the references
+- [ ] A bot plays the exported build from title to the demo message with no errors, at 60 FPS
+
+### For the owner to judge
+- [ ] Kaito's look and voice, how walking feels, how often battles start, and how hard they are
+
+## Out of scope
+
+Levels, money, items, shops, saving, a world map, quests, repairing Kaito's sword, restoring Langit, mouse movement, and languages other than English.

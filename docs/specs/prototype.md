@@ -2,6 +2,8 @@
 
 **Status:** built, waiting for the owner's judgement
 
+**Next:** `road-to-cainta.md` continues the story after the ending.
+
 ## Intent
 
 In about five minutes, tell the story of `docs/lore.md` the way a classic HD-2D RPG opens: a storyteller, an invasion, a summoning, one duel and a painful ending. *Final Fantasy Resonance* is the reference for pacing and *Octopath Traveler* for the look. Characters, art and story are original.

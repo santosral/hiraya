@@ -18,6 +18,9 @@ This is not history. The real Ferdinand Magellan died at Mactan in 1521, fightin
 - **Langit** ("sky"), the white dragon that guards the islands. Pearl scales, golden horns and wings like dawn clouds. Answers only a babaylan.
 - **Magellan**, the Dark Knight. The sea took him, and something in it gave him back. Black armor, a torn crimson cape and long hair bleached ash-grey by the sea.
   - Carries a black greatsword at his waist, forged from the anchor of the ship he drowned with. A violet rift runs down its blade, and it cuts with darkness.
+- **Kaito**, a masterless swordsman from Japan. He came to Luzon guarding a merchant ship and stayed. Tondo took him in when he had nothing, so he owes it a debt, but Amihan has never met him. Quiet, with a dry humor, and tired of war.
+  - Wears a faded indigo kimono with a sash woven in Tondo.
+  - Carries a katana that cracks when he blocks Magellan's greatsword.
 - **Raja Alon** ("wave"), ruler of Tondo. Calm in danger. Gold headcloth, gold chains and a red cape.
 - **Warriors of Tondo**: *bahag*, *putong* headcloth and tattoos earned in battle. They fight with the *kampilan* (a long blade) or the bow.
 - **Knights of the Armada**: morion helmets and steel breastplates lit by ember cores. They fight with a sword or a machina musket.
@@ -31,6 +34,15 @@ This is not history. The real Ferdinand Magellan died at Mactan in 1521, fightin
 5. **White fire.** Langit breaks the ships. Magellan answers with a dark slash that splits the sky. They dodge it and turn back to the beach.
 6. **The duel.** Amihan faces Magellan, in turns.
 7. **The fall.** Beaten once, Magellan stops holding back. His great slashes bring down Langit and Amihan. Tondo falls, but the sky remembers.
+
+## Story of chapter 2
+
+Not built yet. The plan is in `docs/specs/road-to-cainta.md`.
+
+1. **The rescue.** Magellan raises his sword over Amihan. Kaito blocks it, his katana cracks, and he escapes with her by river.
+2. **The camp.** Langit is alive but weak, a faint light resting in the moonstone of Amihan's staff. Kaito joins her.
+3. **The trail.** They walk through burned fields, where knights of the armada still patrol.
+4. **Cainta.** A walled river town, the nearest that still stands. The real Cainta also resisted the Spanish, in 1571. The story stops here for now.
 
 ## Words we use
 
