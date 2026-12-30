@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Talk" format=3]
+
+[ext_resource type="Script" path="res://src/road/talk.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+sprite = "villager_c"
+at = Vector3(17.0, 0, -2.3)
+faces = -1.0
+lines = PackedStringArray("Farmer: They burned the rice first. Then they asked where we keep our gold.", "Amihan: Where is your family?", "Farmer: Across the river. I came back for the seeds. You cannot plant gold.", "Kaito: A wise man. Keep your head down, and keep the seeds.")

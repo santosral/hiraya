@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Talk" format=3]
+
+[ext_resource type="Script" path="res://src/road/talk.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+sprite = "villager_a"
+at = Vector3(87.6, 0, -2.8)
+faces = -1.0
+lines = PackedStringArray("Girl: The wall held all night! My father says stone does not burn.", "Kaito: Your father is right. Who opens the gate?", "Girl: Knock. They know that staff, and they are afraid of nobody who carries flowers in her hair.")

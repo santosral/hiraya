@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Talk" format=3]
+
+[ext_resource type="Script" path="res://src/road/talk.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+sprite = "warrior"
+at = Vector3(55.2, 0, -2.4)
+faces = -1.0
+lines = PackedStringArray("Warrior: Knights walk this road alone or in pairs. Listen for the ember in their armor.", "Kaito: How do you fight the ones with guns?", "Warrior: First, and quickly. A sword must come to you. A bullet does not.", "Amihan: Raja Alon. Did he live?", "Warrior: He held the bridge until the boats were gone. I did not see him fall.")
