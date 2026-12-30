@@ -17,7 +17,8 @@ func build() -> void:
 	add_child(BattleField.new())
 	var boat: SpriteActor = spawn("bangka", Vector3(-6.8, 0.1, -6.0), 1.1)
 	for rider: Array in [
-		["kaito", &"kneel", Vector3(0.7, 0.45, -0.05)], ["amihan", &"fall", Vector3(-0.8, 0.5, -0.05)]
+		["kaito", &"kneel", Vector3(0.7, 0.45, -0.05)],
+		["amihan", &"fall", Vector3(-0.8, 0.5, -0.05)]
 	]:
 		var actor: SpriteActor = SpriteActor.create(rider[0])
 		actor.position = rider[2]
