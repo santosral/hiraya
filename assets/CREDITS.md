@@ -15,7 +15,7 @@
 - `music/victory.ogg`: [Hero's Reprise](https://opengameart.org/content/heros-reprise) by nene
 
 ## Sound effects
-`sfx/wind.ogg`, `sfx/fire.ogg`, `sfx/wing.wav` and `sfx/rift.wav` are synthesized, and so are the sounds made by `tools/make_sounds.py`: agong, war_drum, gunshot, clash, white_blast, white_ball, dark_slash and waves. The rest are mixed from these packs, all CC0:
+`sfx/wind.ogg`, `sfx/fire.ogg`, `sfx/wing.wav` and `sfx/rift.wav` are synthesized, and so are the sounds made by `tools/make_sounds.py`: agong, war_drum, gunshot, clash, white_blast, white_ball, dark_slash, waves, white_hit, footstep, heavy_swing, sword_hit, dark_pulse, dark_hit, armor_hit, cloth_hit, body_fall, turn_ready, low_hp and shore_fire. The rest are mixed from these packs, all CC0:
 - [80 CC0 creature SFX](https://opengameart.org/content/80-cc0-creature-sfx), [80 CC0 creature SFX #2](https://opengameart.org/content/80-cc0-creture-sfx-2), [80 CC0 RPG SFX](https://opengameart.org/content/80-cc0-rpg-sfx) and [25 CC0 bang / firework SFX](https://opengameart.org/content/25-cc0-bang-firework-sfx) by rubberduck
 - [CC0 Deep Monster Roar](https://opengameart.org/content/cc0-deep-monster-roar) by trazzz123
 - [Explosions](https://opengameart.org/content/explosions-4) by EZduzziteh

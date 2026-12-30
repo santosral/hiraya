@@ -96,13 +96,119 @@ def waves() -> np.ndarray:
     return 0.7 * swell * noise(seconds, 120, 700) + 0.35 * hiss * noise(seconds, 900, 5000)
 
 
+def ring(t: np.ndarray, partials: list[tuple[float, float, float]]) -> np.ndarray:
+    """Struck metal or a bell: (pitch, level, decay) for each partial."""
+    return sum(level * np.sin(2 * np.pi * pitch * t) * np.exp(-decay * t) for pitch, level, decay in partials)
+
+
+def white_hit() -> np.ndarray:
+    """White fire bursting on its target."""
+    t = clock(0.8)
+    burst = noise(0.8, 500, 6000) * np.exp(-13 * t) + 0.7 * sweep(t, 210, 60) * np.exp(-10 * t)
+    return burst + 0.16 * ring(t, [(1175, 1, 6), (1760, 0.6, 8)])
+
+
+def footstep() -> np.ndarray:
+    """An armored boot in the sand."""
+    t = clock(0.28)
+    return noise(0.28, 150, 900) * np.exp(-26 * t) + 0.12 * ring(t, [(2700, 1, 38), (4100, 0.6, 45)])
+
+
+def heavy_swing() -> np.ndarray:
+    t = clock(0.55)
+    return noise(0.55, 250, 2600) * np.exp(-(((t - 0.2) / 0.09) ** 2)) + 0.3 * sweep(t, 160, 70) * np.exp(-9 * t)
+
+
+def sword_hit() -> np.ndarray:
+    """A greatsword that lands: a thump, a cut and the ring of the blade."""
+    t = clock(0.9)
+    thump = sweep(t, 150, 45) * np.exp(-11 * t) + 0.8 * noise(0.9, 600, 5000) * np.exp(-24 * t)
+    return thump + 0.16 * ring(t, [(1430, 1, 7), (2290, 0.7, 9), (3610, 0.4, 12)])
+
+
+def dark_pulse() -> np.ndarray:
+    """Darkness that swells and then drops."""
+    t = clock(1.0)
+    swell = np.minimum(1, t / 0.16) * np.exp(-4.5 * np.maximum(t - 0.16, 0))
+    return swell * (sweep(t, 48, 92) + 0.4 * np.sign(sweep(t, 72, 138)) + 0.5 * noise(1.0, 90, 700))
+
+
+def dark_hit() -> np.ndarray:
+    t = clock(1.1)
+    boom = sweep(t, 120, 32) * np.exp(-4.5 * t) + 0.7 * noise(1.1, 100, 1400) * np.exp(-9 * t)
+    return boom + 0.4 * noise(1.1, 1500, 7000) * np.exp(-30 * t)
+
+
+def armor_hit() -> np.ndarray:
+    t = clock(0.6)
+    plate = ring(t, [(620, 1, 13), (1490, 0.7, 16), (2380, 0.5, 20)])
+    return 0.5 * plate + noise(0.6, 300, 3500) * np.exp(-34 * t)
+
+
+def cloth_hit() -> np.ndarray:
+    t = clock(0.4)
+    return noise(0.4, 180, 1500) * np.exp(-20 * t) + 0.7 * sweep(t, 190, 75) * np.exp(-17 * t)
+
+
+def body_fall() -> np.ndarray:
+    """A knee or a body meets the sand, and then settles."""
+    t = clock(1.0)
+    late = np.maximum(t - 0.22, 0)
+    first = (sweep(t, 110, 42) + 0.7 * noise(1.0, 120, 900)) * np.exp(-12 * t)
+    return first + 0.4 * noise(1.0, 200, 1800) * np.exp(-9 * late) * (t > 0.22)
+
+
+def turn_ready() -> np.ndarray:
+    """Two small kulintang gongs: it is Amihan's turn."""
+    t = clock(0.9)
+    result = ring(t, [(587, 1, 6), (1180, 0.35, 9), (1790, 0.15, 13)])
+    offset = int(0.11 * RATE)
+    result[offset:] += ring(t[: len(t) - offset], [(880, 1, 6), (1770, 0.35, 9), (2680, 0.15, 13)])
+    return result * np.minimum(1, (t[-1] - t) / 0.1)
+
+
+def low_hp() -> np.ndarray:
+    """Two heartbeats under a warning gong."""
+    t = clock(1.3)
+    result = 0.35 * ring(t, [(311, 1, 3.5), (466, 0.6, 4.5)])
+    for start in (0.0, 0.2, 0.75, 0.95):
+        late = np.maximum(t - start, 0)
+        result += np.sin(2 * np.pi * 62 * late) * np.exp(-17 * late) * (t >= start)
+    return result * np.minimum(1, (t[-1] - t) / 0.1)
+
+
+def shore_fire() -> np.ndarray:
+    """The beach at war: surf, burning houses, and cannons far out at sea. Repeats without a seam."""
+    seconds = 24.0
+    t = clock(seconds)
+    swell = 0.4 + 0.6 * np.sin(np.pi * t * 3 / seconds) ** 2
+    result = 0.42 * swell * noise(seconds, 130, 800) + 0.10 * noise(seconds, 300, 2200)
+    for start in random.uniform(0, seconds, 170):
+        pop = np.exp(-900 * clock(0.02)) * random.uniform(0.08, 0.3) * random.choice([-1, 1])
+        result[(int(start * RATE) + np.arange(len(pop))) % len(result)] += pop
+    for start, level in ((3.1, 0.5), (4.0, 0.3), (11.4, 0.42), (18.2, 0.5), (19.3, 0.26)):
+        far = clock(3.0)
+        boom = level * noise(3.0, 35, 170) * np.exp(-2.2 * far) * np.minimum(1, far / 0.03)
+        result[(int(start * RATE) + np.arange(len(boom))) % len(result)] += boom
+    return result
+
+
+# Loops are stored as .ogg. New sounds go last, because every sound draws from one random sequence.
+LOOPS = (waves, shore_fire)
+SOUNDS = (
+    *(agong, war_drum, gunshot, clash, white_blast, white_ball, dark_slash, waves),
+    *(white_hit, footstep, heavy_swing, sword_hit, dark_pulse, dark_hit, armor_hit, cloth_hit),
+    *(body_fall, turn_ready, low_hp, shore_fire),
+)
+
+
 def main() -> None:
-    for sound in (agong, war_drum, gunshot, clash, white_blast, white_ball, dark_slash, waves):
+    for sound in SOUNDS:
         samples = sound()
         samples = 0.85 * samples / np.abs(samples).max()
         wav = FOLDER / f"{sound.__name__}.wav"
         soundfile.write(wav, samples.astype(np.float32), RATE, subtype="PCM_16")
-        if sound is waves:
+        if sound in LOOPS:
             ffmpeg = os.environ.get("FFMPEG", "ffmpeg")
             encode = ["-c:a", "libvorbis", "-q:a", "5", str(wav.with_suffix(".ogg"))]
             subprocess.run([ffmpeg, "-v", "error", "-y", "-i", str(wav), *encode], check=True)
