@@ -12,7 +12,7 @@ uniform float side = 1.0;
 const float STEPS = 4.0;
 const float LAMP = 7.0;
 const float GLOW = 0.2;
-// Lamps never light a person more than this, with the sun included.
+// Beyond this, with the sun included, a lamp adds only a part of its light.
 const float BRIGHTEST = 1.5;
 
 varying vec3 facing;
@@ -46,9 +46,9 @@ void light() {
 		float turned = max(dot(normalize(bent), normalize(flat_way)), 0.0);
 		vec3 lamp = LAMP * ceil(turned * STEPS - 0.9) / STEPS * sqrt(ATTENUATION) * LIGHT_COLOR / PI;
 		lamp /= 1.0 + max(lamp.r, max(lamp.g, lamp.b));
-		// Several lamps together make the bright side bright, but never white.
+		// Several lamps together must not wash out the colors, but a flash beside a fire still shows.
 		float left = BRIGHTEST - max(DIFFUSE_LIGHT.r, max(DIFFUSE_LIGHT.g, DIFFUSE_LIGHT.b));
-		lamp *= clamp(left / max(lamp.r, max(lamp.g, max(lamp.b, 0.001))), 0.0, 1.0);
+		lamp *= clamp(left / max(lamp.r, max(lamp.g, max(lamp.b, 0.001))), 0.3, 1.0);
 		DIFFUSE_LIGHT += lamp;
 		// Dark hair and blue cloth would swallow the color of a fire. Pale and blue lamps and
 		// the outline, which is darker than any cloth, stay as they are.
