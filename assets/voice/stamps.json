@@ -47,5 +47,11 @@
   "camp_name": "ff856a40cf892682",
   "camp_sword": "e5ab4f316f055525",
   "camp_cainta": "1dfa860218276918",
-  "camp_go": "73ee47753651167b"
+  "camp_go": "73ee47753651167b",
+  "skirmish_quick": "700dcc298277a6c7",
+  "skirmish_heavy": "77de105b60d5d5e1",
+  "skirmish_heal": "1fcfa3e76d12ab68",
+  "skirmish_breath": "4d31630dbb181b52",
+  "skirmish_victory": "b51f39b79ace8b58",
+  "skirmish_defeat": "bc6ecebf62b25ed3"
 }

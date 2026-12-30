@@ -32,12 +32,14 @@ func test_voice_lines_never_overlap() -> void:
 
 
 func test_every_line_in_the_script_is_used() -> void:
+	var battles: String = ""
+	for file: String in ["battle_moves", "battle_plan", "skirmish_moves", "skirmish_plan"]:
+		battles += FileAccess.get_file_as_string("res://src/battle/%s.gd" % file)
 	var used: Array[String] = []
 	for acts: Array[GDScript] in [Cinematic.OPENING, Cinematic.ENDING, Cinematic.RESCUE]:
 		used.append_array(_film(acts).voice_cues.keys())
 	for id: String in VoiceLines.ids():
-		if not id.begins_with("battle_"):
-			assert_has(used, id)
+		assert_true(id in used or battles.contains('"%s"' % id), "%s is never spoken" % id)
 
 
 func test_opening_plays_to_the_end_without_input() -> void:

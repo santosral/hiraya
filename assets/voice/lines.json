@@ -47,5 +47,11 @@
   "camp_name": {"speaker": "Kaito", "text": "Kaito. I came here to guard a merchant. When he left me with nothing, Tondo gave me rice. I pay my debts.", "spoken": "[Kaito](/kˈaɪtoʊ/). I came here to guard a merchant. When he left me with nothing, [Tondo](/tˈɔndoʊ/) gave me rice. I pay my debts.", "voice": "am_michael", "speed": 0.98},
   "camp_sword": {"speaker": "Kaito", "text": "This one cost me half a sword.", "voice": "am_michael", "speed": 0.94},
   "camp_cainta": {"speaker": "Amihan", "text": "Cainta still has its walls. If we follow the river, we can warn them.", "spoken": "[Cainta](/kaɪntˈɑː/) still has its walls. If we follow the river, we can warn them.", "voice": "af_heart", "speed": 0.95},
-  "camp_go": {"speaker": "Kaito", "text": "Then we walk. Stay close. The road belongs to them now.", "voice": "am_michael", "speed": 0.98}
+  "camp_go": {"speaker": "Kaito", "text": "Then we walk. Stay close. The road belongs to them now.", "voice": "am_michael", "speed": 0.98},
+  "skirmish_quick": {"speaker": "Kaito", "text": "Behind you!", "voice": "am_michael", "speed": 1.12},
+  "skirmish_heavy": {"speaker": "Kaito", "text": "One cut. That is all.", "voice": "am_michael", "speed": 0.96},
+  "skirmish_heal": {"speaker": "Amihan", "text": "Breathe. I have you.", "voice": "af_heart", "speed": 0.92},
+  "skirmish_breath": {"speaker": "Amihan", "text": "Langit... just one breath!", "spoken": "[Langit](/lˈɑːŋɪt/)... just one breath!", "voice": "af_heart", "speed": 1.0},
+  "skirmish_victory": {"speaker": "Kaito", "text": "The road is clear. Keep moving.", "voice": "am_michael", "speed": 1.0},
+  "skirmish_defeat": {"speaker": "Amihan", "text": "Not here... not on the road...", "voice": "af_heart", "speed": 0.84}
 }
