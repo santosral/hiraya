@@ -22,9 +22,10 @@ Godot 4.7 and later APIs do not exist here. Check the 4.6 docs (https://docs.god
 Run from the repository root in Git Bash.
 
 - Check everything: `.venv/Scripts/python.exe tools/verify.py`
-- Let the bot play the whole game in a window: `.venv/Scripts/python.exe tools/playtest.py` (`--skip` skips the cinematic, `--build` tests the Windows export)
+- Let the bot play only what you changed, about a minute: `.venv/Scripts/python.exe tools/playtest.py --from town --skip --fast` (`--from road` for the trail and its battles)
+- Let the bot play the whole exported game in real time, about 10 minutes: `.venv/Scripts/python.exe tools/playtest.py --build`. Once at the end of a goal, not after each change. Data can break only in the export, so do not skip it.
 - Format: `.venv/Scripts/gdformat.exe src tests`
-- One test file: `"$GODOT" --headless --path . -s res://addons/gut/gut_cmdln.gd -gtest=res://tests/scene/test_input.gd`
+- One test file: `"$GODOT" --headless --path . -s res://addons/gut/gut_cmdln.gd -gselect=test_input.gd`
 - Fresh clone: `uv sync --group voice`, then `git config core.hooksPath .githooks`
 
 Tool locations, if they are not on PATH:
