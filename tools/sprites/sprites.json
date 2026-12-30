@@ -264,5 +264,104 @@
     "animations": {
       "sway": {"frames": 6, "loop": true, "params": {"wind": [0, 0.16666666666666666, 0.3333333333333333, 0.5, 0.6666666666666666, 0.8333333333333334, 1]}}
     }
+  },
+  "guard": {
+    "shader": "native",
+    "size": [112, 112],
+    "params": {"view_center": [0.0, 1.03], "view_height": 2.45, "yaw": 0.75, "stance": 0.12, "stride": 0, "walk": 0, "lean": 0, "kneel": 0, "prone": 0, "breath": 0, "wind": 0, "gust": 0.12, "near_arm": 0.75, "near_elbow": 0.9, "far_arm": 0.1, "far_elbow": 0.6, "weapon_angle": 3.08, "hurt": 0, "role": 3, "weapon": 3, "dye": 3, "draw_bow": 0, "tattooed": true, "noble": false, "old": false, "knot": false, "hat": false, "height": 1.0},
+    "animations": {
+      "idle": {"frames": 6, "loop": true, "params": {"breath": [0, 1, 0], "wind": [0, 0.5, 1]}}
+    }
+  },
+  "fisher": {
+    "shader": "native",
+    "size": [112, 112],
+    "params": {"view_center": [0.0, 1.03], "view_height": 2.45, "yaw": 0.75, "stance": 0.12, "stride": 0, "walk": 0, "lean": 0, "kneel": 0, "prone": 0, "breath": 0, "wind": 0, "gust": 0.12, "near_arm": 0.5, "near_elbow": 1.15, "far_arm": 0.5, "far_elbow": 1.15, "weapon_angle": 2.2, "hurt": 0, "role": 0, "weapon": 5, "dye": 4, "draw_bow": 0, "tattooed": false, "noble": false, "old": false, "knot": false, "hat": true, "height": 1.0},
+    "animations": {
+      "idle": {"frames": 6, "loop": true, "params": {"breath": [0, 1, 0], "wind": [0, 0.5, 1]}}
+    }
+  },
+  "gardener": {
+    "shader": "native",
+    "size": [112, 112],
+    "params": {"view_center": [0.0, 1.03], "view_height": 2.45, "yaw": 0.75, "stance": 0.12, "stride": 0, "walk": 0, "lean": 0, "kneel": 0, "prone": 0, "breath": 0, "wind": 0, "gust": 0.12, "near_arm": 0.35, "near_elbow": 0.7, "far_arm": 0.1, "far_elbow": 0.6, "weapon_angle": 2.2, "hurt": 0, "role": 3, "weapon": 0, "dye": 2, "draw_bow": 0, "tattooed": true, "noble": false, "old": true, "knot": false, "hat": true, "height": 1.0},
+    "animations": {
+      "idle": {"frames": 6, "loop": true, "params": {"breath": [0, 1, 0], "wind": [0, 0.5, 1]}}
+    }
+  },
+  "loom_woman": {
+    "shader": "native",
+    "size": [112, 112],
+    "params": {"view_center": [0.0, 1.03], "view_height": 2.45, "yaw": 0.75, "stance": 0.12, "stride": 0, "walk": 0, "lean": 0, "kneel": 0, "prone": 0, "breath": 0, "wind": 0, "gust": 0.12, "near_arm": 0.35, "near_elbow": 0.7, "far_arm": 0.1, "far_elbow": 0.6, "weapon_angle": 2.2, "hurt": 0, "role": 1, "weapon": 0, "dye": 1, "draw_bow": 0, "tattooed": true, "noble": false, "old": false, "knot": true, "hat": false, "height": 1.0},
+    "animations": {
+      "idle": {"frames": 6, "loop": true, "params": {"breath": [0, 1, 0], "wind": [0, 0.5, 1]}}
+    }
+  },
+  "child": {
+    "shader": "native",
+    "size": [112, 112],
+    "params": {"view_center": [0.0, 1.03], "view_height": 2.45, "yaw": 0.75, "stance": 0.12, "stride": 0, "walk": 0, "lean": 0, "kneel": 0, "prone": 0, "breath": 0, "wind": 0, "gust": 0.12, "near_arm": 0.35, "near_elbow": 0.7, "far_arm": 0.1, "far_elbow": 0.6, "weapon_angle": 2.2, "hurt": 0, "role": 0, "weapon": 0, "dye": 5, "draw_bow": 0, "tattooed": false, "noble": false, "old": false, "knot": false, "hat": false, "height": 0.66},
+    "animations": {
+      "idle": {"frames": 6, "loop": true, "params": {"breath": [0, 1, 0], "wind": [0, 0.5, 1]}}
+    }
+  },
+  "innkeeper": {
+    "shader": "native",
+    "size": [112, 112],
+    "params": {"view_center": [0.0, 1.03], "view_height": 2.45, "yaw": 0.75, "stance": 0.12, "stride": 0, "walk": 0, "lean": 0, "kneel": 0, "prone": 0, "breath": 0, "wind": 0, "gust": 0.12, "near_arm": 0.5, "near_elbow": 1.15, "far_arm": 0.5, "far_elbow": 1.15, "weapon_angle": 2.2, "hurt": 0, "role": 1, "weapon": 5, "dye": 4, "draw_bow": 0, "tattooed": true, "noble": false, "old": true, "knot": true, "hat": false, "height": 1.0},
+    "animations": {
+      "idle": {"frames": 6, "loop": true, "params": {"breath": [0, 1, 0], "wind": [0, 0.5, 1]}}
+    }
+  },
+  "smith": {
+    "shader": "native",
+    "size": [112, 112],
+    "params": {"view_center": [0.0, 1.03], "view_height": 2.45, "yaw": 0.75, "stance": 0.12, "stride": 0, "walk": 0, "lean": 0, "kneel": 0, "prone": 0, "breath": 0, "wind": 0, "gust": 0.12, "near_arm": 0.25, "near_elbow": 0.9, "far_arm": 0.1, "far_elbow": 0.6, "weapon_angle": 1.35, "hurt": 0, "role": 0, "weapon": 4, "dye": 3, "draw_bow": 0, "tattooed": false, "noble": false, "old": false, "knot": false, "hat": false, "height": 1.0},
+    "animations": {
+      "idle": {"frames": 6, "loop": true, "params": {"breath": [0, 1, 0], "wind": [0, 0.5, 1]}}
+    }
+  },
+  "datu": {
+    "shader": "native",
+    "size": [112, 112],
+    "params": {"view_center": [0.0, 1.03], "view_height": 2.45, "yaw": 0.75, "stance": 0.13, "stride": 0, "walk": 0, "lean": 0, "kneel": 0, "prone": 0, "breath": 0, "wind": 0, "gust": 0.12, "near_arm": 0.35, "near_elbow": 0.7, "far_arm": 0.1, "far_elbow": 0.6, "weapon_angle": 2.2, "hurt": 0, "role": 3, "weapon": 0, "dye": 0, "draw_bow": 0, "tattooed": true, "noble": true, "old": true, "knot": false, "hat": false, "height": 1.0},
+    "animations": {
+      "idle": {"frames": 6, "loop": true, "params": {"breath": [0, 1, 0], "wind": [0, 0.5, 1]}}
+    }
+  },
+  "bamboo": {
+    "shader": "bamboo",
+    "size": [184, 288],
+    "outline": [14, 20, 28],
+    "params": {"view_center": [0, 4.1], "view_height": 8.6, "yaw": 0.3, "pitch": 0.05, "hurt": 0},
+    "animations": {
+      "sway": {"frames": 6, "loop": true, "params": {"wind": [0, 0.16666666666666666, 0.3333333333333333, 0.5, 0.6666666666666666, 0.8333333333333334, 1]}}
+    }
+  },
+  "banana": {
+    "shader": "banana",
+    "size": [136, 128],
+    "outline": [14, 20, 28],
+    "params": {"view_center": [0, 1.35], "view_height": 2.8, "yaw": 0.3, "pitch": 0.12, "hurt": 0},
+    "animations": {
+      "sway": {"frames": 6, "loop": true, "params": {"wind": [0, 0.16666666666666666, 0.3333333333333333, 0.5, 0.6666666666666666, 0.8333333333333334, 1]}}
+    }
+  },
+  "fern": {
+    "shader": "fern",
+    "size": [120, 64],
+    "outline": [14, 20, 28],
+    "params": {"view_center": [0, 0.5], "view_height": 1.4, "yaw": 0.3, "pitch": 0.12, "hurt": 0},
+    "animations": {
+      "sway": {"frames": 6, "loop": true, "params": {"wind": [0, 0.16666666666666666, 0.3333333333333333, 0.5, 0.6666666666666666, 0.8333333333333334, 1]}}
+    }
+  },
+  "hen": {
+    "shader": "hen",
+    "size": [48, 48],
+    "params": {"view_center": [0, 0.42], "view_height": 1.05, "yaw": 0.6, "pitch": 0.12, "hurt": 0},
+    "animations": {
+      "idle": {"frames": 8, "loop": true, "params": {"peck": [0, 0, 0.5, 1, 0.7, 1, 0, 0]}}
+    }
   }
 }

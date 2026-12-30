@@ -668,5 +668,221 @@
     "loop": true
    }
   }
+ },
+ "guard": {
+  "size": [
+   112,
+   112
+  ],
+  "unit": 0.021875000000000002,
+  "origin": [
+   0,
+   47.09
+  ],
+  "faces": -1,
+  "animations": {
+   "idle": {
+    "frames": 6,
+    "loop": true
+   }
+  }
+ },
+ "fisher": {
+  "size": [
+   112,
+   112
+  ],
+  "unit": 0.021875000000000002,
+  "origin": [
+   0,
+   47.09
+  ],
+  "faces": -1,
+  "animations": {
+   "idle": {
+    "frames": 6,
+    "loop": true
+   }
+  }
+ },
+ "gardener": {
+  "size": [
+   112,
+   112
+  ],
+  "unit": 0.021875000000000002,
+  "origin": [
+   0,
+   47.09
+  ],
+  "faces": -1,
+  "animations": {
+   "idle": {
+    "frames": 6,
+    "loop": true
+   }
+  }
+ },
+ "loom_woman": {
+  "size": [
+   112,
+   112
+  ],
+  "unit": 0.021875000000000002,
+  "origin": [
+   0,
+   47.09
+  ],
+  "faces": -1,
+  "animations": {
+   "idle": {
+    "frames": 6,
+    "loop": true
+   }
+  }
+ },
+ "child": {
+  "size": [
+   112,
+   112
+  ],
+  "unit": 0.021875000000000002,
+  "origin": [
+   0,
+   47.09
+  ],
+  "faces": -1,
+  "animations": {
+   "idle": {
+    "frames": 6,
+    "loop": true
+   }
+  }
+ },
+ "innkeeper": {
+  "size": [
+   112,
+   112
+  ],
+  "unit": 0.021875000000000002,
+  "origin": [
+   0,
+   47.09
+  ],
+  "faces": -1,
+  "animations": {
+   "idle": {
+    "frames": 6,
+    "loop": true
+   }
+  }
+ },
+ "smith": {
+  "size": [
+   112,
+   112
+  ],
+  "unit": 0.021875000000000002,
+  "origin": [
+   0,
+   47.09
+  ],
+  "faces": -1,
+  "animations": {
+   "idle": {
+    "frames": 6,
+    "loop": true
+   }
+  }
+ },
+ "datu": {
+  "size": [
+   112,
+   112
+  ],
+  "unit": 0.021875000000000002,
+  "origin": [
+   0,
+   47.09
+  ],
+  "faces": -1,
+  "animations": {
+   "idle": {
+    "frames": 6,
+    "loop": true
+   }
+  }
+ },
+ "bamboo": {
+  "size": [
+   184,
+   288
+  ],
+  "unit": 0.02986111111111111,
+  "origin": [
+   0,
+   137.3
+  ],
+  "faces": -1,
+  "animations": {
+   "sway": {
+    "frames": 6,
+    "loop": true
+   }
+  }
+ },
+ "banana": {
+  "size": [
+   136,
+   128
+  ],
+  "unit": 0.021875,
+  "origin": [
+   0,
+   61.71
+  ],
+  "faces": -1,
+  "animations": {
+   "sway": {
+    "frames": 6,
+    "loop": true
+   }
+  }
+ },
+ "fern": {
+  "size": [
+   120,
+   64
+  ],
+  "unit": 0.021875,
+  "origin": [
+   0,
+   22.86
+  ],
+  "faces": -1,
+  "animations": {
+   "sway": {
+    "frames": 6,
+    "loop": true
+   }
+  }
+ },
+ "hen": {
+  "size": [
+   48,
+   48
+  ],
+  "unit": 0.021875000000000002,
+  "origin": [
+   0,
+   19.2
+  ],
+  "faces": -1,
+  "animations": {
+   "idle": {
+    "frames": 8,
+    "loop": true
+   }
+  }
  }
 }
