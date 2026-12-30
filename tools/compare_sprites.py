@@ -17,7 +17,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 REFERENCES = ROOT / "artifacts" / "references"
 # Hair top to chin in the first idle frame: left, top, right, bottom.
-HEADS = {"amihan": (44, 31, 72, 54), "magellan": (76, 63, 104, 86)}
+HEADS = {"amihan": (44, 31, 72, 54), "magellan": (76, 63, 104, 86), "kaito": (57, 32, 90, 55)}
 SPRITES = ROOT / "assets" / "sprites"
 OUTPUT = ROOT / "artifacts" / "compare.png"
 HEIGHT = 440
@@ -25,9 +25,14 @@ GAP = 24
 BACKGROUND = (96, 110, 128)
 
 
+def sprite_of(sheet: str) -> str:
+    """Animation names may hold underscores too, such as walk_back."""
+    index = json.loads((SPRITES / "index.json").read_text())
+    return next(name for name in index if sheet.removeprefix(f"{name}_") in index[name]["animations"])
+
+
 def first_frame(sheet: str, box: tuple[int, int, int, int] | None = None) -> Image.Image:
-    sprite = sheet.rpartition("_")[0]
-    width, height = json.loads((SPRITES / "index.json").read_text())[sprite]["size"]
+    width, height = json.loads((SPRITES / "index.json").read_text())[sprite_of(sheet)]["size"]
     frame = Image.open(SPRITES / f"{sheet}.png").convert("RGBA").crop((0, 0, width, height))
     return frame.crop(box or frame.getbbox())
 
@@ -47,7 +52,7 @@ def row(pictures: list[Image.Image]) -> Image.Image:
 
 def main() -> int:
     sheets = sys.argv[1:] or ["amihan_idle", "magellan_idle"]
-    sprites = list(dict.fromkeys(sheet.rpartition("_")[0] for sheet in sheets))
+    sprites = list(dict.fromkeys(sprite_of(sheet) for sheet in sheets))
     print("".join(f"No head box for {name}: add one to HEADS\n" for name in sprites if name not in HEADS), end="")
     heads = [first_frame(f"{name}_idle", HEADS[name]) for name in sprites if name in HEADS]
     portraits = [f"portrait_{name}_face" for name in sprites if (SPRITES / f"portrait_{name}_face.png").exists()]
