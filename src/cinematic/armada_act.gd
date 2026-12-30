@@ -49,7 +49,7 @@ func schedule(start: float) -> float:
 
 func build() -> void:
 	screen.reveal(1.0)
-	Audio.play_music("dark", 1.5)
+	Audio.play_music("magellan", 1.5)
 	Audio.play_ambience("waves", -6.0)
 	camera.cut(Vector3(-9.0, 1.1, 13.0), Vector3(-1.0, 3.2, -4.0), 40.0)
 	add_child(SeaStage.new(Weather.armada(), 2.6))

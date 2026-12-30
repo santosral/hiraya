@@ -59,8 +59,8 @@ func schedule(start: float) -> float:
 
 func build() -> void:
 	screen.reveal(0.8)
-	Audio.play_music("dark", 0.8)
-	Audio.play_ambience("fire", -8.0)
+	Audio.play_music("magellan", 0.8)
+	Audio.play_ambience("shore_fire", -5.0)
 	camera.cut(Vector3(-0.6, 1.9, 9.6), Vector3(-2.0, 1.1, 1.6), 32.0)
 	add_child(BattleField.new())
 	cast = BattleCast.new()
@@ -132,7 +132,7 @@ func _strike_amihan() -> void:
 
 ## The world goes dark around him.
 func _gather_darkness() -> void:
-	Audio.play_music("dark", 0.4)
+	Audio.play_music("magellan", 0.4)
 	cast.magellan.act(&"cast")
 	Audio.play_sfx("rift", 3.0, 0.6)
 	_shade = DirectionalLight3D.new()

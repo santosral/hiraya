@@ -61,7 +61,7 @@ func schedule(start: float) -> float:
 
 func build() -> void:
 	screen.flash(Color(1.0, 0.8, 0.5), 0.5)
-	Audio.play_music("war", 0.4)
+	Audio.play_music("assault", 0.4)
 	camera.cut(Vector3(-4.0, 3.4, 15.0), Vector3(-7.0, 2.4, -12.0), 40.0)
 	_village = TondoStage.new(Weather.armada())
 	add_child(_village)

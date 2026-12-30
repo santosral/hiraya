@@ -37,8 +37,8 @@ func schedule(start: float) -> float:
 
 func build() -> void:
 	screen.flash(Color(1.0, 0.5, 0.25), 1.0)
-	Audio.play_music("dark", 0.6)
-	Audio.play_ambience("fire", -7.0)
+	Audio.play_music("standoff", 0.6)
+	Audio.play_ambience("shore_fire", -4.0)
 	camera.cut(Vector3(-1.0, 4.6, 18.0), Vector3(1.0, 4.4, -2.0), 40.0)
 	add_child(BattleField.new())
 	cast = BattleCast.new()

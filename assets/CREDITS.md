@@ -13,6 +13,9 @@
 - `music/war.ogg`: [Horde War Drums loop](https://opengameart.org/content/horde-war-drums-loop) by William Hector (kptemreu)
 - `music/fall.ogg`: [Emotional Piano](https://opengameart.org/content/emotional-piano-0) by Centurion_of_war (DraymaDev)
 - `music/battle_fierce.ogg`: [Determined Pursuit](https://opengameart.org/content/determined-pursuit-epic-orchestra-loop) by Emma_MA
+- `music/magellan.ogg`: [Sinister Boss Appears!](https://opengameart.org/content/sinister-boss-appears) by cynicmusic
+- `music/assault.ogg`: [Epic March Loop](https://opengameart.org/content/epic-march-loop) by Eldritch Grim
+- `music/standoff.ogg`: [Prelude in F# Minor](https://opengameart.org/content/prelude-in-f-minor) by Kistol, shortened
 - `music/victory.ogg`: [Hero's Reprise](https://opengameart.org/content/heros-reprise) by nene
 
 ## Sound effects

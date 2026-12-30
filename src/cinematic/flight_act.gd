@@ -38,7 +38,7 @@ func schedule(start: float) -> float:
 	# Magellan watches from the deck of his ship on the shore.
 	next += 2.7
 	push_in(next, DECK_AT + Vector3(0.8, 1.2, 6.6), DECK_AT + Vector3(0.3, 1.35, 0), 30.0, 5.2)
-	cue(next, Audio.play_music.bind("dark", 0.8))
+	cue(next, Audio.play_music.bind("magellan", 0.8))
 	cue(next + 0.3, _draw_sword)
 	next = say(next + 0.4, "magellan_sky")
 	cue(next - 0.7, _swing)
