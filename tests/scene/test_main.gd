@@ -49,6 +49,49 @@ func test_the_gate_ends_the_demo_for_now() -> void:
 	await _reach(Main.Stage.TITLE)
 
 
+func test_a_battle_on_the_road_returns_to_the_same_spot_with_full_health() -> void:
+	var before: Vector3 = await _get_ambushed()
+	BattleDriver.finish(_main.battle, true)
+	await _reach(Main.Stage.TRAIL)
+	assert_almost_eq(_main.road.walker.position, before, Vector3.ONE * 0.01)
+	await _get_ambushed()
+	for combatant: Combatant in _main.battle.state.combatants:
+		assert_eq(combatant.hp, combatant.data.max_hp)
+		assert_eq(combatant.mp, combatant.data.max_mp)
+	BattleDriver.finish(_main.battle, true)
+	await _reach(Main.Stage.TRAIL)
+
+
+func test_a_lost_battle_on_the_road_offers_the_same_battle_again() -> void:
+	await _get_ambushed()
+	var roster: Array = _main.battle.state.living(false).map(
+		func(one: Combatant) -> StringName: return one.key
+	)
+	BattleDriver.finish(_main.battle, false)
+	await _reach(Main.Stage.RESULT)
+	_press("ui_accept")
+	await _reach(Main.Stage.SKIRMISH)
+	assert_eq(
+		_main.battle.state.living(false).map(func(one: Combatant) -> StringName: return one.key),
+		roster
+	)
+	BattleDriver.finish(_main.battle, true)
+	await _reach(Main.Stage.TRAIL)
+
+
+func test_no_battle_starts_during_a_talk() -> void:
+	_main._start_journey()
+	var talk: Talk = Road.TALKS[0]
+	_main.road.walker.position = talk.at + Vector3(-1.2, 0, 0.6)
+	await wait_process_frames(3)
+	_press("ui_accept")
+	await wait_process_frames(3)
+	assert_true(_main.road.is_talking())
+	_main.journey.encounters.walk(500.0, false)
+	await wait_seconds(4.0)
+	assert_eq(_main.stage, Main.Stage.TRAIL)
+
+
 func test_the_road_can_be_paused_resumed_and_left() -> void:
 	_main._start_journey()
 	await wait_process_frames(2)
@@ -147,6 +190,18 @@ func _finish_battle(won: bool) -> void:
 		await _reach(Main.Stage.RESCUE)
 		_press("skip")
 	await _reach(Main.Stage.TRAIL if won else Main.Stage.RESULT)
+
+
+## Walks until knights attack. Returns where that happened.
+func _get_ambushed() -> Vector3:
+	if _main.stage != Main.Stage.TRAIL:
+		_main._start_journey()
+	_main.road.walker.position = Vector3(43.0, 0.0, 1.0)
+	_main.journey.encounters.walk(500.0, false)
+	Input.action_press(&"walk_right")
+	await _reach(Main.Stage.SKIRMISH)
+	Input.action_release(&"walk_right")
+	return _main.journey.at
 
 
 func _press(action: StringName) -> void:

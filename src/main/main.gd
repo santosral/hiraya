@@ -4,7 +4,7 @@ extends Node
 
 signal stage_changed(stage: Stage)
 
-enum Stage { TITLE, CINEMATIC, BATTLE, ENDING, RESCUE, TRAIL, RESULT }
+enum Stage { TITLE, CINEMATIC, BATTLE, ENDING, RESCUE, TRAIL, SKIRMISH, RESULT }
 
 const QUIT_DELAY: float = 0.15
 const START: String = "Begin"
@@ -20,7 +20,8 @@ var stage: Stage = Stage.TITLE
 var battle: Battle
 var cinematic: Cinematic
 var road: Road
-## Set before a battle starts to make it repeatable.
+var journey: Journey
+## Set before a battle or a journey starts to make it repeatable.
 var battle_seed: int = -1
 
 var _camera: CameraRig = CameraRig.new()
@@ -28,7 +29,8 @@ var _screen: ScreenFade = ScreenFade.new()
 var _subtitles: Subtitles = Subtitles.new()
 var _hint: SkipHint = SkipHint.new()
 var _scenery: Node3D
-var _journey: Journey = Journey.new()
+## Starts the last battle again.
+var _retry: Callable = _start_battle
 var _menu: MenuScreen
 
 
@@ -45,7 +47,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if stage in [Stage.CINEMATIC, Stage.ENDING, Stage.RESCUE] and event.is_action_pressed("skip"):
 		get_viewport().set_input_as_handled()
 		cinematic.skip()
-	elif stage == Stage.TRAIL and event.is_action_pressed("menu"):
+	elif stage == Stage.TRAIL and road.is_open() and event.is_action_pressed("menu"):
 		get_viewport().set_input_as_handled()
 		_menu = PauseMenu.new()
 		_menu.picked.connect(_on_picked)
@@ -94,16 +96,21 @@ func _play_film(acts: Array[GDScript], then: Callable) -> void:
 
 
 func _start_battle() -> void:
+	_retry = _start_battle
+	_fight(BattlePlan.new(), _end_battle)
+	_enter(Stage.BATTLE)
+
+
+func _fight(plan: BattlePlan, then: Callable) -> void:
 	_clear()
 	_screen.flash(Color.WHITE, 0.9)
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 	if battle_seed >= 0:
 		rng.seed = battle_seed
-	battle = Battle.new(_camera, _screen, rng)
-	battle.finished.connect(_end_battle)
+	battle = Battle.new(_camera, _screen, rng, plan)
+	battle.finished.connect(then)
 	_scenery = battle
 	add_child(battle)
-	_enter(Stage.BATTLE)
 
 
 ## Winning the duel does not save Tondo.
@@ -126,7 +133,7 @@ func _start_rescue() -> void:
 
 
 func _start_journey() -> void:
-	_journey = Journey.new()
+	journey = Journey.new(battle_seed if battle_seed >= 0 else randi())
 	_show_road()
 
 
@@ -134,15 +141,37 @@ func _show_road() -> void:
 	_clear()
 	_screen.show_bars(false)
 	_screen.reveal(0.8)
-	road = Road.new(_camera, _journey)
+	road = Road.new(_camera, journey)
 	road.arrived.connect(_show_thanks)
+	road.ambushed.connect(_meet_knights)
 	_scenery = road
 	add_child(road)
 	_enter(Stage.TRAIL)
 
 
+func _meet_knights() -> void:
+	Audio.play_sfx("clash")
+	_screen.cover(Color.WHITE, 0.35)
+	await _screen.settled
+	_start_skirmish()
+
+
+func _start_skirmish() -> void:
+	_retry = _start_skirmish
+	_fight(SkirmishPlan.new(journey.encounters.roster, journey.at.x), _end_skirmish)
+	_enter(Stage.SKIRMISH)
+
+
+func _end_skirmish(won: bool) -> void:
+	if not won:
+		_show_result("Defeat", "Heal before it is too late, and gang up.", [RETRY, TO_TITLE])
+		return
+	_screen.cover(Color.BLACK, 0.5)
+	await _screen.settled
+	_show_road()
+
+
 func _show_thanks() -> void:
-	road.hud.hide()
 	_show_result("Fin", THANKS, [TO_TITLE])
 
 
@@ -164,7 +193,7 @@ func _on_picked(choice: String) -> void:
 		START:
 			_start_cinematic()
 		RETRY:
-			_start_battle()
+			_retry.call()
 		TO_TITLE, PauseMenu.QUIT:
 			_show_title()
 		PauseMenu.RESUME:
@@ -177,6 +206,7 @@ func _on_picked(choice: String) -> void:
 
 func _enter(next: Stage) -> void:
 	stage = next
+	_subtitles.lift(BattleHud.PANEL_ROOM if stage == Stage.SKIRMISH else 0.0)
 	stage_changed.emit(stage)
 
 

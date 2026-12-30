@@ -19,10 +19,10 @@ var _way: Vector2 = Vector2.ZERO
 var _faces_away: bool = false
 
 
-func _init(leader: Node3D, gap: float) -> void:
+func _init(leader: Node3D, gap: float, start: Vector3) -> void:
 	_leader = leader
 	_gap = gap
-	position = leader.position - Vector3(gap, 0.0, 0.0)
+	position = start
 
 
 func _ready() -> void:

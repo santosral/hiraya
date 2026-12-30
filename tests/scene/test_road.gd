@@ -17,7 +17,7 @@ func before_each() -> void:
 	_speed_up(SPEED)
 	_camera = CameraRig.new()
 	add_child_autofree(_camera)
-	_road = Road.new(_camera, Journey.new())
+	_road = Road.new(_camera, _quiet_journey())
 	add_child_autofree(_road)
 	await wait_physics_frames(2)
 
@@ -74,6 +74,15 @@ func test_kaito_follows_and_never_gets_stuck() -> void:
 		await wait_physics_frames(60)
 		var gap: float = _road.follower.position.distance_to(_road.walker.position)
 		assert_between(gap, 0.6, 1.6, str(path))
+
+
+func test_both_turn_the_way_they_walk() -> void:
+	for way: StringName in [&"walk_right", &"walk_left", &"walk_right"]:
+		await _hold([way], 110, false)
+		for who: SpriteActor in [_road.walker.actor, _road.follower.actor]:
+			# Both are drawn facing left.
+			assert_eq(who.flip_h, way == &"walk_right", "%s %s" % [who.name, way])
+		Input.action_release(way)
 
 
 func test_nobody_leaves_the_area_or_walks_through_things() -> void:
@@ -147,6 +156,13 @@ func test_the_camera_follows_but_stays_inside() -> void:
 	assert_almost_eq(_camera.position.x, 50.0, 0.1)
 
 
+## A journey without knights.
+func _quiet_journey() -> Journey:
+	var journey: Journey = Journey.new(1)
+	journey.encounters.walk(-100000.0, false)
+	return journey
+
+
 ## More steps a second, so that each one is as small as in the real game.
 func _speed_up(factor: float) -> void:
 	Engine.time_scale = factor
@@ -166,7 +182,7 @@ func _walk_to_gate() -> void:
 
 func _is_in_a_house(at: Vector3) -> bool:
 	for house: Vector4 in RoadStage.HOUSES:
-		if absf(at.x - house.x) < 1.6 * house.z and absf(at.z - house.y) < 1.2 * house.z:
+		if absf(at.x - house.x) < 1.6 * house.z and at.z < house.y + 1.2 * house.z:
 			return true
 	return false
 

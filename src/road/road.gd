@@ -3,6 +3,8 @@ extends Node3D
 ## The walk from the camp to Cainta: the party, the people on the way, and the gate.
 
 signal arrived
+## Knights attack. Journey knows who and where.
+signal ambushed
 
 const TALKS: Array[Talk] = [
 	preload("res://data/talks/farmer.tres"),
@@ -26,6 +28,7 @@ var _seen: Vector3
 var _talk: Talk
 var _people: Dictionary[Talk, SpriteActor] = {}
 var _next_line: int = 0
+var _is_leaving: bool = false
 
 
 func _init(camera: CameraRig, journey: Journey) -> void:
@@ -39,7 +42,7 @@ func _ready() -> void:
 	add_child(walls)
 	walker.position = _journey.at
 	add_child(walker)
-	follower = Follower.new(walker, RoadMap.APART.x)
+	follower = Follower.new(walker, RoadMap.APART.x, _journey.kaito_at)
 	add_child(follower)
 	for talk: Talk in TALKS:
 		walls.add(Rect2(talk.at.x - 0.3, talk.at.z - 0.25, 0.6, 0.5))
@@ -60,7 +63,15 @@ func _ready() -> void:
 
 
 func _physics_process(_delta: float) -> void:
+	var walked: float = _journey.at.distance_to(walker.position)
 	_journey.at = walker.position
+	_journey.kaito_at = follower.position
+	if _is_leaving or not walker.is_free:
+		return
+	# Not where somebody can be talked to, and not at the gate.
+	if _journey.encounters.walk(walked, _prompt().is_empty()):
+		_leave()
+		ambushed.emit()
 
 
 func _process(delta: float) -> void:
@@ -83,10 +94,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		_say_next()
 	elif _is_at_gate():
 		get_viewport().set_input_as_handled()
-		walker.is_free = false
-		set_process_unhandled_input(false)
+		_leave()
 		Audio.play_sfx("menu_confirm")
 		arrived.emit()
+
+
+## Whether the party can still act here, so the game can be paused.
+func is_open() -> bool:
+	return not _is_leaving
 
 
 func is_talking() -> bool:
@@ -99,6 +114,14 @@ func _step_aside() -> void:
 	walker.step_to(_talk.at + Vector3(1.25 * side, 0.0, 0.5), -side)
 	follower.wait_at(_talk.at + Vector3(2.4 * side, 0.0, 0.8))
 	_people[_talk].face(side)
+
+
+## The road stays on screen for a moment, but nobody listens any more.
+func _leave() -> void:
+	_is_leaving = true
+	walker.is_free = false
+	set_process_unhandled_input(false)
+	hud.hide()
 
 
 func _say_next() -> void:
