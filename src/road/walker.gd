@@ -69,7 +69,7 @@ static func show_walk(who: SpriteActor, way: Vector2, faced_away: bool, still: S
 	var away: bool = faced_away
 	if way != Vector2.ZERO:
 		away = way.normalized().y < -BACK_TURNED
-		if absf(way.x) > 0.1:
+		if absf(way.normalized().x) > 0.1:
 			who.face(way.x)
 	var pose: StringName = &"walk" if way != Vector2.ZERO else still
 	pose = StringName("%s_back" % pose) if away else pose
