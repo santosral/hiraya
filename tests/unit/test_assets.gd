@@ -24,7 +24,7 @@ func test_every_sprite_builds_all_its_frames() -> void:
 
 
 func test_every_fighter_has_a_portrait() -> void:
-	for id: String in ["amihan", "magellan"]:
+	for id: String in ["amihan", "magellan", "kaito", "knight_sword", "knight_gun"]:
 		assert_not_null(SpriteActor.portrait(id))
 
 
