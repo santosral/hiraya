@@ -67,6 +67,7 @@ Headless Godot renders nothing, so screenshots and `--write-movie` need a window
 - Conventional Commits, title only: `feat: add turn order queue`. No scope, body or co-author.
 - One behavior per commit, tests included. Keep it as small as it can be while `verify` still passes.
 - Commit refactors, formatting and dependency changes separately from behavior.
+- Join `verify` and `git commit` with `&&`, so that a failed check cannot be committed.
 - Git hooks reject bad titles, commits over 200 hand-written lines, unformatted scripts, and commits that need a file you did not add. Fix or split the commit; do not use `--no-verify`.
 
 ## Decisions and errors
@@ -83,5 +84,19 @@ Headless Godot renders nothing, so screenshots and `--write-movie` need a window
 
 ## Skills
 
-- GodotPrompter: use its skill when starting a new system. This file wins where they disagree, and its Godot 4.7+ and C# advice does not apply.
-- Codixel: use it for pixel art. It asks the user to approve each step; in an unattended run, use placeholders and list the art that needs review.
+Use these without being asked. Subagents too.
+
+| When | Use |
+|---|---|
+| Before a new Godot system | the matching `godot-prompter:*` skill, then say which pattern you chose, what you rejected and why |
+| Movement, camera, input | `player-controller`, `camera-system`, `input-handling` |
+| Animation, shaders, light | `animation-system`, `shader-basics`, `3d-essentials`, `rendering-pipeline` |
+| Sound, interface, effects | `audio-system`, `hud-system`, `particles-vfx` |
+| An engine bug, or slow frames | `godot-debugging`, `godot-optimization` |
+| Pixel art | `codixel` |
+| Before a commit that changes the game | `/verify` |
+| After each part of a goal | `/code-review`, then fix the findings |
+
+- GodotPrompter: this file wins where they disagree, and its Godot 4.7+ and C# advice does not apply. Extending a system that exists needs no skill.
+- Codixel asks the user to approve each step. In an unattended run, use placeholders and list the art that needs review.
+- Search the web for references and engine behavior you are unsure of. Never put the project's or the owner's name in a request.
