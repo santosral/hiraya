@@ -8,6 +8,34 @@ Failures worth learning from, newest first. Raw failures are in `artifacts/error
 - **guarded:** a check, pin or hook now prevents or catches it
 - **documented:** written down, because a guard is not worth it
 
+## 2026-12-30: A commit that worked only on this PC
+
+- **Error:** a commit used the class `Door`, but `door.gd` arrived three commits later, so a fresh clone of it would not start
+- **Cause:** the checks run on the working folder, where the forgotten file exists.
+- **Fix:** put the commits in the right order before the first push.
+- **Status:** guarded, the pre-commit hook runs `tools/check_commit_alone.py`, which rejects such a commit and unformatted scripts
+
+## 2026-12-30: One animation leaked into the next
+
+- **Error:** a new render drew Amihan's attack lying on the ground
+- **Cause:** the sprite renderer used one material for all animations, and `attack` came after `fall`.
+- **Fix:** each animation gets a new material.
+- **Status:** guarded by the renderer itself
+
+## 2026-12-30: Bodies and tails in the wrong place
+
+- **Error:** the ground cut off Langit's tail, fallen people lay on their backs or crouched, and two people floated in front of their boat
+- **Cause:** each was built without a close look at the finished shot. A new pose also changed an older scene that used it.
+- **Fix:** corrected all of them.
+- **Status:** guarded by `test_langit.gd` and `test_fallen.gd`; the boat is documented only. When a sprite changes, look at every scene that uses it.
+
+## 2026-12-30: A test that never ended
+
+- **Error:** the test of the town plan hung
+- **Cause:** it made an assertion for each of thousands of spots, and GUT keeps them all.
+- **Fix:** collect what is wrong in a list and assert once that it is empty.
+- **Status:** guarded, `verify` stops after three minutes
+
 ## 2026-12-30: Tests that could not fail
 
 - **Error:** the test for returning to the same spot passed with that feature removed, and no test skipped the rescue
