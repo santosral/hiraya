@@ -1,0 +1,87 @@
+extends GutTest
+## Walks through Cainta with real input events, at high speed.
+
+const SPEED: float = 10.0
+const WAYS: Array[StringName] = [&"walk_left", &"walk_right", &"walk_up", &"walk_down"]
+
+var _town: Town
+var _visit: Visit
+
+
+func before_each() -> void:
+	_speed_up(SPEED)
+	var camera: CameraRig = CameraRig.new()
+	add_child_autofree(camera)
+	_visit = Visit.new()
+	_town = Town.new(camera, _visit)
+	add_child_autofree(_town)
+	await wait_physics_frames(2)
+
+
+func after_each() -> void:
+	_let_go()
+	_speed_up(1.0)
+	Audio.silence()
+
+
+func test_the_bridge_leads_across_and_kaito_comes_along() -> void:
+	_put(Vector3(TownMap.RIVER.position.x - 2.0, 0.0, 1.2))
+	await _hold([&"walk_right"], 260)
+	assert_gt(_town.walker.position.x, TownMap.RIVER.end.x + 1.0)
+	await wait_physics_frames(60)
+	assert_lt(_town.follower.position.distance_to(_town.walker.position), 1.6)
+
+
+func test_nobody_walks_through_water_or_houses() -> void:
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = 5
+	var starts: Array[Vector2] = [Vector2(-22, 0), Vector2(-14, 0), Vector2(-6, -1)]
+	starts.append_array([Vector2(-3, -4), Vector2(0, 1.2), Vector2(6, 0), Vector2(20, 0)])
+	var wrong: Array[Vector2] = []
+	for start: Vector2 in starts:
+		_put(Vector3(start.x, 0.0, start.y))
+		for turn: int in 8:
+			await _hold([WAYS[rng.randi_range(0, 3)], WAYS[rng.randi_range(0, 3)]], 50)
+			for who: Node3D in [_town.walker, _town.follower]:
+				var at: Vector2 = Vector2(who.position.x, who.position.z)
+				var is_inside: bool = TownMap.blocks().any(
+					func(block: Rect2) -> bool: return block.has_point(at)
+				)
+				if is_inside or TownMap.is_water(at):
+					wrong.append(at)
+	assert_eq(wrong, [] as Array[Vector2])
+
+
+## Moves both, or Kaito would cut straight across to catch up.
+func _put(at: Vector3) -> void:
+	_town.walker.position = at
+	_town.follower.position = at
+	_town.follower.follow_again()
+
+
+func _hold(actions: Array, frames: int) -> void:
+	for action: StringName in actions:
+		Input.action_press(action)
+	await wait_physics_frames(frames)
+	_let_go()
+
+
+func _let_go() -> void:
+	for action: StringName in WAYS:
+		Input.action_release(action)
+
+
+func _accept() -> void:
+	for is_down: bool in [true, false]:
+		var event: InputEventAction = InputEventAction.new()
+		event.action = &"ui_accept"
+		event.pressed = is_down
+		Input.parse_input_event(event)
+	await wait_process_frames(3)
+
+
+## More steps a second, so that each one is as small as in the real game.
+func _speed_up(factor: float) -> void:
+	Engine.time_scale = factor
+	Engine.physics_ticks_per_second = int(60 * factor)
+	Engine.max_physics_steps_per_frame = int(8 * factor)
