@@ -5,7 +5,8 @@ extends Resource
 @export var sprite: String
 @export var at: Vector3
 @export var faces: float = 1.0
-@export var lines: PackedStringArray = []
+## No default value, or the lines are lost when the game is exported.
+@export var lines: PackedStringArray
 
 
 static func speaker_of(line: String) -> String:
