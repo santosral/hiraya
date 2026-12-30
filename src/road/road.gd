@@ -131,7 +131,7 @@ func _say_next() -> void:
 		_next_line += 1
 		return
 	_talk = null
-	walker.is_free = true
+	walker.release()
 	follower.follow_again()
 	hud.close_dialogue()
 

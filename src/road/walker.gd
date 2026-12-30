@@ -55,6 +55,13 @@ func _physics_process(delta: float) -> void:
 		Audio.play_sfx("footstep", -13.0, randf_range(0.95, 1.1))
 
 
+## Hands her back to the player.
+func release() -> void:
+	is_free = true
+	_goal_time = 0.0
+	velocity = Vector3.ZERO
+
+
 ## Goes there without the player, then looks left (below zero) or right (above zero).
 func step_to(goal: Vector3, look: float) -> void:
 	is_free = false

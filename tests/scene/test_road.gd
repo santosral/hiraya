@@ -147,6 +147,24 @@ func test_nobody_hides_the_one_who_talks_and_the_box_fits_the_screen() -> void:
 			await _accept()
 
 
+func test_a_talk_that_ends_early_does_not_move_her_later() -> void:
+	var talk: Talk = Road.TALKS[0]
+	_road.walker.position = talk.at + Vector3(0, 0, 1.0)
+	await wait_process_frames(3)
+	for line: String in talk.lines:
+		if _road.is_talking():
+			_road._say_next()
+		else:
+			await _accept()
+	_road._say_next()
+	assert_false(_road.is_talking())
+	_road.walker.position = Vector3(30.0, 0.0, 1.0)
+	await wait_physics_frames(5)
+	_road._leave()
+	await wait_physics_frames(60)
+	assert_almost_eq(_road.walker.position.x, 30.0, 0.05)
+
+
 func test_the_camera_follows_but_stays_inside() -> void:
 	_road.walker.position = Vector3(RoadMap.WEST + 0.5, 0.0, 0.0)
 	await wait_seconds(8.0)
