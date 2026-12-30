@@ -5,39 +5,43 @@ extends Node3D
 
 signal finished(won: bool)
 
-const FIGHTERS: Array[CombatantData] = [
-	preload("res://data/combatants/amihan.tres"),
-	preload("res://data/combatants/magellan.tres"),
-]
 const TURNS_SHOWN: int = 8
-## The music turns fierce when Magellan has this share of his HP left.
+## The music turns fierce when an enemy has this share of HP left.
 const FIERCE_SHARE: float = 0.5
 
 var state: BattleState
 var hud: BattleHud
 var is_over: bool = false
 
-var _cast: BattleCast = BattleCast.new()
+var _plan: BattlePlan
+var _cast: BattleCast
 var _camera: CameraRig
 var _screen: ScreenFade
 var _moves: BattleMoves
 
 
-func _init(camera: CameraRig, screen: ScreenFade, rng: RandomNumberGenerator) -> void:
+func _init(
+	camera: CameraRig,
+	screen: ScreenFade,
+	rng: RandomNumberGenerator,
+	plan: BattlePlan = BattlePlan.new()
+) -> void:
+	_plan = plan
 	_camera = camera
 	_screen = screen
-	state = BattleState.new(FIGHTERS, rng)
+	state = BattleState.new(plan.fighters, rng)
+	_cast = BattleCast.new(state.combatants, plan.spots)
 
 
 func _ready() -> void:
-	add_child(BattleField.new())
+	add_child(_plan.field())
 	add_child(_cast)
 	hud = BattleHud.new(state, _cast, _camera)
 	add_child(hud)
-	_moves = BattleMoves.new(state, hud, _cast, _camera)
+	_moves = _plan.moves(state, hud, _cast, _camera)
 	add_child(_moves)
-	Audio.play_music("battle", 0.6)
-	Audio.play_ambience("shore_fire", -5.0)
+	Audio.play_music(_plan.music, 0.6)
+	Audio.play_ambience(_plan.ambience, -5.0)
 	_screen.show_bars(false)
 	_camera.cut(Vector3(5.0, 2.4, 9.0), Vector3(1.5, 2.0, 0.0), 40.0)
 	_moves.home_camera(1.4)
@@ -66,9 +70,11 @@ func _run() -> void:
 
 
 func _choose_music() -> void:
+	if _plan.fierce_music.is_empty():
+		return
 	for enemy: Combatant in state.living(false):
 		if enemy.hp_share() <= FIERCE_SHARE:
-			Audio.play_music("battle_fierce", 0.8)
+			Audio.play_music(_plan.fierce_music, 0.8)
 
 
 func _end() -> void:
@@ -76,12 +82,19 @@ func _end() -> void:
 	hud.close()
 	Audio.play_music("victory" if won else "fall", 1.0)
 	await _wait(1.2)
-	Audio.speak("battle_victory" if won else "battle_defeat")
-	var loser: Vector3 = _cast.body_of(&"magellan" if won else &"amihan")
+	Audio.speak(_plan.victory_line if won else _plan.defeat_line)
+	var loser: Vector3 = _cast.body_of(_last_to_fall(not won).key)
 	_camera.glide(loser + Vector3(1.0, 0.8, 8.0), loser + Vector3(0.6, 0.2, 0.0), 32.0, 2.4)
 	await _wait(3.0)
 	is_over = true
 	finished.emit(won)
+
+
+func _last_to_fall(heroes: bool) -> Combatant:
+	for index: int in range(state.combatants.size() - 1, -1, -1):
+		if state.combatants[index].data.is_hero == heroes:
+			return state.combatants[index]
+	return null
 
 
 ## Uses a tween, not a timer, so nothing resumes after the battle is freed.
