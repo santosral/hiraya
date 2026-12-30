@@ -73,6 +73,17 @@ static func burning() -> Weather:
 	)
 
 
+## The morning after, under drifting smoke.
+static func ashen() -> Weather:
+	return Weather.new(
+		(
+			[0x3a4a72ff, 0x8c86a0ff, 0xf6c496ff, 0x4a4a5cff, 0xaaa6bcff]
+			+ [0xffdcb4ff, 0xb49ca4ff, 0x24465eff, 0x4a7a80ff]
+		),
+		0.75
+	)
+
+
 ## Lights a scene. Only one may exist at a time.
 func apply(parent: Node3D, fog_from: float, fog_to: float) -> void:
 	var world: WorldEnvironment = WorldEnvironment.new()
