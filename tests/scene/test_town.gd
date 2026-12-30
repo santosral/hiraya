@@ -17,7 +17,7 @@ func before_each() -> void:
 	_visit.has_met_leader = true
 	_town = Town.new(camera, _visit)
 	add_child_autofree(_town)
-	await wait_physics_frames(2)
+	await wait_until(_town.listens, 5.0)
 
 
 func after_each() -> void:

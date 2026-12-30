@@ -83,6 +83,7 @@ func _pace(distance: float, reach: float = 6.0) -> void:
 
 
 func _open(next: Main.Stage) -> void:
+	await wait_until(_main.stroll.listens, 5.0)
 	for is_down: bool in [true, false]:
 		var event: InputEventAction = InputEventAction.new()
 		event.action = &"ui_accept"

@@ -19,7 +19,7 @@ func before_each() -> void:
 	add_child_autofree(_camera)
 	_road = Road.new(_camera, _quiet_journey())
 	add_child_autofree(_road)
-	await wait_physics_frames(2)
+	await wait_until(_road.listens, 5.0)
 
 
 func after_each() -> void:

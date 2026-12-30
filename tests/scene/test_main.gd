@@ -54,11 +54,26 @@ func test_the_rescue_and_the_camp_can_be_skipped() -> void:
 func test_the_gate_leads_into_cainta() -> void:
 	_main._start_journey()
 	_main.road.walker.position = RoadMap.GATE
-	await wait_process_frames(3)
+	await wait_until(_main.stroll.listens, 5.0)
 	_press("ui_accept")
 	await _reach(Main.Stage.TOWN)
 	assert_does_not_have(_stages, Main.Stage.RESULT)
 	_main._show_title()
+
+
+## Or an impatient second press would lead straight out of the house again.
+func test_a_second_press_does_not_leave_the_house() -> void:
+	_main._start_journey()
+	_main.visit = Visit.new()
+	Engine.time_scale = 1.0
+	_main._show_room(&"guest_house")
+	watch_signals(_main.stroll)
+	_press("ui_accept")
+	await wait_process_frames(3)
+	assert_signal_not_emitted(_main.stroll, "door_used")
+	await wait_until(func() -> bool: return _main.stroll.listens(), 3.0)
+	_press("ui_accept")
+	await _reach(Main.Stage.TOWN)
 
 
 func test_the_leader_ends_the_demo_and_the_walk_goes_on() -> void:
@@ -67,7 +82,7 @@ func test_the_leader_ends_the_demo_and_the_walk_goes_on() -> void:
 	_main.visit.at = Town.LEADER.at + Vector3(-1.1, 0.0, 0.6)
 	_main.visit.kaito_at = _main.visit.at - RoadMap.APART
 	_main._show_town()
-	await wait_process_frames(3)
+	await wait_until(_main.stroll.listens, 5.0)
 	_press("ui_accept")
 	await _reach(Main.Stage.LEADER)
 	await _reach(Main.Stage.RESULT)
@@ -75,7 +90,7 @@ func test_the_leader_ends_the_demo_and_the_walk_goes_on() -> void:
 	_press("ui_accept")
 	await _reach(Main.Stage.TOWN)
 	assert_almost_eq(_main.stroll.walker.position, Town.LEADER.at, Vector3.ONE * 1.5)
-	await wait_process_frames(3)
+	await wait_until(_main.stroll.listens, 5.0)
 	_press("ui_accept")
 	await wait_process_frames(3)
 	assert_true(_main.stroll.is_talking(), "the second time is an ordinary talk")

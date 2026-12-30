@@ -8,6 +8,8 @@ signal door_used(door: Door)
 const REACH: float = 1.7
 ## Further to the side than this, she does not hide the one she talks to.
 const SIDE: float = 0.9
+## A second press at a door is not meant for the place behind it.
+const SETTLE_TIME: float = 0.4
 const CAMERA_SPEED: float = 5.0
 
 var talks: Array[Talk] = []
@@ -22,6 +24,7 @@ var _talk: Talk
 var _people: Dictionary[Talk, SpriteActor] = {}
 var _next_line: int = 0
 var _is_leaving: bool = false
+var _is_new_for: float = SETTLE_TIME
 
 
 func _init(camera: CameraRig, title: String) -> void:
@@ -49,6 +52,8 @@ func _settle(walls: Walls, at: Vector3, kaito_at: Vector3) -> void:
 
 
 func _process(delta: float) -> void:
+	# The first frame is slow, because the place is still loading.
+	_is_new_for -= minf(delta, 0.15)
 	_seen = _seen.lerp(walker.position, 1.0 - exp(-CAMERA_SPEED * delta))
 	_aim()
 	hud.show_prompt("" if _talk != null else _prompt())
@@ -56,7 +61,7 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not event.is_action_pressed(&"ui_accept"):
+	if not listens() or not event.is_action_pressed(&"ui_accept"):
 		return
 	if _talk != null:
 		get_viewport().set_input_as_handled()
@@ -72,6 +77,11 @@ func _unhandled_input(event: InputEvent) -> void:
 ## Whether the party can still act here, so the game can be paused.
 func is_open() -> bool:
 	return not _is_leaving
+
+
+## The button works only once the place has appeared.
+func listens() -> bool:
+	return _is_new_for <= 0.0
 
 
 func is_talking() -> bool:
