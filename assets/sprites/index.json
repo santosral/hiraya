@@ -19,6 +19,14 @@
     "frames": 8,
     "loop": true
    },
+   "idle_back": {
+    "frames": 6,
+    "loop": true
+   },
+   "walk_back": {
+    "frames": 8,
+    "loop": true
+   },
    "cast": {
     "frames": 6,
     "loop": false
@@ -38,6 +46,90 @@
   }
  },
  "portrait_amihan": {
+  "size": [
+   48,
+   48
+  ],
+  "unit": 0.015,
+  "origin": [
+   -1.33,
+   84.67
+  ],
+  "faces": -1,
+  "animations": {
+   "face": {
+    "frames": 1,
+    "loop": false
+   }
+  }
+ },
+ "kaito": {
+  "size": [
+   144,
+   112
+  ],
+  "unit": 0.021875000000000002,
+  "origin": [
+   0,
+   47.09
+  ],
+  "faces": -1,
+  "animations": {
+   "idle": {
+    "frames": 6,
+    "loop": true
+   },
+   "rest": {
+    "frames": 6,
+    "loop": true
+   },
+   "rest_back": {
+    "frames": 6,
+    "loop": true
+   },
+   "walk": {
+    "frames": 8,
+    "loop": true
+   },
+   "walk_back": {
+    "frames": 8,
+    "loop": true
+   },
+   "run": {
+    "frames": 8,
+    "loop": true
+   },
+   "attack": {
+    "frames": 6,
+    "loop": false
+   },
+   "heavy": {
+    "frames": 8,
+    "loop": false
+   },
+   "block": {
+    "frames": 4,
+    "loop": false
+   },
+   "hurt": {
+    "frames": 2,
+    "loop": false
+   },
+   "fall": {
+    "frames": 4,
+    "loop": false
+   },
+   "kneel": {
+    "frames": 6,
+    "loop": true
+   },
+   "carry": {
+    "frames": 8,
+    "loop": true
+   }
+  }
+ },
+ "portrait_kaito": {
   "size": [
    48,
    48
@@ -341,6 +433,42 @@
    },
    "fall": {
     "frames": 5,
+    "loop": false
+   }
+  }
+ },
+ "portrait_knight_sword": {
+  "size": [
+   48,
+   48
+  ],
+  "unit": 0.015833333333333335,
+  "origin": [
+   1.26,
+   81.47
+  ],
+  "faces": 1,
+  "animations": {
+   "face": {
+    "frames": 1,
+    "loop": false
+   }
+  }
+ },
+ "portrait_knight_gun": {
+  "size": [
+   48,
+   48
+  ],
+  "unit": 0.015833333333333335,
+  "origin": [
+   1.26,
+   81.47
+  ],
+  "faces": 1,
+  "animations": {
+   "face": {
+    "frames": 1,
     "loop": false
    }
   }

@@ -21,8 +21,14 @@ const int LACQUER = 11;
 const int STEEL = 12;
 const int EDGE = 13;
 const int CRACK = 14;
+const int BARO = 15;
+const int TAPIS = 16;
+const int DARK_HAIR = 17;
+const int TAN = 18;
 
 uniform bool drawn = true;
+// He carries Amihan in his arms.
+uniform bool carries = false;
 
 vec2 wear(vec2 d, float shape, int id) {
 	return join(d, vec2(shape, float(id)));
@@ -41,6 +47,19 @@ vec2 katana(vec2 d, vec3 p, vec3 hand, vec3 way) {
 	blade = max(blade, -(length(vec2(u - 0.49, v - 0.034)) - 0.020));
 	int metal = jag < 0.012 ? CRACK : v > 0.002 ? EDGE : STEEL;
 	return wear(d, max(blade, abs(p.z - guard.z) - 0.016) * 0.7, metal);
+}
+
+// Amihan, lying in his arms with her head on the far side.
+vec2 amihan(vec2 d, vec3 p, float sway) {
+	vec3 hips = vec3(-0.27, 0.86, -0.12);
+	d = wear(d, tube(p, vec3(-0.27, 0.90, 0.20), hips, 0.120, 0.110), BARO);
+	d = wear(d, tube(p, hips, vec3(-0.33, 0.90, -0.42), 0.125, 0.130), abs(p.z + 0.30) < 0.03 ? GOLD : TAPIS);
+	d = wear(d, tube(p, vec3(-0.33, 0.88, -0.44), vec3(-0.36, 0.60, -0.55 + sway), 0.060, 0.045), TAN);
+	vec3 face = p - vec3(-0.26, 1.02, 0.36);
+	bool closed_eye = abs(face.y - 0.005) < 0.016 && face.x < -0.03 && face.z < -0.045 && face.z > -0.135;
+	d = wear(d, ball(face, vec3(0.0), 0.150), closed_eye ? LASH : TAN);
+	d = wear(d, egg(p, vec3(-0.23, 1.05, 0.42), vec3(0.185, 0.185, 0.170)), DARK_HAIR);
+	return wear(d, tube(p, vec3(-0.22, 1.00, 0.50), vec3(-0.18, 0.55 + sway, 0.52), 0.120, 0.020), DARK_HAIR);
 }
 
 vec2 scene(vec3 world) {
@@ -112,7 +131,9 @@ vec2 scene(vec3 world) {
 	d = wear(d, smooth_min(tube(w, root, mid, 0.060, 0.090), head_tips(w, mid, end, 0.105), 0.03), HAIR);
 	d = wear(d, egg(h, root + vec3(0.02, 0.0, 0.0), vec3(0.050, 0.085, 0.085)), SASH);
 
-	if (drawn) {
+	if (carries) {
+		d = amihan(d, p, b.sway);
+	} else if (drawn) {
 		d = katana(d, p, b.near_hand, aim(weapon_angle));
 	}
 	return vec2(above_ground(b, d.x), d.y);
@@ -134,12 +155,15 @@ vec3 base_color(int id) {
 		case STEEL: return vec3(0.48, 0.54, 0.66);
 		case EDGE: return vec3(0.90, 0.95, 1.0);
 		case CRACK: return vec3(0.16, 0.07, 0.22);
+		case BARO: return vec3(0.80, 0.13, 0.17);
+		case TAPIS: return vec3(0.20, 0.15, 0.38);
+		case TAN: return vec3(0.86, 0.58, 0.39);
 		default: return vec3(0.20, 0.12, 0.24);
 	}
 }
 
 float glow(int id) {
-	return id == LASH || id == WHITE || id == IRIS || id == EDGE || id == CRACK ? 1.0 : id == SKIN ? -0.6 : 0.0;
+	return id == LASH || id == WHITE || id == IRIS || id == EDGE || id == CRACK ? 1.0 : id == SKIN || id == TAN ? -0.6 : 0.0;
 }
 
 #include "render.gdshaderinc"
