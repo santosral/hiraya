@@ -2,9 +2,15 @@ extends GutTest
 ## Whoever Amihan talks to, she finds a free spot beside them and looks at them.
 
 const NEAR: float = 0.15
+const SPEED: float = 10.0
+
+
+func before_each() -> void:
+	_speed_up(SPEED)
 
 
 func after_each() -> void:
+	_speed_up(1.0)
 	Audio.silence()
 
 
@@ -46,3 +52,10 @@ func _talk_to_everyone(place: Stroll) -> void:
 			assert_eq(place.walker.actor.flip_h, side < 0.0, label)
 			while place.is_talking():
 				place._say_next()
+
+
+## More steps a second, so that each one is as small as in the real game.
+func _speed_up(factor: float) -> void:
+	Engine.time_scale = factor
+	Engine.physics_ticks_per_second = int(60 * factor)
+	Engine.max_physics_steps_per_frame = int(8 * factor)
