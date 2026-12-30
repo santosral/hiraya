@@ -8,8 +8,8 @@ signal door_used(door: Door)
 const REACH: float = 1.7
 ## Further to the side than this, she does not hide the one she talks to.
 const SIDE: float = 0.9
-## A second press at a door is not meant for the place behind it.
-const SETTLE_TIME: float = 0.4
+## A second press at a door is not meant for the place behind it, which takes this long to fade in.
+const SETTLE_TIME: float = 0.8
 const CAMERA_SPEED: float = 5.0
 
 var talks: Array[Talk] = []

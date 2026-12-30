@@ -67,10 +67,11 @@ func test_a_second_press_does_not_leave_the_house() -> void:
 	_main.visit = Visit.new()
 	Engine.time_scale = 1.0
 	_main._show_room(&"guest_house")
-	watch_signals(_main.stroll)
-	_press("ui_accept")
-	await wait_process_frames(3)
-	assert_signal_not_emitted(_main.stroll, "door_used")
+	watch_signals(_main._screen)
+	while get_signal_emit_count(_main._screen, "settled") == 0:
+		_press("ui_accept")
+		await wait_process_frames(3)
+	assert_true(_main.stroll is Room, "she went out while the room faded in")
 	await wait_until(func() -> bool: return _main.stroll.listens(), 3.0)
 	_press("ui_accept")
 	await _reach(Main.Stage.TOWN)
@@ -135,7 +136,7 @@ func test_no_battle_starts_during_a_talk() -> void:
 	_main._start_journey()
 	var talk: Talk = Road.TALKS[0]
 	_main.road.walker.position = talk.at + Vector3(-1.2, 0, 0.6)
-	await wait_process_frames(3)
+	await wait_until(_main.stroll.listens, 5.0)
 	_press("ui_accept")
 	await wait_process_frames(3)
 	assert_true(_main.road.is_talking())
