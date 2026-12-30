@@ -193,12 +193,37 @@ def shore_fire() -> np.ndarray:
     return result
 
 
+def sword_crack() -> np.ndarray:
+    """A blade that gives way: a sharp snap, and a sour note that does not ring for long."""
+    t = clock(1.1)
+    snap = noise(1.1, 1500, 9000) * np.exp(-70 * t) + 0.6 * noise(1.1, 400, 2500) * np.exp(-30 * t)
+    late = np.maximum(t - 0.07, 0)
+    splinter = 0.5 * noise(1.1, 3000, 11000) * np.exp(-55 * late) * (t > 0.07)
+    return snap + splinter + 0.5 * ring(t, [(1310, 1, 9), (1790, 0.8, 12), (2950, 0.6, 16), (4410, 0.3, 22)])
+
+
+def river() -> np.ndarray:
+    """A river at dawn, with a few birds. Repeats without a seam."""
+    seconds = 20.0
+    t = clock(seconds)
+    flow = 0.7 + 0.3 * np.sin(2 * np.pi * t * 3 / seconds) * np.sin(2 * np.pi * t * 5 / seconds)
+    result = 0.30 * flow * noise(seconds, 250, 1600) + 0.12 * noise(seconds, 1500, 5000)
+    for start, pitch, notes in ((2.2, 2900, 3), (6.8, 3500, 2), (9.1, 2700, 4), (14.6, 3300, 3), (17.5, 2950, 2)):
+        for note in range(notes):
+            chirp = clock(0.11)
+            tone = sweep(chirp, pitch * (1 + 0.05 * note), pitch * 1.28) * np.sin(np.pi * chirp / 0.11) ** 2
+            offset = int((start + 0.17 * note) * RATE)
+            result[(offset + np.arange(len(tone))) % len(result)] += 0.16 * tone
+    return result
+
+
 # Loops are stored as .ogg. New sounds go last, because every sound draws from one random sequence.
-LOOPS = (waves, shore_fire)
+LOOPS = (waves, shore_fire, river)
 SOUNDS = (
     *(agong, war_drum, gunshot, clash, white_blast, white_ball, dark_slash, waves),
     *(white_hit, footstep, heavy_swing, sword_hit, dark_pulse, dark_hit, armor_hit, cloth_hit),
     *(body_fall, turn_ready, low_hp, shore_fire),
+    *(sword_crack, river),
 )
 
 
