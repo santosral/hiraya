@@ -1,7 +1,8 @@
 extends Act
 ## Magellan stops holding back. His great slashes defeat Amihan and Langit, and Tondo falls.
 
-const HOVER: Vector3 = Vector3(7.0, 2.4, -2.4)
+const HOVER: Vector3 = Vector3(7.0, 4.1, -2.4)
+const FALLEN: Vector3 = Vector3(8.0, 0.92, -1.0)
 const MOUTH: Vector3 = Vector3(-1.73, 1.15, 0.3)
 const SLASH_EVERY: float = 0.42
 ## Where each great slash starts beside Magellan, and its tilt.
@@ -24,13 +25,13 @@ func schedule(start: float) -> float:
 	glide(start + 0.1, Vector3(-1.6, 1.3, 7.4), Vector3(-2.5, 1.3, 1.6), 30.0, 3.4)
 	cue(start + 2.2, _rise)
 	var next: float = say(start + 0.8, "ending_good")
-	cut(next, Vector3(3.2, 1.6, 10.5), Vector3(4.8, 1.9, 0.0), 36.0)
+	cut(next, Vector3(3.4, 1.8, 14.0), Vector3(5.3, 3.1, 0.0), 38.0)
 	cue(next + 0.1, _call_langit)
 	next = say(next + 0.2, "ending_together")
 	cue(next - 0.5, _white_volley)
 
 	# Light against dark: he cuts her beam in half and walks through it.
-	glide(next - 0.6, Vector3(0.6, 3.2, 16.0), Vector3(1.4, 2.2, 0.0), 38.0, 0.8)
+	glide(next - 0.6, Vector3(0.8, 3.2, 17.0), Vector3(1.8, 2.9, 0.0), 40.0, 0.8)
 	cue(next + 1.4, _beam_at_magellan)
 	cue(next + 1.55, _cut_beam)
 	cue(next + 2.9, _strike_amihan)
@@ -39,7 +40,7 @@ func schedule(start: float) -> float:
 	push_in(next, Vector3(-3.4, 1.1, 8.6), Vector3(-2.6, 2.0, 1.6), 34.0, 4.0)
 	cue(next, _gather_darkness)
 	next = say(next + 0.3, "ending_shadow")
-	cut(next - 0.3, Vector3(0.8, 2.8, 17.0), Vector3(1.6, 2.5, 0.0), 38.0)
+	cut(next - 0.3, Vector3(0.8, 2.8, 17.0), Vector3(1.8, 2.9, 0.0), 40.0)
 	for index: int in SLASHES.size():
 		cue(next + index * SLASH_EVERY, _swing)
 		cue(next + index * SLASH_EVERY + 0.25, _great_slash.bind(index))
@@ -84,7 +85,7 @@ func _call_langit() -> void:
 	cast.amihan.act(&"cast")
 	Magic.white_burst(self, HOVER + Vector3(0, 2, 0), 2.0)
 	_langit = spawn("langit_hover", HOVER)
-	var tween: Tween = create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	var tween: Tween = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	tween.tween_property(_langit, "scale", Vector3.ONE, 0.8).from(Vector3.ONE * 0.2)
 	tween.tween_callback(Audio.play_sfx.bind("dragon_roar", -2.0))
 
@@ -179,8 +180,9 @@ func _fell_both() -> void:
 	_aura.emitting = false
 	cast.amihan.act(&"fall")
 	_langit.queue_free()
-	_langit = spawn("langit", Vector3(8.0, 0.86, -1.0))
+	_langit = spawn("langit", FALLEN + Vector3(0.0, 1.8, 0.0))
 	_langit.act(&"down")
+	create_tween().tween_property(_langit, "position", FALLEN, 0.4)
 	Effects.dust_ring(self, Vector3(7.4, 0.2, 0.0), 1.8)
 	create_tween().tween_property(_shade, "light_energy", 0.0, 2.0)
 

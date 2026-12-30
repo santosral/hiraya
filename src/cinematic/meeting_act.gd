@@ -1,7 +1,9 @@
 extends Act
 ## Amihan lands in front of Magellan. They talk, and he draws his sword.
 
-const LANDING: Vector3 = Vector3(6.6, 1.28, -0.6)
+## The frame in which her wings are up.
+const GLIDE: int = 3
+const LANDING: Vector3 = Vector3(6.6, 1.55, -0.6)
 
 var cast: BattleCast
 
@@ -47,6 +49,7 @@ func build() -> void:
 	cast.magellan.hide()
 	_langit = spawn("langit_ride", Vector3(15.0, 13.0, -4.0))
 	_langit.rotation.z = 0.35
+	_langit.hold(&"fly", GLIDE)
 
 
 func cast_ready() -> void:
@@ -90,6 +93,8 @@ func _part() -> void:
 	_langit.flash(Color(6, 6, 7), 0.4)
 	var tween: Tween = create_tween()
 	tween.tween_property(_langit, "scale", Vector3(0.15, 1.8, 1.0), 0.35)
+	# Stretches up from her feet, not into the ground.
+	tween.parallel().tween_property(_langit, "position:y", LANDING.y * 1.8, 0.35)
 	tween.tween_callback(_langit.hide)
 
 

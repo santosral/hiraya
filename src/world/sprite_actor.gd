@@ -43,6 +43,13 @@ func act(animation_name: StringName, speed: float = 1.0) -> void:
 	play(animation_name, speed)
 
 
+## Stands still in one frame of an animation.
+func hold(animation_name: StringName, at_frame: int) -> void:
+	act(animation_name)
+	pause()
+	frame = at_frame
+
+
 ## Plays an animation once, then goes back to idling.
 ## Uses a signal, because Godot leaks what a paused `await` holds when its node is freed.
 func act_once(animation_name: StringName) -> void:

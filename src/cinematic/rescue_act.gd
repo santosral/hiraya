@@ -1,7 +1,7 @@
 extends Act
 ## Kaito stops Magellan's sword and carries Amihan away. He does not win: his own blade cracks.
 
-const LANGIT_AT: Vector3 = Vector3(8.0, 0.86, -1.0)
+const LANGIT_AT: Vector3 = Vector3(8.0, 0.92, -1.0)
 const MAGELLAN_AT: Vector3 = Vector3(1.3, 0.0, 2.0)
 const KAITO_AT: Vector3 = Vector3(2.75, 0.0, 2.15)
 ## The frame in which the greatsword points at whoever it hits.

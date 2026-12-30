@@ -10,6 +10,8 @@ const FLEET: Array[Vector4] = [
 	Vector4(1.0, 0.0, -30.0, 1.1),
 	Vector4(-32.0, 0.0, -36.0, 1.1),
 ]
+## The frame in which her wings are up, to pass low over the water.
+const GLIDE: int = 3
 const DECK_AT: Vector3 = Vector3(70.0, 3.0, 0.0)
 
 var _langit: SpriteActor
@@ -126,17 +128,19 @@ func _slash_sky() -> void:
 	Audio.play_sfx("dark_slash", 2.0, 0.8)
 	camera.shake(0.8)
 	screen.flash(Color(0.5, 0.2, 0.75, 0.8), 0.5)
-	Magic.slash(self, Vector3(-13.0, 2.5, 1.0), Vector3(17.0, 12.5, 1.0), 3.0, 1.25)
+	Magic.slash(self, Vector3(-13.0, 3.7, 1.0), Vector3(17.0, 13.7, 1.0), 3.0, 1.25)
 
 
 ## The first slash passes just above them, the second just below.
 func _dive_under() -> void:
 	Audio.play_sfx("wing", 3.0)
-	_swerve(HOME + Vector3(-0.6, -3.7, 0), 0.4)
+	_langit.hold(&"fly", GLIDE)
+	_swerve(HOME + Vector3(-0.6, -2.4, 0), 0.4)
 	var roll: Tween = create_tween().set_trans(Tween.TRANS_SINE)
 	roll.tween_property(_langit, "rotation:z", 0.5, 0.3)
 	roll.tween_property(_langit, "rotation:z", -0.4, 0.9)
 	roll.tween_property(_langit, "rotation:z", 0.0, 0.8)
+	roll.tween_callback(_langit.act.bind(&"fly"))
 
 
 func _climb_over() -> void:
@@ -158,8 +162,9 @@ func _slash_again() -> void:
 
 func _dive() -> void:
 	Audio.play_sfx("dragon_roar", -3.0, 1.1)
+	_langit.hold(&"fly", GLIDE)
 	var tween: Tween = create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(
 		Tween.EASE_IN
 	)
-	tween.tween_property(self, "_home", Vector3(-14.0, -3.0, 5.0), 1.5)
+	tween.tween_property(self, "_home", Vector3(-15.0, 3.0, 5.0), 1.5)
 	tween.tween_property(_langit, "rotation:z", 0.5, 1.0)
