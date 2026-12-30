@@ -33,5 +33,19 @@
   "ending_shadow": {"speaker": "Magellan", "text": "All light ends in shadow.", "voice": "bm_lewis", "speed": 0.82, "effect": "dark"},
   "ending_fall": {"speaker": "Amihan", "text": "Langit... no...", "spoken": "[Langit](/lˈɑːŋɪt/)... no...", "voice": "af_heart", "speed": 0.82},
   "ending_claim": {"speaker": "Magellan", "text": "Tondo is mine. The other islands will follow.", "spoken": "[Tondo](/tˈɔndoʊ/) is mine. The other islands will follow.", "voice": "bm_lewis", "speed": 0.84, "effect": "dark"},
-  "tale_end": {"speaker": "Storyteller", "text": "That night, Tondo fell. But the sky does not forget the ones who call its name.", "spoken": "That night, [Tondo](/tˈɔndoʊ/) fell. But the sky does not forget the ones who call its name.", "voice": "bm_george", "speed": 0.88, "effect": "tale"}
+  "tale_end": {"speaker": "Storyteller", "text": "That night, Tondo fell. But the sky does not forget the ones who call its name.", "spoken": "That night, [Tondo](/tˈɔndoʊ/) fell. But the sky does not forget the ones who call its name.", "voice": "bm_george", "speed": 0.88, "effect": "tale"},
+  "rescue_sleep": {"speaker": "Magellan", "text": "Sleep beside your dragon, babaylan.", "spoken": "Sleep beside your dragon, [babaylan](/bɑːbˈaɪlɑːn/).", "voice": "bm_lewis", "speed": 0.84, "effect": "dark"},
+  "rescue_who": {"speaker": "Magellan", "text": "And what are you?", "voice": "bm_lewis", "speed": 0.86, "effect": "dark"},
+  "rescue_nobody": {"speaker": "Kaito", "text": "Nobody. But Tondo fed me once.", "spoken": "Nobody. But [Tondo](/tˈɔndoʊ/) fed me once.", "voice": "am_michael", "speed": 0.95},
+  "rescue_break": {"speaker": "Magellan", "text": "Then break with it.", "voice": "bm_lewis", "speed": 0.84, "effect": "dark"},
+  "rescue_leave": {"speaker": "Kaito", "text": "Hold on. We are leaving.", "voice": "am_michael", "speed": 1.1},
+  "rescue_run": {"speaker": "Magellan", "text": "Run. There are only so many islands.", "voice": "bm_lewis", "speed": 0.84, "effect": "dark"},
+  "camp_wake": {"speaker": "Amihan", "text": "Langit? Langit!", "spoken": "[Langit](/lˈɑːŋɪt/)? [Langit](/lˈɑːŋɪt/)!", "voice": "af_heart", "speed": 1.0},
+  "camp_easy": {"speaker": "Kaito", "text": "Easy. Look at your stone.", "voice": "am_michael", "speed": 0.95},
+  "camp_light": {"speaker": "Amihan", "text": "So faint. But you are alive. Rest, old friend. You carried us far enough.", "voice": "af_heart", "speed": 0.88},
+  "camp_why": {"speaker": "Amihan", "text": "I do not know your face. Why did you help me?", "voice": "af_heart", "speed": 0.95},
+  "camp_name": {"speaker": "Kaito", "text": "Kaito. I came here to guard a merchant. When he left me with nothing, Tondo gave me rice. I pay my debts.", "spoken": "[Kaito](/kˈaɪtoʊ/). I came here to guard a merchant. When he left me with nothing, [Tondo](/tˈɔndoʊ/) gave me rice. I pay my debts.", "voice": "am_michael", "speed": 0.98},
+  "camp_sword": {"speaker": "Kaito", "text": "This one cost me half a sword.", "voice": "am_michael", "speed": 0.94},
+  "camp_cainta": {"speaker": "Amihan", "text": "Cainta still has its walls. If we follow the river, we can warn them.", "spoken": "[Cainta](/kaɪntˈɑː/) still has its walls. If we follow the river, we can warn them.", "voice": "af_heart", "speed": 0.95},
+  "camp_go": {"speaker": "Kaito", "text": "Then we walk. Stay close. The road belongs to them now.", "voice": "am_michael", "speed": 0.98}
 }

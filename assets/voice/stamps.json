@@ -33,5 +33,19 @@
   "ending_shadow": "37b6f77b0080c320",
   "ending_fall": "f54cf03ad29ba2e1",
   "ending_claim": "466b8d96cda63ffd",
-  "tale_end": "b901236ca3ad4e44"
+  "tale_end": "b901236ca3ad4e44",
+  "rescue_sleep": "bf63561d69ef5983",
+  "rescue_who": "d125846bad69bad2",
+  "rescue_nobody": "849cbee83ba667f6",
+  "rescue_break": "0436228ddbc5de89",
+  "rescue_leave": "d03c5c3bbbef6c34",
+  "rescue_run": "77ba2cde692ec439",
+  "camp_wake": "b4697c7b1c41b0d4",
+  "camp_easy": "510cbba426698107",
+  "camp_light": "74bf54a7a256a599",
+  "camp_why": "5d7deb8f61f6dc99",
+  "camp_name": "ff856a40cf892682",
+  "camp_sword": "e5ab4f316f055525",
+  "camp_cainta": "1dfa860218276918",
+  "camp_go": "73ee47753651167b"
 }

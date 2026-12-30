@@ -4,7 +4,7 @@ extends Node
 
 signal stage_changed(stage: Stage)
 
-enum Stage { TITLE, CINEMATIC, BATTLE, ENDING, RESULT }
+enum Stage { TITLE, CINEMATIC, BATTLE, ENDING, RESCUE, RESULT }
 
 const QUIT_DELAY: float = 0.15
 const START: String = "Begin"
@@ -40,7 +40,7 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if stage in [Stage.CINEMATIC, Stage.ENDING] and event.is_action_pressed("skip"):
+	if stage in [Stage.CINEMATIC, Stage.ENDING, Stage.RESCUE] and event.is_action_pressed("skip"):
 		get_viewport().set_input_as_handled()
 		cinematic.skip()
 
@@ -107,8 +107,15 @@ func _end_battle(won: bool) -> void:
 	_screen.cover(Color.BLACK, 0.7)
 	await _screen.settled
 	_clear()
-	_play_film(Cinematic.ENDING, _show_thanks)
+	_play_film(Cinematic.ENDING, _start_rescue)
 	_enter(Stage.ENDING)
+
+
+## Goes straight on from the lost ending.
+func _start_rescue() -> void:
+	_clear()
+	_play_film(Cinematic.RESCUE, _show_thanks)
+	_enter(Stage.RESCUE)
 
 
 func _show_thanks() -> void:

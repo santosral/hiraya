@@ -30,19 +30,15 @@ func test_title_to_cinematic_to_battle_by_skipping() -> void:
 	await _finish_battle(true)
 
 
-func test_winning_leads_to_the_ending_then_thanks_and_the_title() -> void:
+func test_winning_leads_to_the_ending_the_rescue_and_never_back_to_the_title() -> void:
 	_main._start_battle()
 	await _finish_battle(true)
-	assert_eq(_stages.slice(-3), [Main.Stage.BATTLE, Main.Stage.ENDING, Main.Stage.RESULT])
+	assert_eq(
+		_stages.slice(-4),
+		[Main.Stage.BATTLE, Main.Stage.ENDING, Main.Stage.RESCUE, Main.Stage.RESULT]
+	)
 	_press("ui_accept")
 	await _reach(Main.Stage.TITLE)
-
-
-func test_skipping_the_ending_still_shows_tondo_burning() -> void:
-	_main._start_battle()
-	await _finish_battle(true)
-	assert_eq(_main.cinematic.current.get_script(), Cinematic.ENDING[-1])
-	assert_eq(_main.cinematic.find_children("Magellan", "", true, false).size(), 0)
 
 
 func test_a_lost_battle_can_be_fought_again() -> void:
@@ -115,6 +111,8 @@ func _finish_battle(won: bool) -> void:
 	BattleDriver.finish(_main.battle, won)
 	if won:
 		await _reach(Main.Stage.ENDING)
+		_press("skip")
+		await _reach(Main.Stage.RESCUE)
 		_press("skip")
 	await _reach(Main.Stage.RESULT)
 

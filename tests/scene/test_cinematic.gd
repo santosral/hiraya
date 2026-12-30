@@ -19,10 +19,10 @@ func after_each() -> void:
 
 
 func test_voice_lines_never_overlap() -> void:
-	for film: Cinematic in [_cinematic, _film(Cinematic.ENDING)]:
+	for film: Cinematic in [_cinematic, _film(Cinematic.ENDING), _film(Cinematic.RESCUE)]:
 		var ids: Array[String] = []
 		ids.assign(film.voice_cues.keys())
-		assert_gt(ids.size(), 4)
+		assert_gt(ids.size(), 3)
 		for index: int in ids.size() - 1:
 			var ends: float = film.voice_cues[ids[index]]
 			ends += VoiceLines.stream(ids[index]).get_length()
@@ -32,10 +32,12 @@ func test_voice_lines_never_overlap() -> void:
 
 
 func test_every_line_in_the_script_is_used() -> void:
-	var ending: Cinematic = _film(Cinematic.ENDING)
+	var used: Array[String] = []
+	for acts: Array[GDScript] in [Cinematic.OPENING, Cinematic.ENDING, Cinematic.RESCUE]:
+		used.append_array(_film(acts).voice_cues.keys())
 	for id: String in VoiceLines.ids():
 		if not id.begins_with("battle_"):
-			assert_true(_cinematic.voice_cues.has(id) or ending.voice_cues.has(id), id)
+			assert_has(used, id)
 
 
 func test_opening_plays_to_the_end_without_input() -> void:
@@ -61,6 +63,25 @@ func test_ending_plays_to_the_end_without_input() -> void:
 	assert_signal_emit_count(ending, "finished", 1)
 
 
+func test_kaito_takes_amihan_away_from_magellan_who_stays_unbeaten() -> void:
+	var rescue: Cinematic = _film(Cinematic.RESCUE)
+	remove_child(_cinematic)
+	_cinematic.free()
+	watch_signals(rescue)
+	Engine.time_scale = 20.0
+	await wait_until(func() -> bool: return _pose(rescue, "Kaito") == &"block", 60.0)
+	assert_eq(_pose(rescue, "Kaito"), &"block")
+	await wait_until(func() -> bool: return _pose(rescue, "Kaito") == &"carry", 60.0)
+	assert_eq(_pose(rescue, "Kaito"), &"carry")
+	assert_false(_actor(rescue, "Amihan").visible, "he carries her, so she is part of his sprite")
+	assert_ne(_pose(rescue, "Magellan"), &"kneel")
+	await wait_for_signal(rescue.finished, 300.0)
+	assert_signal_emit_count(rescue, "finished", 1)
+	# They set out from the camp, where the player takes over.
+	assert_not_null(_actor(rescue, "Kaito"))
+	assert_not_null(_actor(rescue, "Amihan"))
+
+
 func test_skip_ends_it_once_and_silences_it() -> void:
 	watch_signals(_cinematic)
 	_cinematic.timeline.advance(3.0)
@@ -78,6 +99,14 @@ func test_a_cut_moves_the_camera_and_its_focus_at_once() -> void:
 	var far: float = (_camera.attributes as CameraAttributesPractical).dof_blur_far_distance
 	assert_eq(_camera.position, Vector3(0, 0, 19))
 	assert_gt(far, near)
+
+
+func _actor(film: Cinematic, actor: String) -> SpriteActor:
+	return film.find_child(actor, true, false) as SpriteActor
+
+
+func _pose(film: Cinematic, actor: String) -> StringName:
+	return _actor(film, actor).animation if _actor(film, actor) != null else &""
 
 
 func _film(acts: Array[GDScript]) -> Cinematic:

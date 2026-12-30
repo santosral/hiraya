@@ -15,7 +15,11 @@ const OPENING: Array[GDScript] = [
 ]
 const ENDING: Array[GDScript] = [
 	preload("res://src/cinematic/ending_act.gd"),
+]
+const RESCUE: Array[GDScript] = [
+	preload("res://src/cinematic/rescue_act.gd"),
 	preload("res://src/cinematic/closing_act.gd"),
+	preload("res://src/cinematic/camp_act.gd"),
 ]
 
 var timeline: Timeline = Timeline.new()
