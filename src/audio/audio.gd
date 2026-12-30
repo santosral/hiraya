@@ -7,6 +7,19 @@ signal sfx_started(sound: String)
 
 const SFX_PLAYERS: int = 16
 const SILENT_DB: float = -60.0
+## How many recordings there are of a sound that is heard often.
+const VARIANTS: Dictionary[String, int] = {
+	"slash": 3,
+	"heavy_swing": 3,
+	"sword_hit": 3,
+	"clash": 3,
+	"armor_hit": 3,
+	"sword_draw": 2,
+	"dark_slash": 2,
+	"footstep": 3,
+	"footstep_grass": 3,
+	"footstep_wood": 3,
+}
 
 var current_music: String = ""
 
@@ -15,6 +28,7 @@ var _ambience: AudioStreamPlayer
 var _voice: AudioStreamPlayer
 var _sfx: Array[AudioStreamPlayer] = []
 var _next_sfx: int = 0
+var _last_variant: Dictionary[String, int] = {}
 
 
 func _ready() -> void:
@@ -48,11 +62,21 @@ func play_ambience(sound: String, volume_db: float = 0.0, fade: float = 1.0) -> 
 func play_sfx(sound: String, volume_db: float = 0.0, pitch: float = 1.0) -> void:
 	var player: AudioStreamPlayer = _sfx[_next_sfx]
 	_next_sfx = (_next_sfx + 1) % SFX_PLAYERS
-	player.stream = load("res://assets/audio/sfx/%s.wav" % sound)
+	player.stream = pick(sound)
 	player.volume_db = volume_db
 	player.pitch_scale = pitch
 	player.play()
 	sfx_started.emit(sound)
+
+
+## A recording of a sound, never the same one twice in a row.
+func pick(sound: String) -> AudioStream:
+	var count: int = VARIANTS.get(sound, 1)
+	if count == 1:
+		return load("res://assets/audio/sfx/%s.wav" % sound)
+	var last: int = _last_variant.get(sound, 0)
+	_last_variant[sound] = (last + randi_range(1, count - 1)) % count
+	return load("res://assets/audio/sfx/%s_%d.wav" % [sound, _last_variant[sound] + 1])
 
 
 ## Speaks a line, cutting off the previous one, and returns how long it takes.

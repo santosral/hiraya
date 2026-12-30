@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://dwsx4rf2cgkc6"
-path="res://.godot/imported/clash.wav-28c56d9971055cc0a90e81d8ea24c5ff.sample"
+uid="uid://eejrrrpxfqnr"
+path="res://.godot/imported/clash_3.wav-617dc790244020009f6e9ab3f5b1de81.sample"
 
 [deps]
 
-source_file="res://assets/audio/sfx/clash.wav"
-dest_files=["res://.godot/imported/clash.wav-28c56d9971055cc0a90e81d8ea24c5ff.sample"]
+source_file="res://assets/audio/sfx/clash_3.wav"
+dest_files=["res://.godot/imported/clash_3.wav-617dc790244020009f6e9ab3f5b1de81.sample"]
 
 [params]
 

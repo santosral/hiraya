@@ -46,13 +46,15 @@ func test_every_sound_in_the_code_exists_and_every_sound_file_is_used() -> void:
 			"sfx": "res://assets/audio/sfx/%s.wav",
 			"ambience": "res://assets/audio/sfx/%s.ogg",
 		}[call.get_string(1)]
-		assert_true(ResourceLoader.exists(path % call.get_string(2)), call.get_string())
+		var sound: String = call.get_string(2)
+		for number: int in range(1, Audio.VARIANTS.get(sound, 1) + 1):
+			var file: String = "%s_%d" % [sound, number] if sound in Audio.VARIANTS else sound
+			assert_true(ResourceLoader.exists(path % file), call.get_string())
 	for folder: String in ["music", "sfx"]:
 		for file: String in DirAccess.get_files_at("res://assets/audio/%s" % folder):
 			if not file.ends_with(".import"):
-				assert_true(
-					code.contains('"%s"' % file.get_basename()), "%s is never played" % file
-				)
+				var sound: String = file.get_basename().rstrip("0123456789").trim_suffix("_")
+				assert_true(code.contains('"%s"' % sound), "%s is never played" % file)
 
 
 func _read_scripts(folder: String) -> String:

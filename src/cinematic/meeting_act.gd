@@ -106,6 +106,6 @@ func _send_magellan() -> void:
 
 func _draw_sword() -> void:
 	cast.magellan.act(&"draw")
-	Audio.play_sfx("clash", 0.0, 0.7)
+	Audio.play_sfx("sword_draw", 2.0, 0.7)
 	Audio.play_sfx("rift", -4.0)
 	Effects.dark_burst(self, BattleCast.MAGELLAN_AT + Vector3(-0.2, 1.2, -1.6), 0.9)

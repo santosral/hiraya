@@ -75,7 +75,7 @@ func _stand() -> void:
 
 func _show_sword() -> void:
 	_kaito.act(&"idle")
-	Audio.play_sfx("clash", -10.0, 1.5)
+	Audio.play_sfx("sword_draw", -8.0)
 
 
 func _put_away() -> void:

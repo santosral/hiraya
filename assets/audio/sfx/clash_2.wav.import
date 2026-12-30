@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://jij6cfpa1wfr"
-path="res://.godot/imported/armor_hit.wav-a9ca3ed7ab39c9ba3357adefbb3572e1.sample"
+uid="uid://cw70g2ejiwtvk"
+path="res://.godot/imported/clash_2.wav-1ad95df46118f6f30e7c61cf2e893183.sample"
 
 [deps]
 
-source_file="res://assets/audio/sfx/armor_hit.wav"
-dest_files=["res://.godot/imported/armor_hit.wav-a9ca3ed7ab39c9ba3357adefbb3572e1.sample"]
+source_file="res://assets/audio/sfx/clash_2.wav"
+dest_files=["res://.godot/imported/clash_2.wav-1ad95df46118f6f30e7c61cf2e893183.sample"]
 
 [params]
 

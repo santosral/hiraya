@@ -1,4 +1,4 @@
-"""Synthesize the sound effects that no free pack covers, into assets/audio/sfx/.
+"""Synthesize the sound effects that no free pack covers (see make_blades.py for swords and steps), into assets/audio/sfx/.
 
 Usage: uv run --group voice python tools/make_sounds.py
 Needs ffmpeg on PATH, or its location in the FFMPEG environment variable, for the looping .ogg files.
@@ -60,12 +60,6 @@ def gunshot() -> np.ndarray:
     return crack + 0.4 * sweep(t, 2400, 300) * np.exp(-22 * t)
 
 
-def clash() -> np.ndarray:
-    t = clock(0.8)
-    ring = sum(np.sin(2 * np.pi * pitch * t) * np.exp(-decay * t) for pitch, decay in [(2130, 9), (3370, 12), (5210, 17)])
-    return 0.3 * ring + noise(0.8, 2500, 9000) * np.exp(-50 * t)
-
-
 def white_blast() -> np.ndarray:
     """A choir-like charge that opens into a bright roar."""
     t = clock(2.2)
@@ -77,14 +71,6 @@ def white_blast() -> np.ndarray:
 def white_ball() -> np.ndarray:
     t = clock(0.7)
     return np.exp(-6 * t) * (0.6 * sweep(t, 380, 1250) + 0.5 * noise(0.7, 900, 6000)) * np.minimum(1, t / 0.02)
-
-
-def dark_slash() -> np.ndarray:
-    """A blade that tears the air, with a sinking growl under it."""
-    t = clock(1.6)
-    tear = noise(1.6, 900, 6500) * np.exp(-(((t - 0.13) / 0.10) ** 2))
-    growl = np.sign(sweep(t, 150, 38)) * np.exp(-2.6 * t) * np.minimum(1, t / 0.05)
-    return 1.1 * tear + 0.32 * growl + 0.5 * noise(1.6, 60, 300) * np.exp(-3 * t)
 
 
 def waves() -> np.ndarray:
@@ -108,24 +94,6 @@ def white_hit() -> np.ndarray:
     return burst + 0.16 * ring(t, [(1175, 1, 6), (1760, 0.6, 8)])
 
 
-def footstep() -> np.ndarray:
-    """An armored boot in the sand."""
-    t = clock(0.28)
-    return noise(0.28, 150, 900) * np.exp(-26 * t) + 0.12 * ring(t, [(2700, 1, 38), (4100, 0.6, 45)])
-
-
-def heavy_swing() -> np.ndarray:
-    t = clock(0.55)
-    return noise(0.55, 250, 2600) * np.exp(-(((t - 0.2) / 0.09) ** 2)) + 0.3 * sweep(t, 160, 70) * np.exp(-9 * t)
-
-
-def sword_hit() -> np.ndarray:
-    """A greatsword that lands: a thump, a cut and the ring of the blade."""
-    t = clock(0.9)
-    thump = sweep(t, 150, 45) * np.exp(-11 * t) + 0.8 * noise(0.9, 600, 5000) * np.exp(-24 * t)
-    return thump + 0.16 * ring(t, [(1430, 1, 7), (2290, 0.7, 9), (3610, 0.4, 12)])
-
-
 def dark_pulse() -> np.ndarray:
     """Darkness that swells and then drops."""
     t = clock(1.0)
@@ -137,12 +105,6 @@ def dark_hit() -> np.ndarray:
     t = clock(1.1)
     boom = sweep(t, 120, 32) * np.exp(-4.5 * t) + 0.7 * noise(1.1, 100, 1400) * np.exp(-9 * t)
     return boom + 0.4 * noise(1.1, 1500, 7000) * np.exp(-30 * t)
-
-
-def armor_hit() -> np.ndarray:
-    t = clock(0.6)
-    plate = ring(t, [(620, 1, 13), (1490, 0.7, 16), (2380, 0.5, 20)])
-    return 0.5 * plate + noise(0.6, 300, 3500) * np.exp(-34 * t)
 
 
 def cloth_hit() -> np.ndarray:
@@ -193,15 +155,6 @@ def shore_fire() -> np.ndarray:
     return result
 
 
-def sword_crack() -> np.ndarray:
-    """A blade that gives way: a sharp snap, and a sour note that does not ring for long."""
-    t = clock(1.1)
-    snap = noise(1.1, 1500, 9000) * np.exp(-70 * t) + 0.6 * noise(1.1, 400, 2500) * np.exp(-30 * t)
-    late = np.maximum(t - 0.07, 0)
-    splinter = 0.5 * noise(1.1, 3000, 11000) * np.exp(-55 * late) * (t > 0.07)
-    return snap + splinter + 0.5 * ring(t, [(1310, 1, 9), (1790, 0.8, 12), (2950, 0.6, 16), (4410, 0.3, 22)])
-
-
 def river() -> np.ndarray:
     """A river at dawn, with a few birds. Repeats without a seam."""
     seconds = 20.0
@@ -217,18 +170,19 @@ def river() -> np.ndarray:
     return result
 
 
-# Loops are stored as .ogg. New sounds go last, because every sound draws from one random sequence.
+# Loops are stored as .ogg.
 LOOPS = (waves, shore_fire, river)
 SOUNDS = (
-    *(agong, war_drum, gunshot, clash, white_blast, white_ball, dark_slash, waves),
-    *(white_hit, footstep, heavy_swing, sword_hit, dark_pulse, dark_hit, armor_hit, cloth_hit),
-    *(body_fall, turn_ready, low_hp, shore_fire),
-    *(sword_crack, river),
+    *(agong, war_drum, gunshot, white_blast, white_ball, waves, white_hit, dark_pulse, dark_hit),
+    *(cloth_hit, body_fall, turn_ready, low_hp, shore_fire, river),
 )
 
 
 def main() -> None:
-    for sound in SOUNDS:
+    global random
+    for number, sound in enumerate(SOUNDS):
+        # Its own noise, so that a new sound does not change the others.
+        random = np.random.default_rng(100 + number)
         samples = sound()
         samples = 0.85 * samples / np.abs(samples).max()
         wav = FOLDER / f"{sound.__name__}.wav"

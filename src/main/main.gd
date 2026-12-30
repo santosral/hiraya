@@ -198,7 +198,7 @@ func _go_through(next: Callable) -> void:
 
 
 func _meet_knights() -> void:
-	Audio.play_sfx("clash")
+	Audio.play_sfx("sword_draw", 2.0)
 	_screen.cover(Color.WHITE, 0.35)
 	await _screen.settled
 	_start_skirmish()

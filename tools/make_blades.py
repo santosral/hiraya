@@ -1,4 +1,4 @@
-"""Build sword sounds from real recordings, into assets/audio/sfx/<sound>_<number>.wav.
+"""Build sword and step sounds from real recordings, into assets/audio/sfx/<sound>_<number>.wav.
 
 Usage: uv run --group voice python tools/make_blades.py <unpacked folder of "80 CC0 RPG SFX">
 The pack is credited in assets/CREDITS.md. Blades there are small and short, so they are
@@ -148,6 +148,14 @@ def sword_draw(n: int) -> np.ndarray:
     return room(mix((scrape, 0.8, 0.0), (chime, 0.26, len(scrape) / RATE - 0.22)), 0.15)
 
 
+def dark_slash(n: int) -> np.ndarray:
+    """Magellan's greatsword tears the air, with a growl under it."""
+    edge = band(pitch(load(f"blade_0{n}"), 0.30), 150, 4000)
+    growl = band(pitch(load(f"creature_monster_0{n}"), 0.45), 40, 700)
+    chime = pitch(ring(load("metal_02"), 1.2, 3.0), 0.34)
+    return room(mix((air(0.34, 500, 4500), 1.0, 0.0), (edge, 0.7, 0.05), (growl, 0.55, 0.06), (chime, 0.14, 0.12)), 0.3, 0.6)
+
+
 def sword_crack(_n: int) -> np.ndarray:
     """A blade that gives way: a snap, splinters on the ground, and a sour note that dies fast."""
     snap = from_impact(load("metal_01"))
@@ -155,9 +163,27 @@ def sword_crack(_n: int) -> np.ndarray:
     return room(mix((snap, 1.0, 0.0), (pitch(load("stones_04"), 1.3), 0.6, 0.015), (sour, 0.32, 0.01), (load("item_gem_03"), 0.35, 0.16)), 0.25)
 
 
+def footstep(n: int) -> np.ndarray:
+    """A bare or armored foot on packed earth."""
+    grit = fade(band(from_impact(load(f"stones_0{n}"))[: int(0.10 * RATE)], 300, 2600), 0.03)
+    return fade(mix((band(pitch(load("wood_03"), 0.55), 50, 320), 0.8, 0.0), (grit, 0.35, 0.004)), 0.05)
+
+
+def footstep_grass(n: int) -> np.ndarray:
+    blades = fade(band(pitch(load(f"book_0{n}"), 0.9)[: int(0.22 * RATE)], 700, 5000), 0.08)
+    return fade(mix((band(pitch(load("wood_03"), 0.5), 50, 240), 0.5, 0.0), (blades, 0.6, 0.0)), 0.08)
+
+
+def footstep_wood(n: int) -> np.ndarray:
+    """Hollow bamboo planks."""
+    plank = band(pitch(load(("wood_02", "wood_03", "wood_05")[n - 1]), 0.85), 90, 2400)
+    return fade(plank, 0.05)
+
+
 SOUNDS = {
-    **{sound: 3 for sound in (slash, heavy_swing, clash, sword_hit, armor_hit)},
+    **{sound: 3 for sound in (slash, heavy_swing, clash, sword_hit, armor_hit, footstep, footstep_grass, footstep_wood)},
     sword_draw: 2,
+    dark_slash: 2,
     sword_crack: 1,
 }
 
