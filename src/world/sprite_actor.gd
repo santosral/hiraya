@@ -4,8 +4,11 @@ extends AnimatedSprite3D
 
 const INDEX: JSON = preload("res://assets/sprites/index.json")
 const FPS: float = 10.0
+const PERSON: Shader = preload("res://src/world/person.gdshader")
 
 static var _cache: Dictionary[String, SpriteFrames] = {}
+## Kept, or every change of animation would read them from the disk again.
+static var _normals: Dictionary[String, Texture2D] = {}
 
 var _flash: Tween
 var _travel: Tween
@@ -25,9 +28,14 @@ static func create(sprite: String, size_factor: float = 1.0) -> SpriteActor:
 	actor.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	actor.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
 	actor.shaded = true
+	if info["lit"]:
+		actor._light_sides()
 	for start: StringName in [&"idle", &"fly", &"drift", &"sail", &"sway", &"face"]:
 		if actor.sprite_frames.has_animation(start):
 			actor.act(start)
+	if info["lit"]:
+		# No signal comes when the first animation is the only one.
+		actor._change_sheet()
 	return actor
 
 
@@ -67,6 +75,8 @@ func _rest() -> void:
 ## Turns to look left (below zero) or right (above zero).
 func face(direction: float) -> void:
 	flip_h = direction * _faces < 0.0
+	if material_override != null:
+		(material_override as ShaderMaterial).set_shader_parameter("side", -1.0 if flip_h else 1.0)
 
 
 ## Goes somewhere while playing one animation, then changes to another.
@@ -88,6 +98,25 @@ func flash(color: Color, time: float = 0.3) -> void:
 	modulate = color
 	_flash = create_tween()
 	_flash.tween_property(self, "modulate", Color.WHITE, time)
+
+
+## Lamps and fires then light only the side that is turned to them.
+func _light_sides() -> void:
+	var material: ShaderMaterial = ShaderMaterial.new()
+	material.shader = PERSON
+	material_override = material
+	animation_changed.connect(_change_sheet)
+
+
+## All frames of an animation share one sheet.
+func _change_sheet() -> void:
+	var material: ShaderMaterial = material_override
+	var sheet: AtlasTexture = sprite_frames.get_frame_texture(animation, 0)
+	material.set_shader_parameter("sheet", sheet.atlas)
+	var path: String = sheet.atlas.resource_path.replace("sprites/", "sprites/normals/")
+	if path not in _normals:
+		_normals[path] = load(path)
+	material.set_shader_parameter("normals", _normals[path])
 
 
 static func _frames(sprite: String, info: Dictionary) -> SpriteFrames:

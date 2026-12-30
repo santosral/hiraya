@@ -38,3 +38,27 @@ func test_acting_once_returns_to_idle_but_acting_does_not() -> void:
 	magellan.act(&"kneel")
 	await wait_for_signal(magellan.animation_finished, 5.0)
 	assert_eq(magellan.animation, &"kneel")
+
+
+## So that a lamp lights the side it stands on, also when somebody is mirrored.
+func test_every_person_has_a_side_to_light() -> void:
+	var people: Array[String] = ["amihan", "kaito", "magellan", "knight_sword", "knight_gun"]
+	people.append_array(["warrior", "archer", "villager_a", "villager_b", "villager_c", "raja"])
+	people.append_array(["guard", "fisher", "gardener", "loom_woman", "child", "innkeeper"])
+	for person: String in people + (["smith", "datu"] as Array[String]):
+		var actor: SpriteActor = SpriteActor.create(person)
+		add_child_autofree(actor)
+		var material: ShaderMaterial = actor.material_override as ShaderMaterial
+		assert_not_null(material, person)
+		if material == null:
+			continue
+		for animation: StringName in actor.sprite_frames.get_animation_names():
+			actor.act(animation)
+			var frame: AtlasTexture = actor.sprite_frames.get_frame_texture(animation, 0)
+			var normals: Texture2D = material.get_shader_parameter("normals")
+			assert_eq(material.get_shader_parameter("sheet"), frame.atlas)
+			assert_eq(normals.get_size(), frame.atlas.get_size(), "%s %s" % [person, animation])
+		actor.face(-1.0)
+		var left: float = material.get_shader_parameter("side")
+		actor.face(1.0)
+		assert_eq(material.get_shader_parameter("side"), -left)
