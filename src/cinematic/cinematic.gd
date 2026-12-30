@@ -21,6 +21,9 @@ const RESCUE: Array[GDScript] = [
 	preload("res://src/cinematic/closing_act.gd"),
 	preload("res://src/cinematic/camp_act.gd"),
 ]
+const CAINTA: Array[GDScript] = [
+	preload("res://src/cinematic/datu_act.gd"),
+]
 
 var timeline: Timeline = Timeline.new()
 var camera: CameraRig

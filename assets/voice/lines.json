@@ -54,5 +54,12 @@
   "skirmish_breath": {"speaker": "Amihan", "text": "Langit... just one breath!", "spoken": "[Langit](/lˈɑːŋɪt/)... just one breath!", "voice": "af_heart", "speed": 1.0},
   "skirmish_victory": {"speaker": "Kaito", "text": "The road is clear. Keep moving.", "voice": "am_michael", "speed": 1.0},
   "skirmish_alone": {"speaker": "Amihan", "text": "Kaito! On your feet. We are nearly there.", "spoken": "[Kaito](/kˈaɪtoʊ/)! On your feet. We are nearly there.", "voice": "af_heart", "speed": 1.02},
-  "skirmish_defeat": {"speaker": "Amihan", "text": "Not here... not on the road...", "voice": "af_heart", "speed": 0.84}
+  "skirmish_defeat": {"speaker": "Amihan", "text": "Not here... not on the road...", "voice": "af_heart", "speed": 0.84},
+  "cainta_welcome": {"speaker": "Datu Banaag", "text": "Welcome to Cainta. I am Banaag. All night we watched the sky burn over Tondo.", "spoken": "Welcome to [Cainta](/kaɪntˈɑː/). I am [Banaag](/bɑːnɑːˈɑːɡ/). All night we watched the sky burn over [Tondo](/tˈɔndoʊ/).", "voice": "bm_daniel", "speed": 0.9},
+  "cainta_warn": {"speaker": "Amihan", "text": "We came to warn you, Datu. Magellan has Tondo, and his knights are on the road.", "spoken": "We came to warn you, [Datu](/dˈɑːtuː/). Magellan has [Tondo](/tˈɔndoʊ/), and his knights are on the road.", "voice": "af_heart", "speed": 0.95},
+  "cainta_time": {"speaker": "Datu Banaag", "text": "Then you walked a hard road to bring us time. I know no better gift.", "voice": "bm_daniel", "speed": 0.9},
+  "cainta_wall": {"speaker": "Kaito", "text": "Your wall is strong. It will not stop him.", "voice": "am_michael", "speed": 0.95},
+  "cainta_storm": {"speaker": "Datu Banaag", "text": "No wall stops a storm. It gives people a place to stand together.", "voice": "bm_daniel", "speed": 0.88},
+  "cainta_small": {"speaker": "Amihan", "text": "I called the sky, and it was not enough. Now there is only this small light.", "voice": "af_heart", "speed": 0.88},
+  "cainta_rest": {"speaker": "Datu Banaag", "text": "My name means a small light. It is how every morning begins. Rest here, all three of you.", "voice": "bm_daniel", "speed": 0.88}
 }

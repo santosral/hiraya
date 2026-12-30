@@ -324,7 +324,7 @@
   "datu": {
     "shader": "native",
     "size": [112, 112],
-    "params": {"view_center": [0.0, 1.03], "view_height": 2.45, "yaw": 0.75, "stance": 0.13, "stride": 0, "walk": 0, "lean": 0, "kneel": 0, "prone": 0, "breath": 0, "wind": 0, "gust": 0.12, "near_arm": 0.35, "near_elbow": 0.7, "far_arm": 0.1, "far_elbow": 0.6, "weapon_angle": 2.2, "hurt": 0, "role": 3, "weapon": 0, "dye": 0, "draw_bow": 0, "tattooed": true, "noble": true, "old": true, "knot": false, "hat": false, "height": 1.0},
+    "params": {"view_center": [0.0, 1.03], "view_height": 2.45, "yaw": 0.75, "stance": 0.13, "stride": 0, "walk": 0, "lean": 0, "kneel": 0, "prone": 0, "breath": 0, "wind": 0, "gust": 0.12, "near_arm": 0.35, "near_elbow": 0.7, "far_arm": 0.1, "far_elbow": 0.6, "weapon_angle": 2.2, "hurt": 0, "role": 3, "weapon": 0, "dye": 0, "draw_bow": 0, "tattooed": false, "noble": true, "old": true, "knot": false, "hat": false, "height": 1.0},
     "animations": {
       "idle": {"frames": 6, "loop": true, "params": {"breath": [0, 1, 0], "wind": [0, 0.5, 1]}}
     }
