@@ -11,7 +11,7 @@ Turn the lost ending of `prototype.md` into the start of a journey. A stranger s
 1. **Rescue, under a minute.** Continues straight from "Tondo is mine." Magellan raises his sword over Amihan. Kaito blocks it and his sword cracks. A burning house falls between them, and Kaito carries Amihan to a boat.
 2. **Camp at dawn, about a minute.** Amihan wakes by the river. Langit is alive but weak, a faint light in the moonstone. Kaito gives his name and joins her. They set out for Cainta, the nearest town.
 3. **Trail, three to five minutes.** The player walks through burned fields to the gate of Cainta, with random battles on the way.
-4. **Cainta.** The player walks around the town, enters the inn and the smithy, and talks to people. Talking to the town's leader shows the demo message. The player can keep walking afterwards.
+4. **Cainta.** The gate opens on a calm morning. The player walks around the town, enters the guest house and the smithy, and talks to people. The town's leader has a short voiced scene, and then the demo message appears. The player can keep walking afterwards.
 
 ## Rules
 
@@ -28,6 +28,19 @@ Turn the lost ending of `prototype.md` into the start of a journey. A stranger s
 - One or two knights of the armada, with a sword or a musket.
 - Winning returns the party to the same spot. HP and MP refill after every battle.
 - Losing offers to try the same battle again or quit to the title.
+
+### Cainta
+- The time is around 1571, before Spanish rule. The main source is the 1572 account in Blair and Robertson, volume 3: about a thousand people, very tall and dense bamboo thickets, a wall, a few small culverins, and a branch of the river that divides the village in two. `docs/decisions/0009-cainta-of-1571.md` tells sources from guesses.
+- It has bamboo around the wall, a bamboo bridge between the two halves, boats at a landing, small bronze cannons, bamboo and nipa houses on stilts, gardens, woven cloth and drying fish. It has no churches, Spanish buildings, modern items or tile roofs.
+- Clothing follows the Boxer Codex. The culture is treated with respect.
+- The look is compared with the towns of *Final Fantasy Resonance*: lively water, dappled light, blurred plants in front, depth in layers, small props. No layout or design is copied.
+- The guest house (the inn) and the smithy can be entered and left.
+- At least five people can be talked to, besides the leader, who is an invented character.
+- No random battle starts anywhere in the town, at its gate or indoors.
+
+### Bodies and dragons
+- Every human who is knocked out lies flat on the chest, with the face to the ground or turned aside and the weapon beside them. Magellan's kneel is not a knockout.
+- All of Langit stays above the ground, in every scene.
 
 ### Party
 
@@ -78,8 +91,9 @@ Not every test was seen failing before its feature was written. To make up for t
 - [x] After a win the party is back on the same spot with full HP and MP (`test_main.gd`)
 
 ### Town
-- [ ] The inn and the smithy can be entered and left
+- [ ] The guest house and the smithy can be entered and left, and Kaito comes along
 - [ ] At least five people can be talked to, besides the leader
+- [ ] Nobody walks through houses or water, and the bridge joins the two halves
 - [ ] The leader shows the demo message, which no longer appears after the duel; walking works afterwards
 - [ ] Nothing in the town suggests an exit or quest that does not exist
 
@@ -90,6 +104,10 @@ Not every test was seen failing before its feature was written. To make up for t
 - [ ] The townspeople do too
 - [x] A bot plays the exported build from the title to the gate with no errors, at 74 FPS or more
 - [ ] It does so up to the final demo message in the town
+
+### Flaws from the first three steps
+- [ ] No part of Langit is ever below the ground
+- [ ] Everyone who is knocked out lies on the chest
 
 ### For the owner to judge
 - [ ] Kaito's look and voice, how walking feels, how often battles start, and how hard they are
