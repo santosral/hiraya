@@ -1,7 +1,6 @@
 extends Act
 ## Dawn on the river bank. Langit is weak but alive, Kaito gives his name, and they set out.
 
-const FIRE_AT: Vector3 = Vector3(0.0, 0.0, 0.2)
 const AMIHAN_AT: Vector3 = Vector3(1.3, 0.0, 0.7)
 const KAITO_AT: Vector3 = Vector3(-1.5, 0.0, 0.6)
 
@@ -48,14 +47,6 @@ func build() -> void:
 	Audio.play_ambience("river", -3.0)
 	camera.cut(Vector3(-2.0, 3.4, 13.0), Vector3(-0.4, 1.8, -2.0), 36.0)
 	add_child(RoadStage.new())
-	var wood: StandardMaterial3D = Scenery.surface("timber")
-	for turn: float in [0.3, 1.4, 2.5]:
-		Scenery.column(
-			self, 0.07, 0.9, FIRE_AT + Vector3.UP * 0.08, wood, Vector3(PI / 2.0, turn, 0.0)
-		)
-	var fire: Node3D = Effects.fire(0.4, true)
-	fire.position = FIRE_AT + Vector3.UP * 0.1
-	add_child(fire)
 	_amihan = spawn("amihan", AMIHAN_AT)
 	_amihan.act(&"fall")
 	_amihan.frame = 3

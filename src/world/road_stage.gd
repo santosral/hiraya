@@ -5,8 +5,9 @@ extends Node3D
 enum Home { WHOLE, BURNING, BURNT }
 
 const WATER: float = -0.42
-## Battles need this much room around the middle of the scene.
-const CLEARING: Vector2 = Vector2(8.0, -2.4)
+## Battles need this much room around the middle of the scene. Goes on toward the camera.
+const CLEARING: Rect2 = Rect2(-8.0, -2.4, 16.0, 20.0)
+const CAMP_FIRE: Vector3 = Vector3(0.0, 0.0, 0.2)
 ## Houses along the road: x, z, size and state.
 const HOUSES: Array[Vector4] = [
 	Vector4(12.0, -4.3, 0.95, Home.BURNT),
@@ -44,6 +45,11 @@ const FENCES: Array[Vector3] = [
 	Vector3(80.0, 4.5, 8.0),
 ]
 const CARTS: Array[Vector3] = [Vector3(35.0, 0, -2.6), Vector3(76.5, 0, 3.6)]
+## How much ground these take, from side to side and from front to back.
+const PALM: Vector2 = Vector2(0.4, 0.4)
+const ROCK: Vector2 = Vector2(1.6, 1.2)
+const CART: Vector2 = Vector2(4.0, 1.7)
+const FIRE: Vector2 = Vector2(0.9, 0.8)
 const TORCHES: Array[Vector3] = [Vector3(91.2, 0, -5.4), Vector3(96.8, 0, -5.4)]
 
 ## How far along the road the middle of the scene is.
@@ -67,32 +73,77 @@ func _ready() -> void:
 	river.position = Vector3(48.0, WATER, -60.0)
 	place.add_child(river)
 	for house: Vector4 in HOUSES:
-		if _is_clear(house.x, house.y):
+		if _is_clear(_house_block(house)):
 			_add_house(place, Vector3(house.x, 0.0, house.y), house.z, int(house.w))
 	for spot: Vector3 in PALMS + _far_bank():
-		if _is_clear(spot.x, spot.z):
+		if _is_clear(_around(spot, PALM)):
 			var palm: SpriteActor = SpriteActor.create("palm", 0.9 + 0.08 * (int(spot.x) % 4))
 			palm.position = spot
 			palm.flip_h = int(spot.x) % 2 == 0
 			palm.frame = int(spot.x) % 6
 			place.add_child(palm)
 	for spot: Vector3 in ROCKS:
-		if _is_clear(spot.x, spot.z):
+		if _is_clear(_around(spot, ROCK)):
 			Ruins.rock(place, spot, 1.0)
 	for fence: Vector3 in FENCES:
-		if _is_clear(fence.x, fence.y):
+		if _is_clear(_fence_block(fence)):
 			Ruins.fence(place, Vector3(fence.x, 0.0, fence.y), fence.z)
 	for spot: Vector3 in CARTS:
-		if _is_clear(spot.x, spot.z):
+		if _is_clear(_around(spot, CART)):
 			Ruins.cart(place, spot)
+	if _is_clear(_around(CAMP_FIRE, FIRE)):
+		_add_camp_fire(place)
 	_add_town(place)
 	var ash: GPUParticles3D = Effects.embers(Vector3(18, 4, 8), 60, Vector3(0.2, 0.15, 0.0))
 	ash.position = Vector3(0, 4, -2)
 	add_child(ash)
 
 
-func _is_clear(x: float, z: float) -> bool:
-	return not _has_clearing or absf(x - middle) > CLEARING.x or z < CLEARING.y
+## The ground that is taken by things nobody can walk through, seen from above.
+static func blocks() -> Array[Rect2]:
+	var taken: Array[Rect2] = [_around(CAMP_FIRE, FIRE)]
+	taken.assign(taken + HOUSES.map(_house_block) + FENCES.map(_fence_block))
+	taken.assign(taken + PALMS.map(_around.bind(PALM)) + ROCKS.map(_around.bind(ROCK)))
+	taken.assign(taken + CARTS.map(_around.bind(CART)) + TORCHES.map(_around.bind(PALM)))
+	return taken
+
+
+## What is left of them when a battle takes place at `along`.
+static func blocks_around(along: float) -> Array[Rect2]:
+	return blocks().filter(func(block: Rect2) -> bool: return leaves_room(block, along))
+
+
+static func leaves_room(block: Rect2, along: float) -> bool:
+	return not Rect2(CLEARING.position + Vector2(along, 0.0), CLEARING.size).intersects(block)
+
+
+func _is_clear(block: Rect2) -> bool:
+	return not _has_clearing or leaves_room(block, middle)
+
+
+static func _around(spot: Vector3, size: Vector2) -> Rect2:
+	return Rect2(Vector2(spot.x, spot.z) - size / 2.0, size)
+
+
+## Reaches back to the river, so that nobody gets lost behind the house.
+static func _house_block(house: Vector4) -> Rect2:
+	var front: float = house.y + 1.5 * house.z
+	var half: float = 1.95 * house.z
+	return Rect2(house.x - half, RoadMap.WALL_Z - 2.0, half * 2.0, front - RoadMap.WALL_Z + 2.0)
+
+
+static func _fence_block(fence: Vector3) -> Rect2:
+	return _around(Vector3(fence.x, 0.0, fence.y), Vector2(fence.z, 0.2))
+
+
+func _add_camp_fire(place: Node3D) -> void:
+	var wood: StandardMaterial3D = Scenery.surface("timber")
+	for turn: float in [0.3, 1.4, 2.5]:
+		var lying: Vector3 = Vector3(PI / 2.0, turn, 0.0)
+		Scenery.column(place, 0.07, 0.9, CAMP_FIRE + Vector3.UP * 0.08, wood, lying)
+	var fire: Node3D = Effects.fire(0.4, true)
+	fire.position = CAMP_FIRE + Vector3.UP * 0.1
+	place.add_child(fire)
 
 
 func _add_house(place: Node3D, at: Vector3, size: float, home: Home) -> void:
