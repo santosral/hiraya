@@ -73,7 +73,6 @@ func _process(delta: float) -> void:
 	if _elapsed > TIME_LIMIT:
 		_stop(1, "out of time in stage %s" % Main.Stage.keys()[_main.stage])
 		return
-	_walk()
 	_until_shot -= delta
 	if _until_shot <= 0.0 and not _shots.is_empty():
 		_until_shot = SHOT_EVERY
@@ -82,6 +81,11 @@ func _process(delta: float) -> void:
 	if _until_press <= 0.0:
 		_until_press = PRESS_EVERY
 		_play()
+
+
+## Steers in every physics step, or she would overshoot when frames are slow.
+func _physics_process(_delta: float) -> void:
+	_walk()
 
 
 func _on_stage_changed(stage: Main.Stage) -> void:
