@@ -95,6 +95,17 @@ static func clear() -> Weather:
 	)
 
 
+## Inside a bamboo house: warm shade, and sunlight only through the openings.
+static func indoors() -> Weather:
+	return Weather.new(
+		(
+			[0x9cc8d8ff, 0xc8e0d4ff, 0xf4ecc8ff, 0x9ab89cff, 0x8c7c84ff]
+			+ [0xffe6b8ff, 0x5a4838ff, 0x143c48ff, 0x2f7068ff]
+		),
+		0.3
+	)
+
+
 ## Lights a scene. Only one may exist at a time.
 func apply(parent: Node3D, fog_from: float, fog_to: float) -> void:
 	var world: WorldEnvironment = WorldEnvironment.new()

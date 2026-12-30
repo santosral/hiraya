@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Talk" format=3]
+
+[ext_resource type="Script" path="res://src/road/talk.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+sprite = "innkeeper"
+at = Vector3(0.9, 0, -0.7)
+faces = -1.0
+lines = PackedStringArray("Innkeeper: Come in, come in. The mats are dry and the rice is warm.", "Kaito: We have nothing to pay you with.", "Innkeeper: Nobody pays in the week they lose a home. Sit by the window. The river is good company.")
