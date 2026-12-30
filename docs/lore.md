@@ -19,9 +19,9 @@ This is not history. The real Ferdinand Magellan died at Mactan in 1521, fightin
 - **Magellan**, the Dark Knight. The sea took him, and something in it gave him back. Black armor, a torn crimson cape and long hair bleached ash-grey by the sea.
   - Carries a black greatsword at his waist, forged from the anchor of the ship he drowned with. A violet rift runs down its blade, and it cuts with darkness.
 - **Kaito**, a masterless swordsman from Japan. He came to Luzon guarding a merchant ship and stayed. Tondo took him in when he had nothing, so he owes it a debt, but Amihan has never met him. Quiet, with a dry humor, and tired of war.
-- **Datu Banaag**, who leads Cainta. The name means "glimmer of light". Calm and plain-spoken, and sure that a wall is worth less than the people behind it. Invented: no real leader of Cainta is meant.
   - Wears a faded indigo kimono with a sash woven in Tondo.
   - Carries a katana that cracks when he blocks Magellan's greatsword.
+- **Datu Banaag**, who leads Cainta. The name means "glimmer of light". Calm and plain-spoken, and sure that a wall is worth less than the people behind it. Invented: no real leader of Cainta is meant.
 - **Raja Alon** ("wave"), ruler of Tondo. Calm in danger. Gold headcloth, gold chains and a red cape.
 - **Warriors of Tondo**: *bahag*, *putong* headcloth and tattoos earned in battle. They fight with the *kampilan* (a long blade) or the bow.
 - **Knights of the Armada**: morion helmets and steel breastplates lit by ember cores. They fight with a sword or a machina musket.
