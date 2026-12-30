@@ -32,6 +32,12 @@ func test_no_battle_in_the_streets() -> void:
 	assert_eq(_stages, [] as Array[Main.Stage])
 
 
+func test_no_battle_when_she_runs() -> void:
+	Input.action_press(&"run")
+	await _pace(FAR)
+	assert_eq(_stages, [] as Array[Main.Stage])
+
+
 func test_no_battle_at_the_gate() -> void:
 	_put(Vector3(TownMap.WEST + 1.0, 0.0, 1.2))
 	await _pace(FAR, 1.5)
@@ -93,7 +99,7 @@ func _put(at: Vector3) -> void:
 
 
 func _let_go() -> void:
-	for action: StringName in [&"walk_left", &"walk_right"]:
+	for action: StringName in [&"walk_left", &"walk_right", &"run"]:
 		Input.action_release(action)
 
 

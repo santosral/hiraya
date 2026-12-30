@@ -57,12 +57,34 @@ func test_the_stick_and_the_pad_walk_too() -> void:
 
 func test_she_turns_her_back_when_she_walks_away_from_the_camera() -> void:
 	await _hold([&"walk_up"], 10, false)
-	assert_eq(_road.walker.actor.animation, &"walk_back")
+	assert_eq(_road.walker.actor.animation, &"walk_away")
 	Input.action_release(&"walk_up")
-	await wait_physics_frames(20)
-	assert_eq(_road.walker.actor.animation, &"idle_back")
+	await wait_until(func() -> bool: return _road.walker.actor.animation == &"idle_away", 2.0)
+	assert_eq(_road.walker.actor.animation, &"idle_away")
 	await _hold([&"walk_down"], 10, false)
-	assert_eq(_road.walker.actor.animation, &"walk")
+	assert_eq(_road.walker.actor.animation, &"walk_front")
+
+
+func test_she_runs_with_the_keyboard_and_the_pad_and_kaito_keeps_up() -> void:
+	var pad: InputEventJoypadButton = InputEventJoypadButton.new()
+	pad.button_index = JOY_BUTTON_B
+	var key: InputEventKey = InputEventKey.new()
+	key.physical_keycode = KEY_SHIFT
+	for event: InputEvent in [key, pad]:
+		event.pressed = true
+		Input.parse_input_event(event)
+		await wait_process_frames(2)
+		await _hold([&"walk_right"], 60, false)
+		assert_almost_eq(_road.walker.velocity.length(), Walker.RUN_SPEED, 0.1, event.as_text())
+		assert_string_starts_with(_road.walker.actor.animation, "jog")
+		var gap: float = _road.follower.position.distance_to(_road.walker.position)
+		assert_between(gap, 0.6, 1.8, event.as_text())
+		Input.action_release(&"walk_right")
+		event = event.duplicate()
+		event.pressed = false
+		Input.parse_input_event(event)
+		await wait_process_frames(2)
+		await wait_physics_frames(30)
 
 
 func test_kaito_follows_and_never_gets_stuck() -> void:
@@ -190,7 +212,12 @@ func _speed_up(factor: float) -> void:
 
 func _walk_to_gate() -> void:
 	for step: int in 3000:
-		if not _road.hud.prompt_text().begins_with("Enter"):
+		if _road.hud.prompt_text().begins_with("Enter"):
+			# She may still slide out of reach.
+			if _road.walker.velocity == Vector3.ZERO:
+				return
+			await wait_process_frames(1)
+		else:
 			for action: StringName in RoadGuide.steer(_road.walker.position):
 				Input.action_press(action)
 			await wait_process_frames(1)

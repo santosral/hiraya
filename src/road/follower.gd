@@ -16,7 +16,7 @@ var _spot: Vector3
 var _has_spot: bool = false
 var _still_for: float = 0.0
 var _way: Vector2 = Vector2.ZERO
-var _faces_away: bool = false
+var _gait: Gait = Gait.new(actor, &"rest")
 
 
 func _init(leader: Node3D, gap: float, start: Vector3) -> void:
@@ -27,8 +27,7 @@ func _init(leader: Node3D, gap: float, start: Vector3) -> void:
 
 func _ready() -> void:
 	add_child(actor)
-	actor.act(&"rest")
-	actor.face(1.0)
+	_gait.turn_to(Vector2(1.0, 1.0))
 	for index: int in int(_gap / SPACING):
 		_trail.append(position.lerp(_leader.position, index * SPACING / _gap))
 
@@ -39,7 +38,7 @@ func _physics_process(delta: float) -> void:
 	elif _trail.is_empty() or _trail[-1].distance_to(_leader.position) >= SPACING:
 		_trail.append(_leader.position)
 	var before: Vector3 = position
-	var budget: float = Walker.SPEED * 1.15 * delta
+	var budget: float = Walker.RUN_SPEED * 1.15 * delta
 	if not _has_spot:
 		budget = minf(budget, _distance_behind() - _gap)
 	while budget > 0.0 and not _trail.is_empty():
@@ -51,10 +50,10 @@ func _physics_process(delta: float) -> void:
 	var moved: Vector3 = position - before
 	_still_for = 0.0 if moved.length() > 0.001 else _still_for + delta
 	if moved.length() > 0.001:
-		_way = Vector2(moved.x, moved.z)
+		_way = Vector2(moved.x, moved.z) / delta
 	elif _still_for > REST_AFTER:
 		_way = Vector2.ZERO
-	_faces_away = Walker.show_walk(actor, _way, _faces_away, &"rest")
+	_gait.update(_way)
 
 
 ## Waits at a spot of his own until `follow_again`.

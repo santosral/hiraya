@@ -2,7 +2,9 @@ class_name RoadHud
 extends CanvasLayer
 ## What the player reads on the road: the place, the controls, a prompt and dialogue.
 
-const CONTROLS: String = "Walk: arrows, WASD or stick     Talk: Enter / A     Menu: Esc / Start"
+const CONTROLS: String = (
+	"Walk: arrows, WASD or stick     Run: Shift / B" + "     Talk: Enter / A     Menu: Esc / Start"
+)
 const MARGIN: int = 44
 
 var _place: Label

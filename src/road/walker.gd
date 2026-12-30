@@ -6,9 +6,6 @@ const SPEED: float = 3.4
 const RUN_SPEED: float = 5.6
 const ACCELERATION: float = 22.0
 const RADIUS: float = 0.28
-const STEP_EVERY: float = 0.36
-## How much of the movement must point away from the camera before she shows her back.
-const BACK_TURNED: float = 0.35
 
 var actor: SpriteActor = SpriteActor.create("amihan")
 ## While false she ignores the player.
@@ -17,14 +14,14 @@ var is_free: bool = true
 var _goal: Vector3
 var _look: float = 1.0
 var _goal_time: float = 0.0
-var _until_step: float = 0.0
-var _faces_away: bool = false
+var _gait: Gait = Gait.new(actor, &"idle")
 
 
 func _ready() -> void:
 	motion_mode = CharacterBody3D.MOTION_MODE_FLOATING
 	add_child(actor)
-	actor.face(1.0)
+	_gait.turn_to(Vector2(1.0, 1.0))
+	actor.frame_changed.connect(_step)
 	var body: CollisionShape3D = CollisionShape3D.new()
 	var capsule: CapsuleShape3D = CapsuleShape3D.new()
 	capsule.radius = RADIUS
@@ -36,6 +33,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	var wish: Vector2 = Vector2.ZERO
+	var top: float = RUN_SPEED if is_free and Input.is_action_pressed(&"run") else SPEED
 	if is_free:
 		wish = Input.get_vector(&"walk_left", &"walk_right", &"walk_up", &"walk_down")
 	elif _goal_time > 0.0:
@@ -45,16 +43,17 @@ func _physics_process(delta: float) -> void:
 			_goal_time = 0.0
 			wish = Vector2.ZERO
 			velocity = Vector3.ZERO
-			actor.face(_look)
-			_faces_away = false
-	velocity = velocity.move_toward(Vector3(wish.x, 0.0, wish.y) * SPEED, ACCELERATION * delta)
+			_gait.turn_to(Vector2(_look, 1.0))
+	velocity = velocity.move_toward(Vector3(wish.x, 0.0, wish.y) * top, ACCELERATION * delta)
 	move_and_slide()
 	position.y = 0.0
-	_faces_away = show_walk(actor, wish, _faces_away, &"idle")
-	_until_step -= delta * wish.length()
-	if _until_step <= 0.0 and wish != Vector2.ZERO:
-		_until_step = STEP_EVERY
-		Audio.play_sfx("footstep", -13.0, randf_range(0.95, 1.1))
+	_gait.update(Vector2(velocity.x, velocity.z) if wish != Vector2.ZERO else Vector2.ZERO)
+
+
+## The foot meets the ground when the legs are furthest apart.
+func _step() -> void:
+	if actor.frame in [2, 6] and velocity.length() > 1.0:
+		Audio.play_sfx("footstep", -13.0, randf_range(0.95, 1.05))
 
 
 ## Hands her back to the player.
@@ -71,17 +70,3 @@ func step_to(goal: Vector3, look: float) -> void:
 	_look = look
 	# Gives up when something is in the way.
 	_goal_time = 1.5
-
-
-## Plays the walk that fits a direction. Returns whether the back is turned to the camera.
-static func show_walk(who: SpriteActor, way: Vector2, faced_away: bool, still: StringName) -> bool:
-	var away: bool = faced_away
-	if way != Vector2.ZERO:
-		away = way.normalized().y < -BACK_TURNED
-		if absf(way.normalized().x) > 0.1:
-			who.face(way.x)
-	var pose: StringName = &"walk" if way != Vector2.ZERO else still
-	pose = StringName("%s_back" % pose) if away else pose
-	if who.animation != pose:
-		who.act(pose)
-	return away

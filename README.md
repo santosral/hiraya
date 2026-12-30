@@ -22,6 +22,7 @@ It takes about 15 minutes. All voices have subtitles.
 | Action | Keyboard | Gamepad |
 |---|---|---|
 | Walk | Arrow keys or WASD | Left stick or D-pad |
+| Run | Hold Shift | Hold B |
 | Choose, talk, open a door | Enter or Space | A |
 | Go back | Escape | B |
 | Pause, skip a film | Escape | Start |
