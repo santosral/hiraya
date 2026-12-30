@@ -19,6 +19,7 @@ func _init(camera: CameraRig, visit: Visit) -> void:
 
 
 func _ready() -> void:
+	add_child(TownStage.new())
 	talks = TALKS
 	doors = TownMap.doors()
 	var walls: Walls = Walls.new()
