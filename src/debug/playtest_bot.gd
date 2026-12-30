@@ -3,7 +3,7 @@ extends Node
 ## Plays the game through real input events and takes screenshots.
 ## Start the game with `-- --bot [--skip] [--shots=<folder>]`. Exits 0 when it got through.
 
-const TIME_LIMIT: float = 480.0
+const TIME_LIMIT: float = 780.0
 ## Frames that take longer are listed, in seconds.
 const SLOW_FRAME: float = 0.2
 const PRESS_EVERY: float = 0.6
@@ -14,6 +14,9 @@ var _shots: String = ""
 var _skips: bool = false
 var _seen: Array[Main.Stage] = []
 var _summoned: bool = false
+var _tries: int = 0
+## How far along the road the last talk reaches.
+var _talked_until: float = 0.0
 var _menus_shot: Array[String] = []
 var _until_press: float = 1.5
 var _until_shot: float = 1.0
@@ -59,7 +62,7 @@ func _process(delta: float) -> void:
 
 func _on_stage_changed(stage: Main.Stage) -> void:
 	print("bot: %s at %.1f s" % [Main.Stage.keys()[stage], _elapsed])
-	if stage == Main.Stage.TITLE and Main.Stage.ENDING in _seen:
+	if stage == Main.Stage.TITLE and Main.Stage.RESULT in _seen:
 		_stop(0, "back at the title")
 	_seen.append(stage)
 	_until_press = 2.0
@@ -72,14 +75,25 @@ func _play() -> void:
 				_press("skip")
 		Main.Stage.BATTLE:
 			_play_battle()
+		Main.Stage.SKIRMISH:
+			_play_skirmish()
 		Main.Stage.TRAIL:
-			if not _main.road.hud.prompt_text().is_empty() or _main.road.is_talking():
-				_press("ui_accept")
+			_play_road()
 		_:
 			_press("ui_accept")
 
 
-## Holds the keys that lead to the gate, and stops to talk to the first people it meets.
+## Talks to everyone on the way once, and knocks on the gate.
+func _play_road() -> void:
+	var at: float = _main.road.walker.position.x
+	if _main.road.is_talking():
+		_talked_until = at + 3.6
+		_press("ui_accept")
+	elif not _main.road.hud.prompt_text().is_empty() and at > _talked_until:
+		_press("ui_accept")
+
+
+## Holds the keys that lead to the gate.
 func _walk() -> void:
 	var wanted: Array[StringName] = []
 	if _main.stage == Main.Stage.TRAIL:
@@ -108,6 +122,36 @@ func _play_battle() -> void:
 		return
 	_summoned = false
 	_press("ui_accept")
+
+
+## Heals whoever is hurt, breathes white fire once, and otherwise uses the strongest cut.
+func _play_skirmish() -> void:
+	var focused: Button = get_viewport().gui_get_focus_owner() as Button
+	if focused == null or not focused.is_visible_in_tree():
+		return
+	if focused.text not in _menus_shot:
+		_menus_shot.append(focused.text)
+		_until_shot = 0.0
+		return
+	var heroes: Array[Combatant] = _main.battle.state.living(true)
+	var is_hurt: bool = heroes.any(func(hero: Combatant) -> bool: return hero.hp_share() < 0.45)
+	var wanted: String = ""
+	if focused.text == "Attack" and _tries < 2:
+		wanted = "Heal" if is_hurt else "Langit's Breath"
+	elif focused.text == "Quick Slash" and _tries < 1:
+		wanted = "Heavy Slash"
+	elif is_hurt and focused.text in ["Amihan", "Kaito"] and _tries < 3:
+		heroes.sort_custom(func(a: Combatant, b: Combatant) -> bool: return a.hp < b.hp)
+		wanted = heroes[0].label
+	var is_there: bool = wanted.is_empty() or focused.text.begins_with(wanted)
+	if focused.text.begins_with("Heal") and not is_hurt:
+		is_there = false
+	if is_there:
+		_tries = 0
+		_press("ui_accept")
+	else:
+		_tries += 1
+		_press("ui_down")
 
 
 func _press(action: StringName) -> void:
