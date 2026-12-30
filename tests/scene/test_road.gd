@@ -98,6 +98,13 @@ func test_kaito_follows_and_never_gets_stuck() -> void:
 		assert_between(gap, 0.6, 1.6, str(path))
 
 
+func test_kaito_strolls_to_his_place_when_somebody_talks() -> void:
+	_road.follower.wait_at(_road.follower.position + Vector3(-6.0, 0.0, 0.0))
+	for frame: int in 30:
+		await wait_physics_frames(1)
+		assert_eq(_road.follower.actor.animation, &"walk_side")
+
+
 func test_both_turn_the_way_they_walk() -> void:
 	for way: StringName in [&"walk_right", &"walk_left", &"walk_right"]:
 		await _hold([way], 110, false)

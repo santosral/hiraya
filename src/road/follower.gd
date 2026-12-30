@@ -15,6 +15,8 @@ var _trail: Array[Vector3] = []
 var _spot: Vector3
 var _has_spot: bool = false
 var _still_for: float = 0.0
+## Where she was one step ago.
+var _led_from: Vector3
 var _way: Vector2 = Vector2.ZERO
 var _gait: Gait = Gait.new(actor, &"rest")
 
@@ -27,6 +29,7 @@ func _init(leader: Node3D, gap: float, start: Vector3) -> void:
 
 func _ready() -> void:
 	add_child(actor)
+	_led_from = _leader.position
 	_gait.turn_to(Vector2(1.0, 1.0))
 	for index: int in int(_gap / SPACING):
 		_trail.append(position.lerp(_leader.position, index * SPACING / _gap))
@@ -38,7 +41,10 @@ func _physics_process(delta: float) -> void:
 	elif _trail.is_empty() or _trail[-1].distance_to(_leader.position) >= SPACING:
 		_trail.append(_leader.position)
 	var before: Vector3 = position
-	var budget: float = Walker.RUN_SPEED * 1.15 * delta
+	# He runs only when she does.
+	var is_running: bool = _leader.position.distance_to(_led_from) > Walker.SPEED * 1.1 * delta
+	_led_from = _leader.position
+	var budget: float = (Walker.RUN_SPEED if is_running else Walker.SPEED) * 1.15 * delta
 	if not _has_spot:
 		budget = minf(budget, _distance_behind() - _gap)
 	while budget > 0.0 and not _trail.is_empty():
