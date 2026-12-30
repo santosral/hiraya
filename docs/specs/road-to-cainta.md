@@ -1,6 +1,6 @@
 # Chapter 2: the road to Cainta
 
-**Status:** story and scope approved by the owner on 2026-12-30, not built
+**Status:** story and scope approved by the owner on 2026-12-30. Steps 1 to 3 are built; 4 and 5 are not.
 
 ## Intent
 
@@ -52,24 +52,28 @@ Each step can be played, passes `/verify` and is reviewed before the next one st
 
 ## Acceptance criteria
 
+Steps 1 to 3 were checked on 2026-12-30. Each proof names the test, or what was looked at.
+
 ### Story
-- [ ] The rescue follows the lost ending without a return to the title
-- [ ] Kaito blocks one blow and escapes; he does not defeat Magellan
-- [ ] The camp shows that Langit is weak but alive, and why they go to Cainta
-- [ ] Both scenes can be skipped, and no voice line cuts off another
+- [x] The rescue follows the lost ending without a return to the title (`test_main.gd`)
+- [x] Kaito blocks one blow and escapes; he does not defeat Magellan (`test_cinematic.gd`, screenshots)
+- [x] The camp shows that Langit is weak but alive, and why they go to Cainta (screenshots)
+- [x] Both scenes can be skipped, and no voice line cuts off another (`test_main.gd`, `test_cinematic.gd`)
 
 ### Walking
-- [ ] Amihan walks in every direction with keyboard and gamepad, and Kaito follows without getting stuck
-- [ ] Nobody can leave the area or walk through houses, trees or water
-- [ ] The trail leads to the gate of Cainta, and the gate leads into the town
+- [x] Amihan walks in every direction with keyboard and gamepad, and Kaito follows without getting stuck (`test_road.gd`)
+- [x] Nobody can leave the area or walk through houses, trees or water (`test_road.gd`, `test_road_map.gd`)
+- [x] The trail leads to the gate of Cainta (`test_road.gd`, bot)
+- [ ] The gate leads into the town. Until step 4 it shows a temporary demo message.
 
 ### Battles
-- [ ] The same seed and path give the same encounters, and the minimum distance is respected
-- [ ] No battle starts in the town or during dialogue
-- [ ] Both heroes take turns, choose actions and targets, and can be knocked out
-- [ ] Heal never goes above full HP, and Langit's Breath works once per battle
-- [ ] Simulated battles show that sensible play wins and that careless play can lose
-- [ ] After a win the party is back on the same spot with full HP and MP
+- [x] The same seed and path give the same encounters, and the minimum distance is respected (`test_encounters.gd`)
+- [x] No battle starts during dialogue (`test_main.gd`)
+- [ ] No battle starts in the town
+- [x] Both heroes take turns, choose actions and targets, and can be knocked out (`test_skirmish.gd`, `test_skirmish_rules.gd`)
+- [x] Heal never goes above full HP, and Langit's Breath works once per battle (`test_skirmish_rules.gd`)
+- [x] Simulated battles show that sensible play wins and that careless play can lose (`test_skirmish_rules.gd`: 100 of 100 sensible; 22 to 56 of 100 careless against two knights)
+- [x] After a win the party is back on the same spot with full HP and MP (`test_main.gd`)
 
 ### Town
 - [ ] The inn and the smithy can be entered and left
@@ -78,9 +82,12 @@ Each step can be played, passes `/verify` and is reviewed before the next one st
 - [ ] Nothing in the town suggests an exit or quest that does not exist
 
 ### Whole game
-- [ ] Music, effects and subtitles in every part; voices in the rescue, the camp and the leader's scene
-- [ ] Kaito and the townspeople use the shared base sprite design and were compared with the references
-- [ ] A bot plays the exported build from title to the demo message with no errors, at 60 FPS
+- [x] Music, effects and subtitles in every part so far; voices in the rescue and the camp
+- [ ] The same in the town, with voices in the leader's scene
+- [x] Kaito uses the shared base sprite design and was compared with the references (`tools/compare_sprites.py`)
+- [ ] The townspeople do too
+- [x] A bot plays the exported build from the title to the gate with no errors, at 74 FPS or more
+- [ ] It does so up to the final demo message in the town
 
 ### For the owner to judge
 - [ ] Kaito's look and voice, how walking feels, how often battles start, and how hard they are
