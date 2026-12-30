@@ -11,7 +11,7 @@ uniform float side = 1.0;
 // Bright side, half light and shadow, never a smooth gradient.
 const float STEPS = 4.0;
 const float LAMP = 7.0;
-const float GLOW = 0.2;
+const float GLOW = 0.25;
 // Never brighter than this, or skin and cloth turn white.
 const float LIMIT = 2.0;
 
@@ -46,11 +46,14 @@ void light() {
 		float turned = max(dot(normalize(bent), normalize(flat_way)), 0.0);
 		vec3 lamp = LAMP * ceil(turned * STEPS - 0.9) / STEPS * sqrt(ATTENUATION) * LIGHT_COLOR / PI;
 		lamp /= 1.0 + max(lamp.r, max(lamp.g, lamp.b));
-		// Each color fills up on its own, so a blue flash still shows beside a red fire.
-		DIFFUSE_LIGHT += lamp * max(1.0 - DIFFUSE_LIGHT / LIMIT, 0.0);
+		// Each color fills up on its own, so a blue flash still shows beside a red fire. The square
+		// lets a lamp keep nearly all of its light until a color is almost full.
+		vec3 full = min(DIFFUSE_LIGHT / LIMIT, vec3(1.0));
+		lamp *= 1.0 - full * full;
+		DIFFUSE_LIGHT += lamp;
 		// Dark hair and blue cloth would swallow the color of a fire. Pale and blue lamps and
 		// the outline, which is darker than any cloth, stay as they are.
-		vec3 fire = (lamp - min(lamp.g, lamp.b)) * step(lamp.g, lamp.r * 0.6);
+		vec3 fire = max(lamp - min(lamp.g, lamp.b), 0.0) * step(LIGHT_COLOR.g, LIGHT_COLOR.r * 0.6);
 		SPECULAR_LIGHT += fire * GLOW * step(0.0145, dot(ALBEDO, vec3(0.3333)));
 	}
 }
