@@ -46,6 +46,7 @@ func _process(delta: float) -> void:
 	if _elapsed > TIME_LIMIT:
 		_stop(1, "out of time in stage %s" % Main.Stage.keys()[_main.stage])
 		return
+	_walk()
 	_until_shot -= delta
 	if _until_shot <= 0.0 and not _shots.is_empty():
 		_until_shot = SHOT_EVERY
@@ -66,13 +67,28 @@ func _on_stage_changed(stage: Main.Stage) -> void:
 
 func _play() -> void:
 	match _main.stage:
-		Main.Stage.CINEMATIC, Main.Stage.ENDING:
+		Main.Stage.CINEMATIC, Main.Stage.ENDING, Main.Stage.RESCUE:
 			if _skips:
 				_press("skip")
 		Main.Stage.BATTLE:
 			_play_battle()
+		Main.Stage.TRAIL:
+			if not _main.road.hud.prompt_text().is_empty() or _main.road.is_talking():
+				_press("ui_accept")
 		_:
 			_press("ui_accept")
+
+
+## Holds the keys that lead to the gate, and stops to talk to the first people it meets.
+func _walk() -> void:
+	var wanted: Array[StringName] = []
+	if _main.stage == Main.Stage.TRAIL:
+		wanted = RoadGuide.steer(_main.road.walker.position)
+	for action: StringName in [&"walk_left", &"walk_right", &"walk_up", &"walk_down"]:
+		if action in wanted:
+			Input.action_press(action)
+		else:
+			Input.action_release(action)
 
 
 ## Summons whenever it can, otherwise attacks.

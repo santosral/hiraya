@@ -30,15 +30,47 @@ func test_title_to_cinematic_to_battle_by_skipping() -> void:
 	await _finish_battle(true)
 
 
-func test_winning_leads_to_the_ending_the_rescue_and_never_back_to_the_title() -> void:
+func test_winning_leads_to_the_road_and_never_back_to_the_title() -> void:
 	_main._start_battle()
 	await _finish_battle(true)
 	assert_eq(
 		_stages.slice(-4),
-		[Main.Stage.BATTLE, Main.Stage.ENDING, Main.Stage.RESCUE, Main.Stage.RESULT]
+		[Main.Stage.BATTLE, Main.Stage.ENDING, Main.Stage.RESCUE, Main.Stage.TRAIL]
 	)
+
+
+func test_the_gate_ends_the_demo_for_now() -> void:
+	_main._start_journey()
+	_main.road.walker.position = RoadMap.GATE
+	await wait_process_frames(3)
+	_press("ui_accept")
+	await _reach(Main.Stage.RESULT)
 	_press("ui_accept")
 	await _reach(Main.Stage.TITLE)
+
+
+func test_the_road_can_be_paused_resumed_and_left() -> void:
+	_main._start_journey()
+	await wait_process_frames(2)
+	_press("menu")
+	await wait_process_frames(3)
+	assert_true(get_tree().paused)
+	_press("menu")
+	await wait_process_frames(3)
+	assert_false(get_tree().paused, "the menu button closes the menu")
+	_press("menu")
+	await wait_process_frames(3)
+	_press("ui_accept")
+	await wait_process_frames(3)
+	assert_false(get_tree().paused, "Resume goes on")
+	assert_eq(_main.stage, Main.Stage.TRAIL)
+	_press("menu")
+	await wait_process_frames(3)
+	_press("ui_down")
+	await wait_process_frames(3)
+	_press("ui_accept")
+	await _reach(Main.Stage.TITLE)
+	assert_false(get_tree().paused)
 
 
 func test_a_lost_battle_can_be_fought_again() -> void:
@@ -114,7 +146,7 @@ func _finish_battle(won: bool) -> void:
 		_press("skip")
 		await _reach(Main.Stage.RESCUE)
 		_press("skip")
-	await _reach(Main.Stage.RESULT)
+	await _reach(Main.Stage.TRAIL if won else Main.Stage.RESULT)
 
 
 func _press(action: StringName) -> void:

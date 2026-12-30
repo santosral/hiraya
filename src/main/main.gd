@@ -1,10 +1,10 @@
 class_name Main
 extends Node
-## Runs the game: title, opening, battle, ending, and back again.
+## Runs the game: title, opening, duel, rescue, the road, and back again.
 
 signal stage_changed(stage: Stage)
 
-enum Stage { TITLE, CINEMATIC, BATTLE, ENDING, RESCUE, RESULT }
+enum Stage { TITLE, CINEMATIC, BATTLE, ENDING, RESCUE, TRAIL, RESULT }
 
 const QUIT_DELAY: float = 0.15
 const START: String = "Begin"
@@ -19,6 +19,7 @@ const THANKS: String = (
 var stage: Stage = Stage.TITLE
 var battle: Battle
 var cinematic: Cinematic
+var road: Road
 ## Set before a battle starts to make it repeatable.
 var battle_seed: int = -1
 
@@ -27,6 +28,7 @@ var _screen: ScreenFade = ScreenFade.new()
 var _subtitles: Subtitles = Subtitles.new()
 var _hint: SkipHint = SkipHint.new()
 var _scenery: Node3D
+var _journey: Journey = Journey.new()
 var _menu: MenuScreen
 
 
@@ -43,6 +45,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	if stage in [Stage.CINEMATIC, Stage.ENDING, Stage.RESCUE] and event.is_action_pressed("skip"):
 		get_viewport().set_input_as_handled()
 		cinematic.skip()
+	elif stage == Stage.TRAIL and event.is_action_pressed("menu"):
+		get_viewport().set_input_as_handled()
+		_menu = PauseMenu.new()
+		_menu.picked.connect(_on_picked)
+		add_child(_menu)
 
 
 func _notification(what: int) -> void:
@@ -114,14 +121,29 @@ func _end_battle(won: bool) -> void:
 ## Goes straight on from the lost ending.
 func _start_rescue() -> void:
 	_clear()
-	_play_film(Cinematic.RESCUE, _show_thanks)
+	_play_film(Cinematic.RESCUE, _start_journey)
 	_enter(Stage.RESCUE)
 
 
+func _start_journey() -> void:
+	_journey = Journey.new()
+	_show_road()
+
+
+func _show_road() -> void:
+	_clear()
+	_screen.show_bars(false)
+	_screen.reveal(0.8)
+	road = Road.new(_camera, _journey)
+	road.arrived.connect(_show_thanks)
+	_scenery = road
+	add_child(road)
+	_enter(Stage.TRAIL)
+
+
 func _show_thanks() -> void:
-	_hint.vanish()
-	cinematic.show_last_act()
-	_show_result("Fin", THANKS, [TO_TITLE, RETRY])
+	road.hud.hide()
+	_show_result("Fin", THANKS, [TO_TITLE])
 
 
 func _show_result(heading: String, message: String, choices: Array[String]) -> void:
@@ -143,8 +165,12 @@ func _on_picked(choice: String) -> void:
 			_start_cinematic()
 		RETRY:
 			_start_battle()
-		TO_TITLE:
+		TO_TITLE, PauseMenu.QUIT:
 			_show_title()
+		PauseMenu.RESUME:
+			_menu.queue_free()
+			remove_child(_menu)
+			_menu = null
 		QUIT:
 			quit()
 
@@ -166,3 +192,4 @@ func _clear() -> void:
 	_menu = null
 	battle = null
 	cinematic = null
+	road = null

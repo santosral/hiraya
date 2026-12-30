@@ -31,7 +31,6 @@ var voice_cues: Dictionary[String, float] = {}
 var current: Act
 
 var _scripts: Array[GDScript] = []
-var _last: Act
 var _skipped: bool = false
 
 
@@ -47,7 +46,6 @@ func _ready() -> void:
 	for script: GDScript in _scripts:
 		var act: Act = script.new(self)
 		add_child(act)
-		_last = act
 		timeline.add(at, _begin.bind(act))
 		at = act.schedule(at)
 	# The last cue keeps the film running until its last act is over.
@@ -73,12 +71,6 @@ func skip() -> void:
 	Audio.stop_voice()
 	Audio.stop_sfx()
 	finished.emit()
-
-
-## Leaves the view of the last act on screen, also when the film was skipped.
-func show_last_act() -> void:
-	if current != _last:
-		_begin(_last)
 
 
 ## The last stage must be gone first, because each one brings its own sky.
