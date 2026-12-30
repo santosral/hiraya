@@ -8,6 +8,20 @@ Failures worth learning from, newest first. Raw failures are in `artifacts/error
 - **guarded:** a check, pin or hook now prevents or catches it
 - **documented:** written down, because a guard is not worth it
 
+## 2026-12-30: Nobody spoke in the exported game
+
+- **Error:** talking to anyone, on the road or in Cainta, did nothing in the exported game. From the project it worked.
+- **Cause:** `@export var lines: PackedStringArray = []`. With that default value, Godot 4.6.3 writes the array empty when it converts `.tres` files for the export. We do not know why. The bot missed it on the road because it counted its own button presses, not talks.
+- **Fix:** no default value.
+- **Status:** guarded by `test_exported_data.gd`. The bot counts only talks that start, and `tools/playtest.py --build` deletes `.godot/exported` first, because Godot reuses old converted files.
+
+## 2026-12-30: Checks that did not check
+
+- **Error:** the pre-commit hook accepted unformatted scripts, the bot was cut off before it could say where it was stuck, and one commit was pushed although `verify` had failed on its time limit
+- **Cause:** `gdformat --check -` always succeeds, the time limit in `tools/playtest.py` was shorter than the bot's own, and the commit command did not depend on the result of `verify`.
+- **Fix:** the hook compares the formatter's output, and the limit is longer than the bot's.
+- **Status:** the first two are guarded. Try every new guard on something bad before trusting it, and join `verify` and `git commit` with `&&`.
+
 ## 2026-12-30: A commit that worked only on this PC
 
 - **Error:** a commit used the class `Door`, but `door.gd` arrived three commits later, so a fresh clone of it would not start
