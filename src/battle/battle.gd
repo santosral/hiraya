@@ -82,7 +82,7 @@ func _end() -> void:
 	hud.close()
 	Audio.play_music("victory" if won else "fall", 1.0)
 	await _wait(1.2)
-	Audio.speak(_plan.victory_line if won else _plan.defeat_line)
+	Audio.speak(_plan.last_line(won, state.living(true)))
 	var loser: Vector3 = _cast.body_of(_last_to_fall(not won).key)
 	_camera.glide(loser + Vector3(1.0, 0.8, 8.0), loser + Vector3(0.6, 0.2, 0.0), 32.0, 2.4)
 	await _wait(3.0)

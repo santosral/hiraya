@@ -53,5 +53,6 @@
   "skirmish_heal": {"speaker": "Amihan", "text": "Breathe. I have you.", "voice": "af_heart", "speed": 0.92},
   "skirmish_breath": {"speaker": "Amihan", "text": "Langit... just one breath!", "spoken": "[Langit](/lˈɑːŋɪt/)... just one breath!", "voice": "af_heart", "speed": 1.0},
   "skirmish_victory": {"speaker": "Kaito", "text": "The road is clear. Keep moving.", "voice": "am_michael", "speed": 1.0},
+  "skirmish_alone": {"speaker": "Amihan", "text": "Kaito! On your feet. We are nearly there.", "spoken": "[Kaito](/kˈaɪtoʊ/)! On your feet. We are nearly there.", "voice": "af_heart", "speed": 1.02},
   "skirmish_defeat": {"speaker": "Amihan", "text": "Not here... not on the road...", "voice": "af_heart", "speed": 0.84}
 }

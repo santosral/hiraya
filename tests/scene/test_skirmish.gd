@@ -102,6 +102,18 @@ func test_the_battle_goes_on_when_one_hero_falls() -> void:
 	assert_false(_battle.is_over)
 
 
+func test_the_fallen_do_not_speak_after_a_victory() -> void:
+	var spoken: Array[String] = []
+	var listen: Callable = func(id: String) -> void: spoken.append(id)
+	Audio.line_started.connect(listen)
+	await _turn_of(&"amihan")
+	_fighter(&"kaito").hp = 0
+	BattleDriver.finish(_battle, true)
+	await wait_until(func() -> bool: return _battle.is_over, 60.0)
+	Audio.line_started.disconnect(listen)
+	assert_eq(VoiceLines.speaker(spoken[-1]), "Amihan")
+
+
 func test_every_move_plays_and_lands() -> void:
 	var moves: BattleMoves = _battle.find_children("*", "BattleMoves", true, false)[0]
 	await _turn_of(&"kaito")

@@ -19,12 +19,19 @@ func _init(knights: Array[CombatantData], along: float) -> void:
 	music = "assault"
 	fierce_music = ""
 	ambience = "river"
-	victory_line = "skirmish_victory"
-	defeat_line = "skirmish_defeat"
 
 
 func field() -> Node3D:
 	return RoadStage.new(_along, true)
+
+
+func last_line(won: bool, survivors: Array[Combatant]) -> String:
+	if not won:
+		return "skirmish_defeat"
+	var kaito_stands: bool = survivors.any(
+		func(hero: Combatant) -> bool: return hero.data.id == &"kaito"
+	)
+	return "skirmish_victory" if kaito_stands else "skirmish_alone"
 
 
 func moves(state: BattleState, hud: BattleHud, cast: BattleCast, camera: CameraRig) -> BattleMoves:
