@@ -68,11 +68,15 @@ func test_a_second_press_does_not_leave_the_house() -> void:
 	Engine.time_scale = 1.0
 	_main._show_room(&"guest_house")
 	watch_signals(_main._screen)
+	await wait_process_frames(3)
+	assert_eq(_main.stroll.hud.prompt_text(), "", "no prompt while the button does nothing")
 	while get_signal_emit_count(_main._screen, "settled") == 0:
 		_press("ui_accept")
 		await wait_process_frames(3)
 	assert_true(_main.stroll is Room, "she went out while the room faded in")
 	await wait_until(func() -> bool: return _main.stroll.listens(), 3.0)
+	await wait_process_frames(2)
+	assert_eq(_main.stroll.hud.prompt_text(), "Go outside")
 	_press("ui_accept")
 	await _reach(Main.Stage.TOWN)
 

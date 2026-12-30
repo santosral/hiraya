@@ -8,7 +8,7 @@ signal door_used(door: Door)
 const REACH: float = 1.7
 ## Further to the side than this, she does not hide the one she talks to.
 const SIDE: float = 0.9
-## A second press at a door is not meant for the place behind it, which takes this long to fade in.
+## A place takes this long to fade in. Until then a press was meant for the door before it.
 const SETTLE_TIME: float = 0.8
 const CAMERA_SPEED: float = 5.0
 
@@ -56,7 +56,7 @@ func _process(delta: float) -> void:
 	_is_new_for -= minf(delta, 0.15)
 	_seen = _seen.lerp(walker.position, 1.0 - exp(-CAMERA_SPEED * delta))
 	_aim()
-	hud.show_prompt("" if _talk != null else _prompt())
+	hud.show_prompt(_prompt() if _talk == null and listens() else "")
 	hud.place_prompt(_camera.unproject_position(walker.position + Vector3.UP * 2.1))
 
 

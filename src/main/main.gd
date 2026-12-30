@@ -145,7 +145,7 @@ func _start_journey() -> void:
 func _show_road() -> void:
 	_clear()
 	_screen.show_bars(false)
-	_screen.reveal(0.8)
+	_screen.reveal(Stroll.SETTLE_TIME)
 	road = Road.new(_camera, journey)
 	road.arrived.connect(_enter_town)
 	road.ambushed.connect(_meet_knights)
@@ -169,7 +169,7 @@ func _enter_town() -> void:
 func _show_town() -> void:
 	_clear()
 	_screen.show_bars(false)
-	_screen.reveal(0.8)
+	_screen.reveal(Stroll.SETTLE_TIME)
 	var town: Town = Town.new(_camera, visit)
 	town.leader_met.connect(_go_through.bind(_meet_leader))
 	_walk_through(town, Stage.TOWN)
@@ -185,7 +185,7 @@ func _meet_leader() -> void:
 
 func _show_room(id: StringName) -> void:
 	_clear()
-	_screen.reveal(0.6)
+	_screen.reveal(Stroll.SETTLE_TIME)
 	_walk_through(Room.new(_camera, id), Stage.ROOM)
 	stroll.door_used.connect(func(_door: Door) -> void: _go_through(_show_town))
 
