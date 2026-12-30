@@ -1,6 +1,8 @@
 """Let the bot play the whole game in a window. Exits 0 only when it gets through cleanly.
 
---skip   skip the cinematic
+--skip   skip the films
+--fast   play at four times the speed (films keep the pace of their voices)
+--from   start at the road or in the town: --from town
 --build  export the Windows build first and play that instead of the project
 """
 
@@ -54,6 +56,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--skip", action="store_true")
     parser.add_argument("--build", action="store_true")
+    parser.add_argument("--fast", action="store_true")
+    parser.add_argument("--from", dest="start", choices=["road", "town"])
     options = parser.parse_args()
     game = [GODOT, "--path", str(ROOT)]
     if options.build:
@@ -68,7 +72,10 @@ def main() -> int:
         except OSError:
             print(f"Close {shot}: it is open in another program")
             return 1
-    bot = ["--", "--bot", f"--shots={SHOTS.as_posix()}"] + (["--skip"] if options.skip else [])
+    bot = ["--", "--bot", f"--shots={SHOTS.as_posix()}"]
+    bot += ["--skip"] if options.skip else []
+    bot += ["--fast"] if options.fast else []
+    bot += [f"--from={options.start}"] if options.start else []
     # Longer than the bot's own TIME_LIMIT, so that the bot can say where it got stuck.
     code, output = run([*game, *bot], 1080)
     problems = []

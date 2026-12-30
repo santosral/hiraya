@@ -3,6 +3,7 @@ extends Node
 ## Plays the game through real input events and takes screenshots.
 ## Start the game with `-- --bot [--skip] [--shots=<folder>]`. Exits 0 when it got through.
 
+const HURRY: float = 4.0
 const TIME_LIMIT: float = 1020.0
 ## Frames that take longer are listed, in seconds.
 const SLOW_FRAME: float = 0.2
@@ -39,9 +40,31 @@ func _ready() -> void:
 			_shots = argument.trim_prefix("--shots=")
 		elif argument == "--skip":
 			_skips = true
+		elif argument == "--fast":
+			_hurry()
+		elif argument.begins_with("--from="):
+			_start_at.call_deferred(argument.trim_prefix("--from="))
 	_last_frame = Time.get_ticks_usec()
 	_main.battle_seed = 3
 	_main.stage_changed.connect(_on_stage_changed)
+
+
+## More steps a second, so that each one is as small as in the real game.
+func _hurry() -> void:
+	Engine.time_scale = HURRY
+	Engine.physics_ticks_per_second = int(60 * HURRY)
+	Engine.max_physics_steps_per_frame = int(8 * HURRY)
+
+
+func _start_at(place: String) -> void:
+	_main._start_journey()
+	if place == "town":
+		await _main._enter_town()
+	# The jump loads several places at once, which no player sees.
+	_frames.clear()
+	_spent.clear()
+	_slowest.clear()
+	_last_frame = Time.get_ticks_usec()
 
 
 func _process(delta: float) -> void:
