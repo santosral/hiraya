@@ -24,8 +24,8 @@ static func build(parent: Node3D, at: Vector3, size: float) -> void:
 	Scenery.block(
 		root, Vector3(1.0, 0.05, 0.6), Vector3(0.75, 2.45, 1.4), thatch, Vector3(0.5, 0, 0)
 	)
-	_hip_roof(root, 2.75, 1.7, Vector3(0, FLOOR + 2.25, 0), thatch)
-	_hip_roof(root, 1.0, 0.7, Vector3(0, FLOOR + 3.05, 0), thatch)
+	hip_roof(root, 2.75, 1.7, Vector3(0, FLOOR + 2.25, 0), thatch)
+	hip_roof(root, 1.0, 0.7, Vector3(0, FLOOR + 3.05, 0), thatch)
 	# Crossed ridge ends.
 	for tilt: float in [-0.7, 0.7]:
 		Scenery.block(
@@ -48,7 +48,7 @@ static func _opening(root: Node3D, at: Vector3, size: Vector3, frame: Material) 
 
 
 ## Four sloping sides, like a cut pyramid that is wider than it is deep.
-static func _hip_roof(
+static func hip_roof(
 	root: Node3D, reach: float, height: float, at: Vector3, thatch: Material
 ) -> void:
 	var mesh: CylinderMesh = CylinderMesh.new()

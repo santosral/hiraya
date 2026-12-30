@@ -63,30 +63,12 @@ static func cart(parent: Node3D, at: Vector3) -> void:
 	Scenery.block(root, Vector3(0.7, 0.45, 0.6), Vector3(0.4, 0.95, 0), Scenery.surface("nipa"))
 
 
-## The stone wall of Cainta along x, with its gate in the middle.
+## The wall of Cainta along x, with its gate in the middle.
 static func town_wall(parent: Node3D, at: Vector3, length: float) -> void:
-	var root: Node3D = _root(parent, at, 1.0)
-	var stone: StandardMaterial3D = Scenery.surface("ashlar", Color(0.86, 0.8, 0.74))
-	var wood: StandardMaterial3D = Scenery.surface("timber")
-	var half: float = length / 2.0 - 2.2
 	for side: float in [-1.0, 1.0]:
-		var middle: float = side * (2.2 + half / 2.0)
-		Scenery.block(root, Vector3(half, 2.6, 0.9), Vector3(middle, 1.3, 0), stone)
-		var stakes: int = int(half / 0.42)
-		for index: int in stakes:
-			var x: float = side * (2.3 + index * 0.42)
-			var height: float = 1.0 + 0.16 * (index % 3)
-			Scenery.column(
-				root, 0.17, height, Vector3(x, 2.5 + height / 2.0, 0), wood, Vector3.ZERO
-			)
-		Scenery.block(root, Vector3(1.3, 4.4, 1.5), Vector3(side * 2.1, 2.2, 0), stone)
-		Scenery.roof(
-			root, Vector3(2.2, 1.0, 2.4), Vector3(side * 2.1, 4.9, 0), Scenery.surface("nipa")
-		)
-		Scenery.block(root, Vector3(1.38, 3.0, 0.14), Vector3(side * 0.7, 1.5, 0.1), wood)
-		Scenery.block(root, Vector3(1.3, 0.14, 0.2), Vector3(side * 0.7, 0.9, 0.16), stone)
-		Scenery.block(root, Vector3(1.3, 0.14, 0.2), Vector3(side * 0.7, 2.2, 0.16), stone)
-	Scenery.block(root, Vector3(3.2, 0.5, 1.0), Vector3(0, 3.3, 0), wood)
+		var near: Vector3 = at + Vector3(side * 2.9, 0, 0)
+		Palisade.wall(parent, near, at + Vector3(side * length / 2.0, 0, 0))
+	Palisade.gate(parent, at)
 
 
 static func _root(parent: Node3D, at: Vector3, size: float) -> Node3D:
