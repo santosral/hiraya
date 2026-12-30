@@ -3,6 +3,7 @@ extends Node
 
 signal line_started(id: String)
 signal line_finished
+signal sfx_started(sound: String)
 
 const SFX_PLAYERS: int = 16
 const SILENT_DB: float = -60.0
@@ -51,6 +52,7 @@ func play_sfx(sound: String, volume_db: float = 0.0, pitch: float = 1.0) -> void
 	player.volume_db = volume_db
 	player.pitch_scale = pitch
 	player.play()
+	sfx_started.emit(sound)
 
 
 ## Speaks a line, cutting off the previous one, and returns how long it takes.

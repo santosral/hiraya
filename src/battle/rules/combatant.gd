@@ -20,6 +20,10 @@ func is_alive() -> bool:
 	return hp > 0
 
 
+func hp_share() -> float:
+	return float(hp) / data.max_hp
+
+
 func turn_length() -> float:
 	return 100.0 / data.speed
 

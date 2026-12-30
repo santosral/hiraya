@@ -12,6 +12,7 @@
 - `music/tondo.ogg`: [Krakatoa](https://opengameart.org/content/krakatoa) by Kistol (2DPIXX)
 - `music/war.ogg`: [Horde War Drums loop](https://opengameart.org/content/horde-war-drums-loop) by William Hector (kptemreu)
 - `music/fall.ogg`: [Emotional Piano](https://opengameart.org/content/emotional-piano-0) by Centurion_of_war (DraymaDev)
+- `music/battle_fierce.ogg`: [Determined Pursuit](https://opengameart.org/content/determined-pursuit-epic-orchestra-loop) by Emma_MA
 - `music/victory.ogg`: [Hero's Reprise](https://opengameart.org/content/heros-reprise) by nene
 
 ## Sound effects

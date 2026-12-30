@@ -6,10 +6,13 @@ const SPEED: float = 12.0
 var _battle: Battle
 var _camera: CameraRig
 var _screen: ScreenFade
+var _heard: Array[String] = []
 
 
 func before_each() -> void:
 	Engine.time_scale = SPEED
+	_heard.clear()
+	Audio.sfx_started.connect(_hear)
 	_camera = CameraRig.new()
 	_screen = ScreenFade.new()
 	add_child_autofree(_camera)
@@ -25,6 +28,7 @@ func after_each() -> void:
 		BattleDriver.finish(_battle, true)
 		await wait_until(func() -> bool: return _battle.is_over, 120.0)
 	Engine.time_scale = 1.0
+	Audio.sfx_started.disconnect(_hear)
 	Audio.silence()
 
 
@@ -112,6 +116,77 @@ func test_amihan_falling_loses() -> void:
 	_press_button("Summon")
 	await wait_for_signal(_battle.finished, 60.0)
 	assert_signal_emitted_with_parameters(_battle, "finished", [false])
+
+
+func test_white_fire_sounds_every_ball_and_the_armor_it_hits() -> void:
+	await _menu_opened()
+	assert_eq(_heard.count("turn_ready"), 1)
+	_press_button("Attack")
+	await wait_until(func() -> bool: return _hp(1) < _max_hp(1), 20.0)
+	assert_eq(_heard.count("white_ball"), BattleMoves.VOLLEY)
+	assert_eq(_heard.count("white_hit"), BattleMoves.VOLLEY)
+	assert_eq(_heard.count("armor_hit"), 1)
+	assert_does_not_have(_heard, "cloth_hit")
+
+
+func test_the_greatsword_steps_swings_and_lands() -> void:
+	await _magellan_uses("slash")
+	assert_eq(_heard.count("footstep"), 3)
+	for sound: String in ["heavy_swing", "sword_hit", "cloth_hit"]:
+		assert_eq(_heard.count(sound), 1, sound)
+
+
+func test_every_pulse_and_slash_of_the_ultimate_sounds() -> void:
+	await _magellan_uses("eclipse")
+	assert_eq(_heard.count("dark_pulse"), 3)
+	assert_eq(_heard.count("dark_slash"), BattleMoves.GREAT_SLASHES.size())
+	assert_eq(_heard.count("dark_hit"), BattleMoves.GREAT_SLASHES.size())
+
+
+func test_low_hp_warns_once() -> void:
+	_battle.state.combatants[0].hp = 140
+	await _magellan_uses("slash")
+	await wait_until(func() -> bool: return "low_hp" in _heard, 5.0)
+	var before: int = _hp(0)
+	await _menu_opened()
+	_press_button("Attack")
+	await wait_until(func() -> bool: return _hp(0) < before, 30.0)
+	await wait_seconds(1.0)
+	assert_eq(_heard.count("low_hp"), 1)
+
+
+func test_a_defeated_fighter_is_heard_falling() -> void:
+	await _menu_opened()
+	_battle.state.combatants[1].hp = 1
+	_press_button("Attack")
+	await wait_until(func() -> bool: return "body_fall" in _heard, 20.0)
+	assert_has(_heard, "body_fall")
+
+
+func test_music_turns_fierce_when_magellan_is_half_beaten() -> void:
+	await _menu_opened()
+	assert_eq(Audio.current_music, "battle")
+	_battle.state.combatants[1].hp = _max_hp(1) / 2
+	_press_button("Attack")
+	await wait_until(func() -> bool: return Audio.current_music == "battle_fierce", 20.0)
+	assert_eq(Audio.current_music, "battle_fierce")
+
+
+func _hear(sound: String) -> void:
+	_heard.append(sound)
+
+
+## Lets Magellan answer an attack with one action, until it hits Amihan.
+func _magellan_uses(action: String) -> void:
+	var magellan: Combatant = _battle.state.combatants[1]
+	magellan.data = magellan.data.duplicate()
+	var only: Array[BattleAction] = [load("res://data/actions/%s.tres" % action)]
+	magellan.data.actions = only
+	await _menu_opened()
+	Engine.time_scale = 4.0
+	var before: int = _hp(0)
+	_press_button("Attack")
+	await wait_until(func() -> bool: return _hp(0) < before, 30.0)
 
 
 func _menu_opened() -> void:

@@ -10,6 +10,8 @@ const FIGHTERS: Array[CombatantData] = [
 	preload("res://data/combatants/magellan.tres"),
 ]
 const TURNS_SHOWN: int = 8
+## The music turns fierce when Magellan has this share of his HP left.
+const FIERCE_SHARE: float = 0.5
 
 var state: BattleState
 var hud: BattleHud
@@ -35,7 +37,7 @@ func _ready() -> void:
 	_moves = BattleMoves.new(state, hud, _cast, _camera)
 	add_child(_moves)
 	Audio.play_music("battle", 0.6)
-	Audio.play_ambience("fire", -10.0)
+	Audio.play_ambience("shore_fire", -5.0)
 	_screen.show_bars(false)
 	_camera.cut(Vector3(5.0, 2.4, 9.0), Vector3(1.5, 2.0, 0.0), 40.0)
 	_moves.home_camera(1.4)
@@ -51,20 +53,28 @@ func _run() -> void:
 		hud.show_turns(turns)
 		if actor.data.is_hero:
 			hud.ask(actor)
+			Audio.play_sfx("turn_ready", -5.0)
 			var choice: Array = await hud.chosen
 			await _moves.play(actor, choice[0], choice[1])
 		else:
 			await _wait(0.5)
 			var action: BattleAction = state.choose_enemy_action(actor)
 			await _moves.play(actor, action, state.choose_enemy_target(actor))
+		_choose_music()
 		await _wait(0.35)
 	await _end()
+
+
+func _choose_music() -> void:
+	for enemy: Combatant in state.living(false):
+		if enemy.hp_share() <= FIERCE_SHARE:
+			Audio.play_music("battle_fierce", 0.8)
 
 
 func _end() -> void:
 	var won: bool = state.outcome() == BattleState.Outcome.VICTORY
 	hud.close()
-	Audio.play_music("victory" if won else "dark", 1.0)
+	Audio.play_music("victory" if won else "fall", 1.0)
 	await _wait(1.2)
 	Audio.speak("battle_victory" if won else "battle_defeat")
 	var loser: Vector3 = _cast.body_of(&"magellan" if won else &"amihan")

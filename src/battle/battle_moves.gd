@@ -9,6 +9,9 @@ const HURT: Color = Color(3.0, 1.2, 1.2)
 const VOLLEY: int = 3
 ## How long a great slash needs to reach Amihan.
 const SLASH_ARRIVES: float = 0.36
+## A hit that takes this share of all HP sounds heavier.
+const HEAVY_SHARE: float = 0.15
+const LOW_HP_SHARE: float = 0.3
 ## Where the great slashes start above Magellan, and how each one tilts.
 const GREAT_SLASHES: Array[Vector3] = [
 	Vector3(-0.4, 2.6, 0.35), Vector3(-0.2, 0.9, -0.3), Vector3(-0.6, 1.8, 0.0)
@@ -19,6 +22,7 @@ var _hud: BattleHud
 var _cast: BattleCast
 var _camera: CameraRig
 var _said: Array[String] = []
+var _warned: bool = false
 
 
 func _init(state: BattleState, hud: BattleHud, cast: BattleCast, camera: CameraRig) -> void:
@@ -73,6 +77,10 @@ func _throw_ball(to: Vector3, bend: float, is_last: bool) -> void:
 	var tween: Tween = create_tween()
 	tween.tween_method(_bend.bind(ball, from, to, bend), 0.0, 1.0, 0.45)
 	tween.tween_callback(Magic.white_burst.bind(self, to, 0.9 if is_last else 0.45))
+	var hit: Callable = Audio.play_sfx.bind(
+		"white_hit", 1.0 if is_last else -5.0, 0.9 if is_last else 1.2
+	)
+	tween.tween_callback(hit)
 	tween.tween_property(ball, "emitting", false, 0.0)
 	tween.tween_interval(0.5)
 	tween.tween_callback(ball.queue_free)
@@ -98,14 +106,19 @@ func _play_slash(actor: Combatant, action: BattleAction, target: Combatant) -> v
 	var magellan: SpriteActor = _cast.magellan
 	_say("battle_slash")
 	magellan.act(&"walk")
+	_step(0.13, 3)
 	await _move(magellan, _cast.actor_for(target.data.id).position + Vector3(-2.0, 0, 0.1), 0.42)
 	magellan.act(&"attack")
-	await _wait(0.32)
-	Audio.play_sfx("slash", 2.0, 0.8)
+	await _wait(0.16)
+	Audio.play_sfx("heavy_swing")
+	await _wait(0.16)
+	Audio.play_sfx("slash", -1.0, 0.8)
+	Audio.play_sfx("sword_hit", 2.0)
 	_camera.shake(0.5)
 	_land_hits(_state.use(actor, action, target))
 	await _wait(0.55)
 	magellan.act(&"walk")
+	_step(0.19, 3)
 	await _move(magellan, BattleCast.MAGELLAN_AT, 0.6)
 	magellan.act(&"idle")
 
@@ -126,6 +139,7 @@ func _play_eclipse(actor: Combatant, action: BattleAction, target: Combatant) ->
 			self, _cast.body_of(&"magellan") + Vector3(0, 1.2, -1.0), 0.7 + 0.3 * pulse
 		)
 		_camera.shake(0.2 + 0.1 * pulse)
+		Audio.play_sfx("dark_pulse", -4.0 + 2.0 * pulse, 0.85 + 0.15 * pulse)
 	home_camera(0.4)
 	await _wait(0.35)
 	var to: Vector3 = _cast.body_of(target.data.id)
@@ -141,6 +155,7 @@ func _play_eclipse(actor: Combatant, action: BattleAction, target: Combatant) ->
 		var impact: Tween = create_tween()
 		impact.tween_interval(SLASH_ARRIVES)
 		impact.tween_callback(Effects.dark_burst.bind(self, to, 1.0))
+		impact.tween_callback(Audio.play_sfx.bind("dark_hit", 0.0, 1.0 + 0.1 * shape.z))
 		impact.tween_callback(_cast.actor_for(target.data.id).flash.bind(HURT))
 		await _wait(0.2)
 	# The damage lands together with the last slash.
@@ -160,12 +175,38 @@ func _land_hits(hits: Array[BattleState.Hit]) -> void:
 		Effects.hit_sparks(self, _cast.body_of(id))
 		_hud.show_damage(_cast.body_of(id), hit.damage, hit.target.data.is_hero)
 		actor.flash(HURT)
-		Audio.play_sfx("hurt", -4.0)
+		_sound_hit(hit)
 		if hit.target.is_alive():
 			actor.act_once(&"hurt")
 		else:
 			actor.act(&"fall" if hit.target.data.is_hero else &"kneel")
+			_sound_later("body_fall", 0.3)
 	_hud.refresh()
+
+
+## Magellan's armor rings, Amihan's costume does not. A heavy hit is louder and deeper.
+func _sound_hit(hit: BattleState.Hit) -> void:
+	var is_heavy: bool = hit.damage >= HEAVY_SHARE * hit.target.data.max_hp
+	var sound: String = "cloth_hit" if hit.target.data.is_hero else "armor_hit"
+	Audio.play_sfx(sound, 2.0 if is_heavy else -3.0, 0.8 if is_heavy else 1.0)
+	Audio.play_sfx("hurt", 6.0 if is_heavy else 4.0)
+	var is_low: bool = hit.target.is_alive() and hit.target.hp_share() <= LOW_HP_SHARE
+	if hit.target.data.is_hero and is_low and not _warned:
+		_warned = true
+		_sound_later("low_hp", 0.5)
+
+
+func _step(every: float, count: int) -> void:
+	var tween: Tween = create_tween()
+	for index: int in count:
+		tween.tween_callback(Audio.play_sfx.bind("footstep", -2.0, 1.0 + 0.08 * (index % 2)))
+		tween.tween_interval(every)
+
+
+func _sound_later(sound: String, delay: float) -> void:
+	var tween: Tween = create_tween()
+	tween.tween_interval(delay)
+	tween.tween_callback(Audio.play_sfx.bind(sound))
 
 
 ## Each line is spoken once per battle, and never over another line.
