@@ -6,7 +6,7 @@ enum Home { WHOLE, BURNING, BURNT }
 
 const WATER: float = -0.42
 ## Battles need this much room around the middle of the scene. Goes on toward the camera.
-const CLEARING: Rect2 = Rect2(-8.0, -2.4, 16.0, 20.0)
+const CLEARING: Rect2 = Rect2(-8.0, -2.1, 16.0, 20.0)
 const CAMP_FIRE: Vector3 = Vector3(0.0, 0.0, 0.2)
 ## Houses along the road: x, z, size and state.
 const HOUSES: Array[Vector4] = [
@@ -127,7 +127,9 @@ static func _around(spot: Vector3, size: Vector2) -> Rect2:
 
 ## Reaches back to the river, so that nobody gets lost behind the house.
 static func _house_block(house: Vector4) -> Rect2:
-	var front: float = house.y + 1.5 * house.z
+	# Whole houses have steps in front.
+	var depth: float = 1.5 if int(house.w) == Home.BURNT else 2.2
+	var front: float = house.y + depth * house.z
 	var half: float = 1.95 * house.z
 	return Rect2(house.x - half, RoadMap.WALL_Z - 2.0, half * 2.0, front - RoadMap.WALL_Z + 2.0)
 

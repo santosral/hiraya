@@ -17,6 +17,15 @@ func test_the_shader_uses_the_same_numbers() -> void:
 		assert_eq(_formula(shader, curve), _formula(script, curve), curve)
 
 
+func test_the_steps_of_a_house_are_solid() -> void:
+	for house: Vector4 in RoadStage.HOUSES:
+		if int(house.w) != RoadStage.Home.BURNT:
+			var step: Vector2 = Vector2(house.x - 0.85 * house.z, house.y + 2.15 * house.z)
+			assert_true(
+				RoadStage.blocks().any(func(block: Rect2) -> bool: return block.has_point(step))
+			)
+
+
 func test_nothing_reaches_into_a_battle() -> void:
 	for along: int in range(4, 92):
 		var room: Rect2 = Rect2(along - 6.0, RoadStage.CLEARING.position.y, 12.0, 6.0)
