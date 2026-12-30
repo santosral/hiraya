@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="CombatantData" format=3]
+
+[ext_resource type="Script" path="res://src/battle/rules/combatant_data.gd" id="1"]
+[ext_resource type="Script" path="res://src/battle/rules/battle_action.gd" id="9"]
+[ext_resource type="Resource" path="res://data/actions/quick_slash.tres" id="2"]
+[ext_resource type="Resource" path="res://data/actions/heavy_slash.tres" id="3"]
+
+[resource]
+script = ExtResource("1")
+id = &"kaito"
+display_name = "Kaito"
+is_hero = true
+size = 1.0
+height = 1.9
+max_hp = 520
+max_mp = 30
+attack = 16
+magic = 8
+defense = 13
+spirit = 10
+speed = 16
+actions = Array[ExtResource("9")]([ExtResource("2"), ExtResource("3")])

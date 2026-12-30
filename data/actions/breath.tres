@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BattleAction" format=3]
+
+[ext_resource type="Script" path="res://src/battle/rules/battle_action.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"breath"
+display_name = "Langit's Breath"
+description = "All the strength Langit has left. Hits every enemy, once per battle."
+kind = 1
+power = 1.6
+mp_cost = 0
+mp_gain = 0
+hits_all = true
+uses = 1
+weight = 1.0
