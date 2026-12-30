@@ -39,6 +39,7 @@ func _physics_process(_delta: float) -> void:
 	var walked: float = _journey.at.distance_to(walker.position)
 	_journey.at = walker.position
 	_journey.kaito_at = follower.position
+	walker.ground = RoadMap.ground_at(Vector2(walker.position.x, walker.position.z))
 	if _is_leaving or not walker.is_free:
 		return
 	# Not where somebody can be talked to, and not at the gate.

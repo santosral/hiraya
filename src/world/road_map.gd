@@ -20,6 +20,13 @@ static func road_z(x: float) -> float:
 	return (1.5 * sin(x * 0.10) + 0.8 * sin(x * 0.23 + 1.0)) * smoothstep(0.0, 8.0, x)
 
 
+## What a step sounds like there. The road is as wide as in road.gdshader, on average.
+static func ground_at(spot: Vector2) -> StringName:
+	var side: float = absf(spot.y - road_z(spot.x))
+	var lane: float = maxf(absf(spot.x - GATE.x), spot.y - road_z(GATE.x))
+	return &"earth" if minf(side, lane) < 1.2 else &"grass"
+
+
 ## Where the river bank begins. The river turns away before the town.
 static func river_z(x: float) -> float:
 	return -7.6 + 0.6 * sin(x * 0.17) - 34.0 * smoothstep(76.0, 90.0, x)

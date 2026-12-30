@@ -39,6 +39,11 @@ func test_steps_sound_like_the_ground() -> void:
 	assert_eq(TownMap.ground_at(TownMap.LANDING.get_center()), &"wood")
 	assert_eq(TownMap.ground_at(Vector2(-22.0, 1.1)), &"earth")
 	assert_eq(TownMap.ground_at(Vector2(8.0, 4.6)), &"grass")
+	assert_eq(TownMap.ground_at(Vector2(-14.5, -1.5)), &"earth", "the lane to the guest house")
+	assert_eq(TownMap.ground_at(Vector2(-10.2, -1.5)), &"grass", "between two lanes")
+	assert_eq(RoadMap.ground_at(Vector2(30.0, RoadMap.road_z(30.0))), &"earth")
+	assert_eq(RoadMap.ground_at(Vector2(30.0, 5.0)), &"grass", "the fields beside the road")
+	assert_eq(RoadMap.ground_at(Vector2(94.0, -4.0)), &"earth", "the way up to the gate")
 	var walker: Walker = Walker.new()
 	add_child_autofree(walker)
 	walker.ground = &"wood"
@@ -46,6 +51,24 @@ func test_steps_sound_like_the_ground() -> void:
 	await wait_until(func() -> bool: return not _played.is_empty(), 3.0)
 	Input.action_release(&"walk_right")
 	assert_has(_played, "footstep_wood")
+
+
+func test_a_turn_does_not_repeat_a_step_and_a_stop_is_silent() -> void:
+	var walker: Walker = Walker.new()
+	add_child_autofree(walker)
+	walker.set_physics_process(false)
+	walker.velocity = Vector3(Walker.SPEED, 0.0, 0.0)
+	walker._gait.update(Vector2(Walker.SPEED, 0.0))
+	walker.actor.frame = 2
+	assert_eq(_played.size(), 1)
+	walker._gait.update(Vector2(1, 1).normalized() * Walker.SPEED)
+	assert_eq(walker.actor.animation, &"walk")
+	assert_eq(_played.size(), 1, "the same foot")
+	walker.actor.frame = 6
+	assert_eq(_played.size(), 2, "the other foot")
+	walker._gait.update(Vector2.ZERO)
+	walker.actor.frame = 2
+	assert_eq(_played.size(), 2, "standing")
 
 
 ## Or every battle on the road would start its song again.

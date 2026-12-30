@@ -47,6 +47,10 @@ func update(velocity: Vector2) -> void:
 	_actor.speed_scale = speed / cycle * frames / SpriteActor.FPS
 
 
+func is_moving() -> bool:
+	return _is_moving
+
+
 ## Looks somewhere without walking.
 func turn_to(way: Vector2) -> void:
 	_is_moving = false

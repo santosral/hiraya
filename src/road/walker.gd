@@ -16,6 +16,7 @@ var ground: StringName = &"earth"
 var _goal: Vector3
 var _look: float = 1.0
 var _goal_time: float = 0.0
+var _foot: int = -1
 var _gait: Gait = Gait.new(actor, &"idle")
 
 
@@ -52,9 +53,13 @@ func _physics_process(delta: float) -> void:
 	_gait.update(Vector2(velocity.x, velocity.z) if wish != Vector2.ZERO else Vector2.ZERO)
 
 
-## The foot meets the ground when the legs are furthest apart.
+## The foot meets the ground when the legs are furthest apart. The same foot never lands
+## twice in a row: a turn only shows its frame again.
 func _step() -> void:
-	if actor.frame in [2, 6] and velocity.length() > 1.0:
+	if not _gait.is_moving():
+		_foot = -1
+	elif actor.frame in [2, 6] and actor.frame != _foot:
+		_foot = actor.frame
 		var sound: String = "footstep" if ground == &"earth" else "footstep_" + ground
 		Audio.play_sfx(sound, -13.0, randf_range(0.95, 1.05))
 
