@@ -66,7 +66,8 @@ def main() -> int:
             print(f"Close {shot}: it is open in another program")
             return 1
     bot = ["--", "--bot", f"--shots={SHOTS.as_posix()}"] + (["--skip"] if options.skip else [])
-    code, output = run([*game, *bot], 810)
+    # Longer than the bot's own TIME_LIMIT, so that the bot can say where it got stuck.
+    code, output = run([*game, *bot], 1080)
     problems = []
     if code != 0 or "bot: PASS" not in output:
         problems.append("the bot did not finish")
