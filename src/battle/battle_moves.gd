@@ -56,7 +56,7 @@ func _play_white_fire(actor: Combatant, action: BattleAction, target: Combatant)
 	_cast.amihan.act(&"cast")
 	Audio.play_sfx("summon", -10.0, 1.7)
 	await _wait(0.4)
-	var to: Vector3 = _cast.body_of(target.data.id)
+	var to: Vector3 = _cast.body_of(target.key)
 	for index: int in VOLLEY:
 		_throw_ball(to, 1.2 - 0.9 * index, index == VOLLEY - 1)
 		await _wait(0.17)
@@ -92,7 +92,7 @@ func _play_summon(actor: Combatant, action: BattleAction, target: Combatant) -> 
 	await scene.finished
 	scene.queue_free()
 	_hud.show()
-	Magic.white_burst(self, _cast.body_of(target.data.id), 1.0)
+	Magic.white_burst(self, _cast.body_of(target.key), 1.0)
 	_camera.cut(CAMERA_FROM, CAMERA_TARGET, CAMERA_VIEW)
 	_cast.amihan.act(&"idle")
 	_land_hits(_state.use(actor, action, target))
@@ -105,7 +105,7 @@ func _play_slash(actor: Combatant, action: BattleAction, target: Combatant) -> v
 	_say("battle_slash")
 	magellan.act(&"walk")
 	_step(0.13, 3)
-	await _move(magellan, _cast.actor_for(target.data.id).position + Vector3(-2.0, 0, 0.1), 0.42)
+	await _move(magellan, _cast.actor_for(target.key).position + Vector3(-2.0, 0, 0.1), 0.42)
 	magellan.act(&"attack")
 	await _wait(0.16)
 	Audio.play_sfx("heavy_swing")
@@ -140,7 +140,7 @@ func _play_eclipse(actor: Combatant, action: BattleAction, target: Combatant) ->
 		Audio.play_sfx("dark_pulse", -4.0 + 2.0 * pulse, 0.85 + 0.15 * pulse)
 	home_camera(0.4)
 	await _wait(0.35)
-	var to: Vector3 = _cast.body_of(target.data.id)
+	var to: Vector3 = _cast.body_of(target.key)
 	for shape: Vector3 in GREAT_SLASHES:
 		# Fast enough to finish the cut before the next one. The slash leaves on the downswing.
 		magellan.act(&"attack", 1.8)
@@ -154,7 +154,7 @@ func _play_eclipse(actor: Combatant, action: BattleAction, target: Combatant) ->
 		impact.tween_interval(SLASH_ARRIVES)
 		impact.tween_callback(Effects.dark_burst.bind(self, to, 1.0))
 		impact.tween_callback(Audio.play_sfx.bind("dark_hit", 0.0, 1.0 + 0.1 * shape.z))
-		impact.tween_callback(_cast.actor_for(target.data.id).flash.bind(HURT))
+		impact.tween_callback(_cast.actor_for(target.key).flash.bind(HURT))
 		await _wait(0.2)
 	# The damage lands together with the last slash.
 	await _wait(SLASH_ARRIVES - 0.2)
@@ -168,21 +168,25 @@ func _play_eclipse(actor: Combatant, action: BattleAction, target: Combatant) ->
 
 func _land_hits(hits: Array[BattleState.Hit]) -> void:
 	for hit: BattleState.Hit in hits:
-		var id: StringName = hit.target.data.id
-		var actor: SpriteActor = _cast.actor_for(id)
-		Effects.hit_sparks(self, _cast.body_of(id))
-		_hud.show_damage(_cast.body_of(id), hit.damage, hit.target.data.is_hero)
+		var body: Vector3 = _cast.body_of(hit.target.key)
+		if hit.is_healing:
+			_hud.show_healing(body, hit.amount)
+			continue
+		var actor: SpriteActor = _cast.actor_for(hit.target.key)
+		Effects.hit_sparks(self, body)
+		_hud.show_damage(body, hit.amount, hit.target.data.is_hero)
 		actor.flash(HURT)
 		_sound_hit(hit)
-		if hit.target.is_alive():
-			actor.act_once(&"hurt")
-		else:
-			actor.act(&"fall" if hit.target.data.is_hero else &"kneel")
+		if not hit.target.is_alive():
+			var kneels: bool = actor.sprite_frames.has_animation(&"kneel")
+			actor.act(&"kneel" if kneels and not hit.target.data.is_hero else &"fall")
 			_sound_later("body_fall", 0.3)
+		elif actor.sprite_frames.has_animation(&"hurt"):
+			actor.act_once(&"hurt")
 	_hud.refresh()
 
 
-## Magellan's armor rings, Amihan's costume does not. A heavy hit is louder and deeper.
+## An enemy's armor rings, a hero's costume does not. A heavy hit is louder and deeper.
 func _sound_hit(hit: BattleState.Hit) -> void:
 	var is_heavy: bool = hit.is_heavy()
 	var sound: String = "cloth_hit" if hit.target.data.is_hero else "armor_hit"

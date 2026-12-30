@@ -24,8 +24,8 @@ func test_attack_damages_only_its_target() -> void:
 	)
 	var hits: Array[BattleState.Hit] = state.use(state.combatants[0], _attack, state.combatants[1])
 	assert_eq(hits.size(), 1)
-	assert_gt(hits[0].damage, 0)
-	assert_eq(state.combatants[1].hp, MAGELLAN.max_hp - hits[0].damage)
+	assert_gt(hits[0].amount, 0)
+	assert_eq(state.combatants[1].hp, MAGELLAN.max_hp - hits[0].amount)
 	assert_eq(state.combatants[2].hp, MAGELLAN.max_hp)
 
 
@@ -41,9 +41,9 @@ func test_an_action_that_hits_all_damages_every_enemy() -> void:
 
 
 func test_summon_costs_mp_and_hits_far_harder_than_attack() -> void:
-	var blast: int = _state.use(_amihan, _summon, _magellan)[0].damage
+	var blast: int = _state.use(_amihan, _summon, _magellan)[0].amount
 	assert_eq(_amihan.mp, AMIHAN.max_mp - _summon.mp_cost)
-	var fire: int = _state.use(_amihan, _attack, _magellan)[0].damage
+	var fire: int = _state.use(_amihan, _attack, _magellan)[0].amount
 	assert_gt(blast, fire * 2)
 
 
@@ -75,15 +75,15 @@ func test_physical_and_magic_use_different_stats() -> void:
 	var tough: CombatantData = AMIHAN.duplicate() as CombatantData
 	tough.defense = 1000
 	var state: BattleState = BattleState.new([tough, MAGELLAN], RandomNumberGenerator.new())
-	var physical: int = state.use(state.combatants[1], _slash, state.combatants[0])[0].damage
-	var magic: int = state.use(state.combatants[1], _ultimate, state.combatants[0])[0].damage
+	var physical: int = state.use(state.combatants[1], _slash, state.combatants[0])[0].amount
+	var magic: int = state.use(state.combatants[1], _ultimate, state.combatants[0])[0].amount
 	assert_lt(physical, 5)
 	assert_gt(magic, 50)
 
 
 func test_damage_never_goes_below_zero_hp() -> void:
 	_magellan.hp = 3
-	assert_eq(_state.use(_amihan, _attack, _magellan)[0].damage, 3)
+	assert_eq(_state.use(_amihan, _attack, _magellan)[0].amount, 3)
 	assert_eq(_magellan.hp, 0)
 	assert_false(_magellan.is_alive())
 
@@ -156,5 +156,5 @@ func test_strong_hits_and_the_final_blow_are_heavy() -> void:
 	assert_true(_state.use(_amihan, _summon, _magellan)[0].is_heavy())
 	_magellan.hp = 10
 	var last: BattleState.Hit = _state.use(_amihan, _summon, _magellan)[0]
-	assert_eq(last.damage, 10)
+	assert_eq(last.amount, 10)
 	assert_true(last.is_heavy(), "the final blow takes little HP but must sound heavy")
