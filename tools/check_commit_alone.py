@@ -43,8 +43,9 @@ def main() -> int:
     for path, text in staged.items():
         if path.startswith(("src/", "tests/")) and path.endswith(".gd"):
             formatter = Path(sys.executable).parent / "gdformat.exe"
-            check = subprocess.run([formatter, "--check", "-"], input=text.encode(), capture_output=True)
-            if check.returncode != 0:
+            # With "-" the formatter ignores --check and always succeeds, so compare its output.
+            result = subprocess.run([formatter, "-"], input=text, capture_output=True, encoding="utf-8")
+            if result.returncode != 0 or result.stdout.rstrip() != text.rstrip():
                 problems.append(f"{path} is not formatted")
     print("\n".join(problems))
     return 1 if problems else 0
