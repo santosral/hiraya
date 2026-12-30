@@ -8,6 +8,34 @@ Failures worth learning from, newest first. Raw failures are in `artifacts/error
 - **guarded:** a check, pin or hook now prevents or catches it
 - **documented:** written down, because a guard is not worth it
 
+## 2026-12-30: Running tests side by side made them slower
+
+- **Error:** `verify` took 5 min 45 s instead of 2 min 55 s
+- **Cause:** GUT's `-gtest` adds a file to the folders in `.gutconfig.json` instead of replacing them, so each of the 15 processes ran every test.
+- **Fix:** `tools/verify.py` uses `-gselect` and `-gdir`. It takes about 55 seconds.
+- **Status:** guarded, `verify` prints the time of each check
+
+## 2026-12-30: Short test runs reported leaked sounds
+
+- **Error:** `Leaked instance: AudioStreamPlaybackWAV` after tests that passed
+- **Cause:** the audio thread needs a moment to let go of the last sounds, and a short run quits before that.
+- **Fix:** `tests/after_all_tests.gd` silences the audio and waits half a second.
+- **Status:** guarded, it runs after every test process
+
+## 2026-12-30: Tests that were too hasty
+
+- **Error:** the test of the gate failed in 2 of 3 runs, and the first test of running measured a walk
+- **Cause:** at ten times the speed, dozens of physics steps pass before Godot reads an input event, and Amihan slides on after the button is released.
+- **Fix:** wait two process frames after an input event, and wait until she stands still.
+- **Status:** documented. Repeat a new test that uses input at least five times.
+
+## 2026-12-30: Footsteps played twice in a turn
+
+- **Error:** two steps at once when Amihan turned just as a foot landed
+- **Cause:** a new animation that continues on the same frame sends `frame_changed` again.
+- **Fix:** the same foot never sounds twice in a row. Found by `/code-review`.
+- **Status:** guarded by `tests/scene/test_audio.gd`
+
 ## 2026-12-30: Nobody spoke in the exported game
 
 - **Error:** talking to anyone, on the road or in Cainta, did nothing in the exported game. From the project it worked.

@@ -16,7 +16,7 @@ Make walking feel alive and make sword fights sound real. The references are *Fi
 - When she stops, she keeps looking the way she went.
 
 ### Light
-- A light in the world brightens the side of a character that faces it: the camp fire, the smithy, the sun.
+- A light in the world brightens the side of a character that faces it: the camp fire, the smithy. Sunlight falls evenly, because the pixels already have their own shading.
 - The pixels stay sharp and flat bands of color stay visible.
 
 ### Sound

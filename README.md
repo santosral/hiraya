@@ -51,7 +51,8 @@ The tools look for Godot in `%LOCALAPPDATA%\Programs\Godot\4.6.3`. If yours is e
 | Task | Command |
 |---|---|
 | Check format, lint, import and tests | `.venv/Scripts/python.exe tools/verify.py` |
-| Let a bot play the whole game | `.venv/Scripts/python.exe tools/playtest.py` |
+| Let a bot play the town in a minute (or `--from road`) | `.venv/Scripts/python.exe tools/playtest.py --from town --skip --fast` |
+| Let a bot play the whole exported game in 10 minutes | `.venv/Scripts/python.exe tools/playtest.py --build` |
 | Format the code | `.venv/Scripts/gdformat.exe src tests` |
 
 Python only runs the tools. The game itself is all GDScript.
