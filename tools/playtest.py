@@ -6,6 +6,7 @@
 
 import argparse
 import re
+import shutil
 import subprocess
 import sys
 
@@ -36,6 +37,8 @@ def run(command: list[str], timeout: int) -> tuple[int, str]:
 def export() -> bool:
     BUILD.parent.mkdir(exist_ok=True)
     BUILD.unlink(missing_ok=True)
+    # Godot keeps converted data here even after the script behind it has changed.
+    shutil.rmtree(ROOT / ".godot" / "exported", ignore_errors=True)
     code, output = run(
         [GODOT, "--headless", "--path", str(ROOT), "--export-release", "Windows", str(BUILD)], 240
     )
