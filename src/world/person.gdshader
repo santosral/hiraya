@@ -43,10 +43,13 @@ void light() {
 		vec3 flat_way = LIGHT - NORMAL * dot(LIGHT, NORMAL) * 0.75;
 		float turned = max(dot(normalize(bent), normalize(flat_way)), 0.0);
 		vec3 lamp = LAMP * ceil(turned * STEPS - 0.9) / STEPS * sqrt(ATTENUATION) * LIGHT_COLOR / PI;
-		// Close to a fire the bright side is bright, but never white.
-		lamp /= 1.0 + max(lamp.r, max(lamp.g, lamp.b));
+		// Several lamps together make the bright side bright, but never white.
+		vec3 lit = DIFFUSE_LIGHT;
+		lamp /= 1.0 + max(lamp.r, max(lamp.g, lamp.b)) + max(lit.r, max(lit.g, lit.b));
 		DIFFUSE_LIGHT += lamp;
-		// Dark hair and blue cloth would swallow the color of a fire. White lamps and black outlines stay as they are.
-		SPECULAR_LIGHT += (lamp - min(lamp.g, lamp.b)) * GLOW * step(0.03, dot(ALBEDO, vec3(0.33)));
+		// Dark hair and blue cloth would swallow the color of a fire. Pale and blue lamps and
+		// the outline, which is darker than any cloth, stay as they are.
+		vec3 fire = (lamp - min(lamp.g, lamp.b)) * step(lamp.g, lamp.r * 0.6);
+		SPECULAR_LIGHT += fire * GLOW * step(0.0145, dot(ALBEDO, vec3(0.3333)));
 	}
 }
