@@ -6,6 +6,8 @@ enum Outcome { ONGOING, VICTORY, DEFEAT }
 
 const BASE_DAMAGE: float = 40.0
 const DAMAGE_SPREAD: float = 0.1
+## A hit that takes this share of all HP is heavy.
+const HEAVY_SHARE: float = 0.15
 
 var combatants: Array[Combatant] = []
 var turn_order: TurnOrder
@@ -22,6 +24,10 @@ class Hit:
 	func _init(hit_target: Combatant, hit_damage: int) -> void:
 		target = hit_target
 		damage = hit_damage
+
+	## The blow that ends a fight is always heavy, however little HP was left to take.
+	func is_heavy() -> bool:
+		return not target.is_alive() or damage >= HEAVY_SHARE * target.data.max_hp
 
 
 func _init(fighters: Array[CombatantData], rng: RandomNumberGenerator) -> void:

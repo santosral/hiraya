@@ -149,3 +149,12 @@ func _play(battle_seed: int, use_summon: bool) -> Array[int]:
 	for combatant: Combatant in state.combatants:
 		result.append(combatant.hp)
 	return result
+
+
+func test_strong_hits_and_the_final_blow_are_heavy() -> void:
+	assert_false(_state.use(_amihan, _attack, _magellan)[0].is_heavy())
+	assert_true(_state.use(_amihan, _summon, _magellan)[0].is_heavy())
+	_magellan.hp = 10
+	var last: BattleState.Hit = _state.use(_amihan, _summon, _magellan)[0]
+	assert_eq(last.damage, 10)
+	assert_true(last.is_heavy(), "the final blow takes little HP but must sound heavy")

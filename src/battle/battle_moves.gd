@@ -9,8 +9,6 @@ const HURT: Color = Color(3.0, 1.2, 1.2)
 const VOLLEY: int = 3
 ## How long a great slash needs to reach Amihan.
 const SLASH_ARRIVES: float = 0.36
-## A hit that takes this share of all HP sounds heavier.
-const HEAVY_SHARE: float = 0.15
 const LOW_HP_SHARE: float = 0.3
 ## Where the great slashes start above Magellan, and how each one tilts.
 const GREAT_SLASHES: Array[Vector3] = [
@@ -186,7 +184,7 @@ func _land_hits(hits: Array[BattleState.Hit]) -> void:
 
 ## Magellan's armor rings, Amihan's costume does not. A heavy hit is louder and deeper.
 func _sound_hit(hit: BattleState.Hit) -> void:
-	var is_heavy: bool = hit.damage >= HEAVY_SHARE * hit.target.data.max_hp
+	var is_heavy: bool = hit.is_heavy()
 	var sound: String = "cloth_hit" if hit.target.data.is_hero else "armor_hit"
 	Audio.play_sfx(sound, 2.0 if is_heavy else -3.0, 0.8 if is_heavy else 1.0)
 	Audio.play_sfx("hurt", 6.0 if is_heavy else 4.0)
