@@ -14,7 +14,6 @@ var _shots: String = ""
 var _skips: bool = false
 var _seen: Array[Main.Stage] = []
 var _summoned: bool = false
-var _tries: int = 0
 ## How far along the road the last talk reaches.
 var _talked_until: float = 0.0
 var _menus_shot: Array[String] = []
@@ -133,25 +132,25 @@ func _play_skirmish() -> void:
 		_menus_shot.append(focused.text)
 		_until_shot = 0.0
 		return
-	var heroes: Array[Combatant] = _main.battle.state.living(true)
-	var is_hurt: bool = heroes.any(func(hero: Combatant) -> bool: return hero.hp_share() < 0.45)
-	var wanted: String = ""
-	if focused.text == "Attack" and _tries < 2:
-		wanted = "Heal" if is_hurt else "Langit's Breath"
-	elif focused.text == "Quick Slash" and _tries < 1:
-		wanted = "Heavy Slash"
-	elif is_hurt and focused.text in ["Amihan", "Kaito"] and _tries < 3:
-		heroes.sort_custom(func(a: Combatant, b: Combatant) -> bool: return a.hp < b.hp)
-		wanted = heroes[0].label
-	var is_there: bool = wanted.is_empty() or focused.text.begins_with(wanted)
-	if focused.text.begins_with("Heal") and not is_hurt:
-		is_there = false
-	if is_there:
-		_tries = 0
+	var wanted: Button = _find_choice(focused.get_parent())
+	if wanted == focused:
 		_press("ui_accept")
 	else:
-		_tries += 1
-		_press("ui_down")
+		_press("ui_down" if wanted.get_index() > focused.get_index() else "ui_up")
+
+
+## The entry to pick from a list of actions or targets.
+func _find_choice(list: Node) -> Button:
+	var heroes: Array[Combatant] = _main.battle.state.living(true)
+	heroes.sort_custom(func(a: Combatant, b: Combatant) -> bool: return a.hp < b.hp)
+	var wishes: Array[String] = ["Langit's Breath", "Heavy Slash", heroes[0].label]
+	if heroes[0].hp_share() < 0.45:
+		wishes.push_front("Heal")
+	for wish: String in wishes:
+		for button: Button in list.get_children():
+			if button.text.begins_with(wish) and not button.disabled:
+				return button
+	return list.get_child(0)
 
 
 func _press(action: StringName) -> void:
