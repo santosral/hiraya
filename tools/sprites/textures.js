@@ -66,6 +66,17 @@ texture("bamboo", poles, P.hueRamp(7, { hue: 44, sat: 0.38, shift: 40, light: [0
 texture("sand", (x, y) => ({ height: ripples(x, y), tone: 0.6 }), P.hueRamp(6, { hue: 36, sat: 0.36, shift: 24, light: [0.42, 0.8] }));
 texture("grass", (x, y) => ({ height: tufts(x, y), tone: tufts(y, x) }), P.hueRamp(6, { hue: 98, sat: 0.34, shift: 40, light: [0.12, 0.5] }));
 
+// Cloth with stripes and steps. Our own geometry, not the pattern of any living people.
+function weave(x, y) {
+  const row = wrap(y) % 32;
+  const step = Math.abs((wrap(x) % 16) - 7.5);
+  const thread = (x + y) % 2 === 0 ? 0.06 : 0;
+  if (row < 3 || (row >= 20 && row < 22)) return { height: 0.95 - thread, tone: 0.9 };
+  if (row >= 5 && row < 18) return { height: Math.abs(row - 11.5) + step < 7 ? 0.75 - thread : 0.2 + thread, tone: 0.4 };
+  return { height: 0.4 + thread, tone: 0.3 };
+}
+texture("weave", weave, P.hueRamp(6, { hue: 24, sat: 0.5, shift: 70, light: [0.16, 0.78] }));
+
 // A round puff for smoke, fire and dust. White, so particles can tint it.
 const puff = new P.Buf(24, 24);
 for (let y = 0; y < 24; y++) {
