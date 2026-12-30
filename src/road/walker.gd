@@ -3,6 +3,7 @@ extends CharacterBody3D
 ## Amihan on the road. The player moves her, and she slides along whatever is in the way.
 
 const SPEED: float = 3.4
+const RUN_SPEED: float = 5.6
 const ACCELERATION: float = 22.0
 const RADIUS: float = 0.28
 const STEP_EVERY: float = 0.36
