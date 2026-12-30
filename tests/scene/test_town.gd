@@ -52,6 +52,22 @@ func test_nobody_walks_through_water_or_houses() -> void:
 	assert_eq(wrong, [] as Array[Vector2])
 
 
+func test_the_town_remembers_where_she_stands() -> void:
+	await _hold([&"walk_right"], 60)
+	assert_gt(_visit.at.x, TownMap.ARRIVAL.x + 1.0)
+	assert_almost_eq(_visit.at, _town.walker.position, Vector3.ONE * 0.2)
+
+
+func test_each_door_shows_its_prompt_and_opens() -> void:
+	watch_signals(_town)
+	var door: Door = TownMap.doors()[0]
+	_town.walker.position = door.at
+	await wait_process_frames(3)
+	assert_eq(_town.hud.prompt_text(), door.prompt)
+	await _accept()
+	assert_signal_emitted(_town, "door_used")
+
+
 ## Moves both, or Kaito would cut straight across to catch up.
 func _put(at: Vector3) -> void:
 	_town.walker.position = at

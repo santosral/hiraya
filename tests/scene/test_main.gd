@@ -51,14 +51,14 @@ func test_the_rescue_and_the_camp_can_be_skipped() -> void:
 	assert_false(Audio.is_speaking(), "no line of the film goes on over the road")
 
 
-func test_the_gate_ends_the_demo_for_now() -> void:
+func test_the_gate_leads_into_cainta() -> void:
 	_main._start_journey()
 	_main.road.walker.position = RoadMap.GATE
 	await wait_process_frames(3)
 	_press("ui_accept")
-	await _reach(Main.Stage.RESULT)
-	_press("ui_accept")
-	await _reach(Main.Stage.TITLE)
+	await _reach(Main.Stage.TOWN)
+	assert_does_not_have(_stages, Main.Stage.RESULT)
+	_main._show_title()
 
 
 func test_a_battle_on_the_road_returns_to_the_same_spot_with_full_health() -> void:
@@ -229,5 +229,5 @@ func _press(action: StringName) -> void:
 
 
 func _reach(stage: Main.Stage) -> void:
-	await wait_until(func() -> bool: return _main.stage == stage, 120.0)
+	await wait_until(func() -> bool: return _main.stage == stage, 60.0)
 	assert_eq(_main.stage, stage)

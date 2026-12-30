@@ -4,7 +4,7 @@ extends Node
 
 signal stage_changed(stage: Stage)
 
-enum Stage { TITLE, CINEMATIC, BATTLE, ENDING, RESCUE, TRAIL, SKIRMISH, RESULT }
+enum Stage { TITLE, CINEMATIC, BATTLE, ENDING, RESCUE, TRAIL, SKIRMISH, TOWN, RESULT }
 
 const QUIT_DELAY: float = 0.15
 const START: String = "Begin"
@@ -19,8 +19,11 @@ const THANKS: String = (
 var stage: Stage = Stage.TITLE
 var battle: Battle
 var cinematic: Cinematic
+## The place the party walks through, if any.
+var stroll: Stroll
 var road: Road
 var journey: Journey
+var visit: Visit
 ## Set before a battle or a journey starts to make it repeatable.
 var battle_seed: int = -1
 
@@ -47,7 +50,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if stage in [Stage.CINEMATIC, Stage.ENDING, Stage.RESCUE] and event.is_action_pressed("skip"):
 		get_viewport().set_input_as_handled()
 		cinematic.skip()
-	elif stage == Stage.TRAIL and road.is_open() and event.is_action_pressed("menu"):
+	elif stroll != null and stroll.is_open() and event.is_action_pressed("menu"):
 		get_viewport().set_input_as_handled()
 		_menu = PauseMenu.new()
 		_menu.picked.connect(_on_picked)
@@ -142,11 +145,30 @@ func _show_road() -> void:
 	_screen.show_bars(false)
 	_screen.reveal(0.8)
 	road = Road.new(_camera, journey)
-	road.arrived.connect(_show_thanks)
+	road.arrived.connect(_enter_town)
 	road.ambushed.connect(_meet_knights)
-	_scenery = road
-	add_child(road)
-	_enter(Stage.TRAIL)
+	_walk_through(road, Stage.TRAIL)
+
+
+func _walk_through(place: Stroll, next: Stage) -> void:
+	stroll = place
+	_scenery = place
+	add_child(place)
+	_enter(next)
+
+
+func _enter_town() -> void:
+	_screen.cover(Color.BLACK, 0.6)
+	await _screen.settled
+	visit = Visit.new()
+	_show_town()
+
+
+func _show_town() -> void:
+	_clear()
+	_screen.show_bars(false)
+	_screen.reveal(0.8)
+	_walk_through(Town.new(_camera, visit), Stage.TOWN)
 
 
 func _meet_knights() -> void:
@@ -223,3 +245,4 @@ func _clear() -> void:
 	battle = null
 	cinematic = null
 	road = null
+	stroll = null
