@@ -31,6 +31,11 @@ func _ready() -> void:
 		walls.add(block)
 	_settle(walls, DOOR + Vector3(0.9, 0.0, 0.0), DOOR)
 	hud.introduce()
+	Audio.play_music("cainta", 1.5)
+	if _id == &"smithy":
+		Audio.play_ambience("fire", -12.0)
+	else:
+		Audio.play_ambience("river", -14.0)
 
 
 ## Furniture and the four walls.

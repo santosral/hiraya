@@ -32,6 +32,8 @@ func schedule(start: float) -> float:
 
 func build() -> void:
 	screen.reveal(0.8)
+	Audio.play_music("cainta", 1.5)
+	Audio.play_ambience("river", -8.0)
 	camera.cut(Vector3(20.2, 3.8, 12.6), Vector3(20.6, 2.0, -1.8), 35.0)
 	add_child(TownStage.new())
 	for talk: Talk in Town.TALKS + [Town.LEADER]:

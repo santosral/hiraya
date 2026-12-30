@@ -3,6 +3,7 @@
 ## Made for this project
 - `sprites/`, `textures/`: rendered by `tools/sprites/`, using Codixel (MIT, mankidev) for the pixel conversion
 - `voice/`: synthetic voices from Kokoro 0.9.4 (Apache 2.0, hexgrad), made by `tools/make_voices.py`
+- `music/cainta.ogg`: composed and synthesized by `tools/make_music.py`
 
 ## Music (all CC0, from OpenGameArt)
 - `music/title.ogg`: [The Ancient Legend](https://opengameart.org/content/the-ancient-legend) by vitalezzz

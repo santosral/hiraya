@@ -54,6 +54,16 @@ func test_nobody_walks_through_water_or_houses() -> void:
 	assert_eq(wrong, [] as Array[Vector2])
 
 
+func test_the_town_has_its_own_music() -> void:
+	assert_eq(Audio.current_music, "cainta")
+	var room: Room = Room.new(_town._camera, &"smithy")
+	remove_child(_town)
+	_town.free()
+	Audio.play_music("tondo")
+	add_child_autofree(room)
+	assert_eq(Audio.current_music, "cainta", "indoors too")
+
+
 func test_the_town_remembers_where_she_stands() -> void:
 	await _hold([&"walk_right"], 60)
 	assert_gt(_visit.at.x, TownMap.ARRIVAL.x + 1.0)

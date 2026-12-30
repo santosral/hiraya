@@ -36,6 +36,8 @@ func _ready() -> void:
 	else:
 		hud.hide_introduction()
 	_visit.is_new = false
+	Audio.play_music("cainta", 1.5)
+	Audio.play_ambience("river", -4.0)
 
 
 func _physics_process(_delta: float) -> void:
