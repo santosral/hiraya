@@ -8,6 +8,27 @@ Failures worth learning from, newest first. Raw failures are in `artifacts/error
 - **guarded:** a check, pin or hook now prevents or catches it
 - **documented:** written down, because a guard is not worth it
 
+## 2026-12-30: Every press opened another menu at the gate
+
+- **Error:** the "Fin" screen could not be left; each press put a new copy on top
+- **Cause:** the road went on listening for the talk button behind the menu.
+- **Fix:** the road stops listening as soon as the party leaves it.
+- **Status:** guarded by `test_main.gd`, which leaves the screen with a button press
+
+## 2026-12-30: Kaito fell far behind
+
+- **Error:** Kaito stopped up to 5 units behind Amihan instead of 1.3
+- **Cause:** he counted her footsteps as if they were all the same length, which is wrong when a step takes longer.
+- **Fix:** he measures the way along her footsteps.
+- **Status:** guarded by `test_road.gd`, which also checks which way he faces
+
+## 2026-12-30: The bot talked to one person forever
+
+- **Error:** a playtest never reached the gate
+- **Cause:** after a talk the bot stood next to the same person, and talked again.
+- **Fix:** it talks to each person once.
+- **Status:** guarded by the bot's time limit
+
 ## 2026-12-30: A recording that stopped halfway
 
 - **Error:** the movie ended in the battle, followed by dozens of `Unreferenced static string` errors
