@@ -8,6 +8,20 @@ Failures worth learning from, newest first. Raw failures are in `artifacts/error
 - **guarded:** a check, pin or hook now prevents or catches it
 - **documented:** written down, because a guard is not worth it
 
+## 2026-12-30: The bot's tour of Cainta failed on slow frames
+
+- **Error:** `test_town_tour.gd` missed the innkeeper in 2 of 6 runs while the computer was busy
+- **Cause:** two at once. The bot steered once a frame, so it overshot when frames were slow. And a press at a door also counted for the place behind it, which sent her straight out again. Players who tap twice had the second problem too.
+- **Fix:** the bot steers in every physics step, and a place listens only once it has faded in (`Stroll.listens()`).
+- **Status:** guarded by `test_main.gd`; the tour passes at 14, 20, 30 and 60 frames a second. To repeat a flaky test, run Godot with `--max-fps 14`.
+
+## 2026-12-30: Ticks that said more than their tests checked
+
+- **Error:** the spec said that Kaito comes along into the houses and that nothing suggests a quest. No test looked for him there, and only the talks in the streets were read.
+- **Cause:** the tick was judged by the name of the test, not by what it checks.
+- **Fix:** the tests now check Kaito in both houses, every line in the town and the film, and every prompt. Then 20 behaviors were broken on purpose in a copy of the project, and a test noticed each one.
+- **Status:** documented. Before ticking an item, break it and see its test fail.
+
 ## 2026-12-30: Running tests side by side made them slower
 
 - **Error:** `verify` took 5 min 45 s instead of 2 min 55 s

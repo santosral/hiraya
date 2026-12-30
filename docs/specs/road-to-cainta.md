@@ -95,7 +95,7 @@ Not every test was seen failing before its feature was written. To make up for t
 - [x] At least five people can be talked to, besides the leader (`test_town.gd`, `test_town_tour.gd`: five in the streets and one in each house)
 - [x] Nobody walks through houses or water, and the bridge joins the two halves (`test_town.gd`, `test_town_map.gd`)
 - [x] The leader shows the demo message, which no longer appears after the duel; walking works afterwards (`test_main.gd`, bot)
-- [x] Nothing in the town suggests an exit or quest that does not exist (`test_town.gd` checks every line for such words; all lines were read)
+- [x] Nothing in the town suggests an exit or quest that does not exist (`test_town.gd` checks every line of the talks, the film and the demo message for such words, and that only the two houses open)
 
 ### Whole game
 - [x] Music, effects and subtitles in every part so far; voices in the rescue and the camp
