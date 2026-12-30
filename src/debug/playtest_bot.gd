@@ -14,8 +14,7 @@ var _shots: String = ""
 var _skips: bool = false
 var _seen: Array[Main.Stage] = []
 var _summoned: bool = false
-## How far along the road the last talk reaches.
-var _talked_until: float = 0.0
+var _talked: Array[Talk] = []
 var _menus_shot: Array[String] = []
 var _until_press: float = 1.5
 var _until_shot: float = 1.0
@@ -84,19 +83,37 @@ func _play() -> void:
 
 ## Talks to everyone on the way once, and knocks on the gate.
 func _play_road() -> void:
-	var at: float = _main.road.walker.position.x
+	var talk: Talk = _next_talk()
 	if _main.road.is_talking():
-		_talked_until = at + 3.6
 		_press("ui_accept")
-	elif not _main.road.hud.prompt_text().is_empty() and at > _talked_until:
+	elif talk != null and _main.road.hud.prompt_text() == "Talk":
+		_talked.append(talk)
+		_press("ui_accept")
+	elif _main.road.hud.prompt_text().begins_with("Enter"):
+		if _talked.size() < Road.TALKS.size():
+			_stop(1, "missed somebody on the road")
+			return
 		_press("ui_accept")
 
 
-## Holds the keys that lead to the gate.
+## Someone close by who has not been talked to yet.
+func _next_talk() -> Talk:
+	for talk: Talk in Road.TALKS:
+		if talk not in _talked and absf(talk.at.x - _main.road.walker.position.x) < 3.0:
+			return talk
+	return null
+
+
+## Holds the keys that lead to the next person, or to the gate.
 func _walk() -> void:
 	var wanted: Array[StringName] = []
 	if _main.stage == Main.Stage.TRAIL:
-		wanted = RoadGuide.steer(_main.road.walker.position)
+		var talk: Talk = _next_talk()
+		var at: Vector3 = _main.road.walker.position
+		if talk == null:
+			wanted = RoadGuide.steer(at)
+		else:
+			wanted = RoadGuide.toward(at, talk.at + Vector3(-1.1, 0.0, 0.7))
 	for action: StringName in [&"walk_left", &"walk_right", &"walk_up", &"walk_down"]:
 		if action in wanted:
 			Input.action_press(action)
