@@ -13,7 +13,7 @@ This is not history. The real Ferdinand Magellan died at Mactan in 1521, fightin
 ## Characters
 
 - **Amihan**, named after the cool northeast wind. Tondo's youngest babaylan. Brave, warm, and too proud to run.
-  - Wears a red *baro*, a woven *tapis* with diamond bands, a *kamagi* gold chain, bangles and anklets, and goes barefoot.
+  - Wears a red *baro*, a woven *tapis* with diamond bands, a *kamagi* gold chain, and bangles, and goes barefoot.
   - Carries a carved hardwood staff with a white moonstone. It throws balls of white fire.
 - **Langit** ("sky"), the white dragon that guards the islands. Pearl scales, golden horns and wings like dawn clouds. Answers only a babaylan.
 - **Magellan**, the Dark Knight. The sea took him, and something in it gave him back. Black armor, a torn crimson cape and long hair bleached ash-grey by the sea.

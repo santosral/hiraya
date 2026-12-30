@@ -10,8 +10,8 @@
 | A small head cloth (putong), wound once around the head | All men without a sun hat |
 | Many gold chains around the neck, above all for chiefs | The leader has gold on the chest and arms. Gold trim, not separate chains, at this size |
 | Gold bracelets for men and women | Everyone |
-| Many small chains below the knee, often of brass, worn **only by men** | Men keep the bands on their legs. **Changed:** women wore anklets, and now do not |
-| Women wrap a mantle around the body, with a small colored jacket | The weaver, the innkeeper and the women of Tondo |
+| Many small chains below the knee, often of brass, worn **only by men** | Men keep the bands on their legs. **Changed:** all women, Amihan too, wore anklets, and now do not |
+| Women wrap a mantle around the body, with a small colored jacket | The weaver, the innkeeper, Amihan and the women of Tondo |
 | Wives of chiefs wear gold bands on loose hair, others tortoise shell | Not shown: no chief's wife appears. Women tie their hair up, after Morga |
 | Men cut their hair short | **Not followed:** the men's hair reaches the chin, because all characters share one base |
 

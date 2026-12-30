@@ -70,7 +70,7 @@ func _read_scripts(folder: String) -> String:
 ## The Boxer Codex: only the men wear ornaments on their legs. See docs/decisions/0011.
 func test_women_wear_no_anklets() -> void:
 	assert_gt(_gold_at_the_ankles("guard"), 0, "men do")
-	for woman: String in ["villager_a", "villager_b", "loom_woman", "innkeeper"]:
+	for woman: String in ["amihan", "villager_a", "villager_b", "loom_woman", "innkeeper"]:
 		assert_eq(_gold_at_the_ankles(woman), 0, woman)
 
 

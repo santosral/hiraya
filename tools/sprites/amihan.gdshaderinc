@@ -56,14 +56,13 @@ vec2 amihan_scene(vec3 p) {
 	float sway = sin(wind * TAU) * 0.05;
 	vec2 d = vec2(100.0, 0.0);
 
-	// Bare legs with gold anklets.
+	// Bare legs. Only the men wear anklets: see docs/decisions/0011.
 	vec3 left_foot = vec3(-0.02 - swing * 0.26 - stance, 0.07 + max(cos(walk * TAU), 0.0) * stride * 0.10, 0.09);
 	vec3 right_foot = vec3(-0.02 + swing * 0.26 + stance, 0.07 + max(-cos(walk * TAU), 0.0) * stride * 0.10, -0.09);
 	for (int i = 0; i < 2; i++) {
 		vec3 foot = i == 0 ? left_foot : right_foot;
 		d = join(d, vec2(tube(p, vec3(0.0, 0.55, i == 0 ? 0.08 : -0.08), foot, 0.078, 0.046), float(SKIN)));
 		d = join(d, vec2(egg(p, foot + vec3(-0.05, -0.02, 0.0), vec3(0.10, 0.050, 0.055)), float(SKIN)));
-		d = join(d, vec2(egg(p, foot + vec3(0.0, 0.08, 0.0), vec3(0.070, 0.022, 0.070)), float(GOLD)));
 	}
 
 	// Tapis: a wrapped skirt with a band of woven diamonds between two stripes.
