@@ -108,13 +108,34 @@ func test_talking_shows_each_line_and_keeps_her_still() -> void:
 	for index: int in talk.lines.size():
 		await _accept()
 		assert_eq(_road.hud.dialogue_text(), Talk.text_of(talk.lines[index]))
+		await wait_physics_frames(60)
 		var before: Vector3 = _road.walker.position
 		await _hold([&"walk_right"], 10)
 		assert_almost_eq(_road.walker.position, before, Vector3.ONE * 0.01)
 	await _accept()
 	assert_eq(_road.hud.dialogue_text(), "")
-	await _hold([&"walk_right"], 10)
-	assert_gt(_road.walker.position.x, talk.at.x)
+	var spot: Vector3 = _road.walker.position
+	await _hold([&"walk_down"], 10)
+	assert_gt(_road.walker.position.z, spot.z)
+
+
+func test_nobody_hides_the_one_who_talks_and_the_box_fits_the_screen() -> void:
+	for talk: Talk in Road.TALKS:
+		_road.walker.position = talk.at + Vector3(-2.5, 0, 1.2)
+		await wait_physics_frames(60)
+		Input.action_press(&"walk_right")
+		await wait_until(func() -> bool: return _road.walker.position.x > talk.at.x + 0.1, 10.0)
+		Input.action_release(&"walk_right")
+		await wait_physics_frames(20)
+		await wait_process_frames(2)
+		await _accept()
+		await wait_physics_frames(90)
+		for who: Node3D in [_road.walker, _road.follower]:
+			assert_gt(absf(who.position.x - talk.at.x), 0.9, "%s hides %s" % [who, talk.sprite])
+		var box: Rect2 = _road.hud.dialogue_area()
+		assert_true(get_viewport().get_visible_rect().encloses(box), str(box))
+		for line: String in talk.lines:
+			await _accept()
 
 
 func test_the_camera_follows_but_stays_inside() -> void:

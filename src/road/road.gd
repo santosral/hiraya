@@ -12,6 +12,8 @@ const TALKS: Array[Talk] = [
 ]
 ## How close she must be to talk or to knock.
 const REACH: float = 1.7
+## Further to the side than this, she does not hide the one she talks to.
+const SIDE: float = 0.9
 const CAMERA_SPEED: float = 5.0
 
 var walker: Walker = Walker.new()
@@ -22,6 +24,7 @@ var _camera: CameraRig
 var _journey: Journey
 var _seen: Vector3
 var _talk: Talk
+var _people: Dictionary[Talk, SpriteActor] = {}
 var _next_line: int = 0
 
 
@@ -43,6 +46,7 @@ func _ready() -> void:
 		var person: SpriteActor = SpriteActor.create(talk.sprite)
 		person.position = talk.at
 		person.face(talk.faces)
+		_people[talk] = person
 		add_child(person)
 	add_child(hud)
 	if not _journey.has_left_camp():
@@ -72,6 +76,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if _talk == null:
 		_talk = _nearest_talk()
 		_next_line = 0
+		if _talk != null:
+			_step_aside()
 	if _talk != null:
 		get_viewport().set_input_as_handled()
 		_say_next()
@@ -87,15 +93,23 @@ func is_talking() -> bool:
 	return _talk != null
 
 
+## Nobody stands between the camera and the one who talks.
+func _step_aside() -> void:
+	var side: float = 1.0 if walker.position.x - _talk.at.x > SIDE else -1.0
+	walker.step_to(_talk.at + Vector3(1.25 * side, 0.0, 0.5), -side)
+	follower.wait_at(_talk.at + Vector3(2.4 * side, 0.0, 0.8))
+	_people[_talk].face(side)
+
+
 func _say_next() -> void:
 	if _next_line < _talk.lines.size():
-		walker.is_free = false
 		hud.show_line(_talk.lines[_next_line])
 		Audio.play_sfx("menu_move")
 		_next_line += 1
 		return
 	_talk = null
 	walker.is_free = true
+	follower.follow_again()
 	hud.close_dialogue()
 
 

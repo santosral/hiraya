@@ -38,6 +38,8 @@ func _ready() -> void:
 		part.set_anchors_and_offsets_preset(
 			Control.PRESET_CENTER_BOTTOM, Control.PRESET_MODE_MINSIZE, MARGIN
 		)
+	_box.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_box.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	_prompt.hide()
 	_box.hide()
 
@@ -86,3 +88,7 @@ func close_dialogue() -> void:
 
 func dialogue_text() -> String:
 	return _line.text if _box.visible else ""
+
+
+func dialogue_area() -> Rect2:
+	return _box.get_global_rect()

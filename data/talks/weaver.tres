@@ -5,6 +5,6 @@
 [resource]
 script = ExtResource("1")
 sprite = "villager_b"
-at = Vector3(37.4, 0, -2.5)
+at = Vector3(39.6, 0, -2.5)
 faces = -1.0
 lines = PackedStringArray("Weaver: I saw the sky break last night, babaylan. We thought the dragon was dead.", "Amihan: Weak, but alive. Langit is resting here, in the stone.", "Weaver: Then I will tell the others in the hills. It will help them sleep.")

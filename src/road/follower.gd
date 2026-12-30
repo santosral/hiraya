@@ -11,6 +11,9 @@ var actor: SpriteActor = SpriteActor.create("kaito")
 var _leader: Node3D
 var _gap: float
 var _trail: Array[Vector3] = []
+## The spot he keeps while somebody talks.
+var _spot: Vector3
+var _has_spot: bool = false
 var _still_for: float = 0.0
 var _way: Vector2 = Vector2.ZERO
 var _faces_away: bool = false
@@ -31,10 +34,14 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if _trail.is_empty() or _trail[-1].distance_to(_leader.position) >= SPACING:
+	if _has_spot:
+		_trail.assign([_spot])
+	elif _trail.is_empty() or _trail[-1].distance_to(_leader.position) >= SPACING:
 		_trail.append(_leader.position)
 	var before: Vector3 = position
-	var budget: float = minf(Walker.SPEED * 1.15 * delta, _distance_behind() - _gap)
+	var budget: float = Walker.SPEED * 1.15 * delta
+	if not _has_spot:
+		budget = minf(budget, _distance_behind() - _gap)
 	while budget > 0.0 and not _trail.is_empty():
 		var step: float = position.distance_to(_trail[0])
 		position = position.move_toward(_trail[0], budget)
@@ -48,6 +55,17 @@ func _physics_process(delta: float) -> void:
 	elif _still_for > REST_AFTER:
 		_way = Vector2.ZERO
 	_faces_away = Walker.show_walk(actor, _way, _faces_away, &"rest")
+
+
+## Waits at a spot of his own until `follow_again`.
+func wait_at(spot: Vector3) -> void:
+	_spot = spot
+	_has_spot = true
+
+
+func follow_again() -> void:
+	_has_spot = false
+	_trail.clear()
 
 
 ## Measured along the footsteps, not in a straight line.
