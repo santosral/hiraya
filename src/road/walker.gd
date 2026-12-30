@@ -10,6 +10,8 @@ const RADIUS: float = 0.28
 var actor: SpriteActor = SpriteActor.create("amihan")
 ## While false she ignores the player.
 var is_free: bool = true
+## What she walks on: earth, grass or wood.
+var ground: StringName = &"earth"
 
 var _goal: Vector3
 var _look: float = 1.0
@@ -53,7 +55,8 @@ func _physics_process(delta: float) -> void:
 ## The foot meets the ground when the legs are furthest apart.
 func _step() -> void:
 	if actor.frame in [2, 6] and velocity.length() > 1.0:
-		Audio.play_sfx("footstep", -13.0, randf_range(0.95, 1.05))
+		var sound: String = "footstep" if ground == &"earth" else "footstep_" + ground
+		Audio.play_sfx(sound, -13.0, randf_range(0.95, 1.05))
 
 
 ## Hands her back to the player.

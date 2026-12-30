@@ -31,7 +31,7 @@ func _ready() -> void:
 	else:
 		hud.hide_introduction()
 	door_used.connect(func(_gate: Door) -> void: arrived.emit())
-	Audio.play_music("tondo", 1.0)
+	Audio.play_music("tondo", 1.0, true)
 	Audio.play_ambience("river", -5.0)
 
 

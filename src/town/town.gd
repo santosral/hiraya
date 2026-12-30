@@ -42,6 +42,7 @@ func _ready() -> void:
 
 func _physics_process(_delta: float) -> void:
 	_visit.at = walker.position
+	walker.ground = TownMap.ground_at(Vector2(walker.position.x, walker.position.z))
 	_visit.kaito_at = follower.position
 
 

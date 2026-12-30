@@ -20,6 +20,16 @@ const VARIANTS: Dictionary[String, int] = {
 	"footstep_grass": 3,
 	"footstep_wood": 3,
 }
+## Brings every track to about -18.4 LUFS, as measured by ffmpeg's ebur128.
+const MUSIC_DB: Dictionary[String, float] = {
+	"title": -1.1,
+	"victory": -1.1,
+	"cainta": -0.6,
+	"dark": 0.8,
+	"fall": 0.6,
+	"standoff": 1.7,
+	"tondo": 1.9,
+}
 
 var current_music: String = ""
 
@@ -29,6 +39,8 @@ var _voice: AudioStreamPlayer
 var _sfx: Array[AudioStreamPlayer] = []
 var _next_sfx: int = 0
 var _last_variant: Dictionary[String, int] = {}
+## Where a track was cut off, in seconds.
+var _left_at: Dictionary[String, float] = {}
 
 
 func _ready() -> void:
@@ -42,14 +54,27 @@ func _ready() -> void:
 
 
 ## Fades from the current track to another one. An empty name fades to silence.
-func play_music(track: String, fade: float = 1.0) -> void:
+## With `goes_on`, a track continues where it was cut off.
+func play_music(track: String, fade: float = 1.0, goes_on: bool = false) -> void:
 	if track == current_music:
 		return
+	_left_at[current_music] = _music.get_playback_position()
 	current_music = track
 	_fade_out(_music, fade)
 	_music = _add_player(&"Music")
 	if not track.is_empty():
-		_start_loop(_music, "res://assets/audio/music/%s.ogg" % track, 0.0, minf(fade, 0.4))
+		_start_loop(
+			_music,
+			"res://assets/audio/music/%s.ogg" % track,
+			MUSIC_DB.get(track, 0.0),
+			minf(fade, 0.4)
+		)
+		if goes_on:
+			_music.seek(_left_at.get(track, 0.0))
+
+
+func music_position() -> float:
+	return _music.get_playback_position()
 
 
 func play_ambience(sound: String, volume_db: float = 0.0, fade: float = 1.0) -> void:

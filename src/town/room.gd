@@ -30,6 +30,7 @@ func _ready() -> void:
 	for block: Rect2 in blocks(_id):
 		walls.add(block)
 	_settle(walls, DOOR + Vector3(0.9, 0.0, 0.0), DOOR)
+	walker.ground = &"wood" if _id == &"guest_house" else &"earth"
 	hud.introduce()
 	Audio.play_music("cainta", 1.5)
 	if _id == &"smithy":

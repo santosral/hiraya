@@ -34,5 +34,30 @@ func test_repeated_sounds_never_play_the_same_recording_twice_in_a_row() -> void
 			last = stream
 
 
+func test_steps_sound_like_the_ground() -> void:
+	assert_eq(TownMap.ground_at(TownMap.BRIDGE.get_center()), &"wood")
+	assert_eq(TownMap.ground_at(TownMap.LANDING.get_center()), &"wood")
+	assert_eq(TownMap.ground_at(Vector2(-22.0, 1.1)), &"earth")
+	assert_eq(TownMap.ground_at(Vector2(8.0, 4.6)), &"grass")
+	var walker: Walker = Walker.new()
+	add_child_autofree(walker)
+	walker.ground = &"wood"
+	Input.action_press(&"walk_right")
+	await wait_until(func() -> bool: return not _played.is_empty(), 3.0)
+	Input.action_release(&"walk_right")
+	assert_has(_played, "footstep_wood")
+
+
+## Or every battle on the road would start its song again.
+func test_music_goes_on_where_a_battle_cut_it() -> void:
+	Audio.play_music("tondo", 0.0)
+	await wait_seconds(0.8)
+	Audio.play_music("battle", 0.0)
+	await wait_seconds(0.2)
+	Audio.play_music("tondo", 0.0, true)
+	await wait_seconds(0.1)
+	assert_gt(Audio.music_position(), 0.7)
+
+
 func _note(sound: String) -> void:
 	_played.append(sound)

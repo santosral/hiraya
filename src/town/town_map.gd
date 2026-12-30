@@ -51,6 +51,13 @@ static func is_water(spot: Vector2) -> bool:
 	return RIVER.has_point(spot) and not BRIDGE.has_point(spot) and not LANDING.has_point(spot)
 
 
+## What a step sounds like there. The street is as wide as in town_ground.gdshader.
+static func ground_at(spot: Vector2) -> StringName:
+	if BRIDGE.has_point(spot) or LANDING.has_point(spot):
+		return &"wood"
+	return &"earth" if absf(spot.y - 1.1 - 0.35 * sin(spot.x * 0.4)) < 1.9 else &"grass"
+
+
 ## The ground nobody can walk on.
 static func blocks() -> Array[Rect2]:
 	var taken: Array[Rect2] = [RACKS, LOOM, _under(SMITHY, 2.0, 1.7)]
