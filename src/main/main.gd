@@ -4,7 +4,7 @@ extends Node
 
 signal stage_changed(stage: Stage)
 
-enum Stage { TITLE, CINEMATIC, BATTLE, ENDING, RESCUE, TRAIL, SKIRMISH, TOWN, RESULT }
+enum Stage { TITLE, CINEMATIC, BATTLE, ENDING, RESCUE, TRAIL, SKIRMISH, TOWN, ROOM, RESULT }
 
 const QUIT_DELAY: float = 0.15
 const START: String = "Begin"
@@ -169,6 +169,21 @@ func _show_town() -> void:
 	_screen.show_bars(false)
 	_screen.reveal(0.8)
 	_walk_through(Town.new(_camera, visit), Stage.TOWN)
+	stroll.door_used.connect(func(door: Door) -> void: _go_through(_show_room.bind(door.id)))
+
+
+func _show_room(id: StringName) -> void:
+	_clear()
+	_screen.reveal(0.6)
+	_walk_through(Room.new(_camera, id), Stage.ROOM)
+	stroll.door_used.connect(func(_door: Door) -> void: _go_through(_show_town))
+
+
+## Darkens the screen for a moment while the place behind the door is set up.
+func _go_through(next: Callable) -> void:
+	_screen.cover(Color.BLACK, 0.4)
+	await _screen.settled
+	next.call()
 
 
 func _meet_knights() -> void:
