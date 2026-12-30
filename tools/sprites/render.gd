@@ -3,6 +3,8 @@ extends Node
 ## Usage: godot --path tools/sprites -- <output folder> [sprite name]
 
 const SCALE: int = 4
+## People also get normal maps, so that lamps and fires can light one side. As in pack.js.
+const LIT: Array[String] = ["amihan", "kaito", "native", "soldier", "magellan"]
 
 
 func _ready() -> void:
@@ -26,7 +28,7 @@ func _render_sprite(sprite_name: String, sprite: Dictionary, output: String) -> 
 	var rect: ColorRect = ColorRect.new()
 	rect.size = viewport.size
 	viewport.add_child(rect)
-	var animations: Dictionary = sprite["animations"]
+	var animations: Dictionary = _expand(sprite)
 	for animation: String in animations:
 		var data: Dictionary = animations[animation]
 		var count: int = data["frames"]
@@ -40,11 +42,35 @@ func _render_sprite(sprite_name: String, sprite: Dictionary, output: String) -> 
 			# A looping animation must not repeat its first frame at the end.
 			var steps: int = count if data.get("loop", false) else maxi(count - 1, 1)
 			_apply(material, data["params"], float(index) / steps)
-			await RenderingServer.frame_post_draw
-			await RenderingServer.frame_post_draw
-			var path: String = "%s/%s-%s-%02d.png" % [output, sprite_name, animation, index]
-			viewport.get_texture().get_image().save_png(path)
+			var path: String = "%s/%s-%s-%02d" % [output, sprite_name, animation, index]
+			await _save(viewport, path + ".png")
+			if sprite["shader"] in LIT:
+				material.set_shader_parameter("shows_normals", true)
+				await _save(viewport, path + "-n.png")
+				material.set_shader_parameter("shows_normals", false)
 	viewport.queue_free()
+
+
+func _save(viewport: SubViewport, path: String) -> void:
+	await RenderingServer.frame_post_draw
+	await RenderingServer.frame_post_draw
+	viewport.get_texture().get_image().save_png(path)
+
+
+## An animation with "views" is drawn once for every entry in the sprite's own "views".
+## pack.js does the same.
+func _expand(sprite: Dictionary) -> Dictionary:
+	var result: Dictionary = {}
+	for animation: String in sprite["animations"]:
+		var data: Dictionary = sprite["animations"][animation]
+		if not data.has("views"):
+			result[animation] = data
+			continue
+		for view: String in sprite["views"]:
+			var drawn: Dictionary = data.duplicate(true)
+			(drawn["params"] as Dictionary).merge(sprite["views"][view])
+			result[animation + view] = drawn
+	return result
 
 
 ## A parameter is either a constant or a list of values spread evenly over the animation.

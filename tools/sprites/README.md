@@ -11,6 +11,10 @@ Characters are sculpted as 3D shapes in shaders, rendered on the GPU at four tim
 
 Add a sprite name as the last argument of the first two programs to rebuild only sprites whose name starts with it.
 
+An animation with `"views": true` is drawn once for every entry in the sprite's `"views"`: front, back, side and two diagonals. The game mirrors three of them, which gives eight directions. `"frontal": 1` evens out the face for the front view.
+
+People also get a normal map in `assets/sprites/normals/`. `src/world/person.gdshader` uses it to light the side that faces a lamp or a fire, in flat steps. Sunlight falls evenly, because the sculpture already has its own shading.
+
 ## One base for every character
 
 `head.gdshaderinc` holds the face, eye and fringe, so all human characters look like one cast. A new character uses it and the camera numbers of `amihan` in `sprites.json` (mirror `yaw` when facing right), with the head's center at y = 1.30. `body.gdshaderinc` holds the legs, torso, arms and poses. Give them their own hair, costume, colors and accessories on top. Do not tune an eye for one character: change the base.

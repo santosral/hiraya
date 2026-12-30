@@ -2,6 +2,9 @@
 // `h` is relative to the head's center, which sits at y = 1.30 on a standing character.
 // It faces -x with the near side at -z. Turn it half around for a character that faces +x.
 
+// 1 for a character that looks into the camera: the face is even, and both eyes show.
+uniform float frontal = 0.0;
+
 const int EYE_NONE = 0;
 const int EYE_LASH = 1;
 const int EYE_WHITE = 2;
@@ -14,7 +17,7 @@ float head_bob(float breath) {
 
 // Straight cheeks end in a rounded, U-shaped chin.
 float head_face(vec3 h) {
-	return tube(h, vec3(-0.02, -0.005, 0.0), vec3(-0.070, -0.066, -0.050), 0.162, 0.116);
+	return tube(h, vec3(-0.02, -0.005, 0.0), vec3(-0.070, -0.066, mix(-0.050, 0.0, frontal)), 0.162, 0.116);
 }
 
 // Only the near eye shows, as is usual for small side-view heroes. It is painted on the
@@ -22,7 +25,8 @@ float head_face(vec3 h) {
 // edge of the visible face, against the hair, and leaves the cheek in front of it bare.
 // Its edges avoid half pixels, because those shrink differently for each facing.
 int head_eye(vec3 h) {
-	float side = atan(-h.z, -h.x) - 0.94;
+	float around = atan(-h.z, -h.x);
+	float side = mix(around - 0.94, abs(around) - 0.46, frontal);
 	if (side < -0.22 || side > 0.30 || h.y > 0.022 || h.y < -0.086) {
 		return EYE_NONE;
 	}
@@ -45,11 +49,11 @@ float head_hair(vec3 h, float sway) {
 	h = head_wave(h, sway);
 	float strands = sin(atan(h.z, h.x + 0.02) * 13.0 + h.y * 16.0) * 0.013;
 	float cap = strands + egg(h, vec3(0.03, 0.045, 0.0), vec3(0.222, 0.212, 0.220));
-	float opening = egg(h, vec3(-0.175, -0.125, -0.095), vec3(0.150, 0.165, 0.150));
+	float opening = egg(h, vec3(-0.175, -0.125, mix(-0.095, 0.0, frontal)), vec3(0.150, 0.165, mix(0.150, 0.185, frontal)));
 	cap = max(cap, -opening);
 	// Fringe: pointed locks that end at different heights above the eye.
 	for (int i = 0; i < 5; i++) {
-		float a = -0.35 + 0.42 * float(i);
+		float a = mix(-0.35, -0.84, frontal) + 0.42 * float(i);
 		vec3 out_way = vec3(-cos(a), 0.0, -sin(a));
 		float low = i % 2 == 0 ? -0.035 : 0.015;
 		cap = min(cap, tube(h, out_way * 0.150 + vec3(0.02, 0.13, 0.0), out_way * 0.222 + vec3(-0.012, low, 0.0), 0.052, 0.005));
@@ -68,9 +72,10 @@ float head_hair(vec3 h, float sway) {
 		float down = 0.055 * float(i);
 		cap = min(cap, tube(h, vec3(0.15, 0.04 - down, side), vec3(0.305 - 0.02 * float(i % 2), -0.02 - down * 1.5 + sway * 0.4, side * 1.2), 0.055, 0.003));
 	}
+	vec3 aside = vec3(0.10, 0.0, 0.115) * frontal;
 	// Locks hang in front of the face and before the near ear, with tips that flick out.
-	cap = smooth_min(cap, tube(h, vec3(-0.150, 0.07, 0.085), vec3(-0.200, -0.110 + sway * 0.4, 0.060), 0.060, 0.022), 0.02);
-	cap = min(cap, tube(h, vec3(-0.200, -0.110 + sway * 0.4, 0.060), vec3(-0.245, -0.175 + sway * 0.5, 0.050), 0.024, 0.004));
+	cap = smooth_min(cap, tube(h, vec3(-0.150, 0.07, 0.085) + aside, vec3(-0.200, -0.110 + sway * 0.4, 0.060) + aside, 0.060, 0.022), 0.02);
+	cap = min(cap, tube(h, vec3(-0.200, -0.110 + sway * 0.4, 0.060) + aside, vec3(-0.245, -0.175 + sway * 0.5, 0.050) + aside, 0.024, 0.004));
 	cap = smooth_min(cap, tube(h, vec3(0.020, 0.08, -0.180), vec3(0.015, -0.150 + sway * 0.4, -0.200), 0.055, 0.028), 0.02);
 	return min(cap, tube(h, vec3(0.015, -0.150 + sway * 0.4, -0.200), vec3(-0.035, -0.235 + sway * 0.5, -0.205), 0.030, 0.004));
 }

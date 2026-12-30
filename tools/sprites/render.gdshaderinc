@@ -12,6 +12,9 @@ uniform float hurt = 0.0;
 // Lifts the dark tones, for things that light shines through.
 uniform float softness = 0.0;
 
+// Draws which way each surface faces, as seen by the camera, instead of its color.
+uniform bool shows_normals = false;
+
 const int TONES = 6;
 
 vec3 to_model(vec3 v) {
@@ -90,6 +93,12 @@ vec4 draw(vec2 uv) {
 	}
 	vec3 p = origin + dir * t;
 	vec3 n = surface_normal(p);
+	if (shows_normals) {
+		vec3 seen = n;
+		seen.xz = turn(-yaw) * seen.xz;
+		seen.yz = turn(pitch) * seen.yz;
+		return vec4(seen * 0.5 + 0.5, 1.0);
+	}
 	vec3 l = normalize(to_model(light));
 	int id = int(hit.y + 0.5);
 	vec3 base = mix(base_color(id), vec3(1.0, 0.35, 0.3), hurt * 0.55);
