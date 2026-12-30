@@ -61,6 +61,27 @@ func test_the_gate_leads_into_cainta() -> void:
 	_main._show_title()
 
 
+func test_the_leader_ends_the_demo_and_the_walk_goes_on() -> void:
+	_main._start_journey()
+	_main.visit = Visit.new()
+	_main.visit.at = Town.LEADER.at + Vector3(-1.1, 0.0, 0.6)
+	_main.visit.kaito_at = _main.visit.at - RoadMap.APART
+	_main._show_town()
+	await wait_process_frames(3)
+	_press("ui_accept")
+	await _reach(Main.Stage.LEADER)
+	await _reach(Main.Stage.RESULT)
+	assert_eq(_shown_text().count(Main.THANKS), 1)
+	_press("ui_accept")
+	await _reach(Main.Stage.TOWN)
+	assert_almost_eq(_main.stroll.walker.position, Town.LEADER.at, Vector3.ONE * 1.5)
+	await wait_process_frames(3)
+	_press("ui_accept")
+	await wait_process_frames(3)
+	assert_true(_main.stroll.is_talking(), "the second time is an ordinary talk")
+	assert_eq(_stages.count(Main.Stage.LEADER), 1)
+
+
 func test_a_battle_on_the_road_returns_to_the_same_spot_with_full_health() -> void:
 	var before: Vector3 = await _get_ambushed()
 	assert_almost_eq(before, AMBUSH_AT, Vector3.ONE, "the spot is where she really walked")
@@ -196,6 +217,12 @@ func test_skip_and_menu_work_with_a_gamepad() -> void:
 	var east: InputEventJoypadButton = InputEventJoypadButton.new()
 	east.button_index = JOY_BUTTON_B
 	assert_true(InputMap.event_is_action(east, "ui_cancel"))
+
+
+func _shown_text() -> Array:
+	return _main.find_children("*", "Label", true, false).map(
+		func(label: Label) -> String: return label.text
+	)
 
 
 func _finish_battle(won: bool) -> void:

@@ -30,7 +30,7 @@ const BANANAS: Array[Vector3] = [
 ]
 ## Plants between the camera and the street, out of focus.
 const NEAR_PLANTS: Array[Vector3] = [
-	Vector3(-19.6, 0, 6.6), Vector3(-6.0, 0, 7.2), Vector3(6.1, 0, 7.4), Vector3(18.4, 0, 6.6)
+	Vector3(-19.6, 0, 6.6), Vector3(-6.0, 0, 7.2), Vector3(6.1, 0, 7.4), Vector3(24.4, 0, 6.4)
 ]
 const FERNS: Array[Vector3] = [
 	Vector3(-23.4, 0, -4.6),

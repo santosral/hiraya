@@ -4,12 +4,14 @@ extends Node
 
 signal stage_changed(stage: Stage)
 
-enum Stage { TITLE, CINEMATIC, BATTLE, ENDING, RESCUE, TRAIL, SKIRMISH, TOWN, ROOM, RESULT }
+enum Stage { TITLE, CINEMATIC, BATTLE, ENDING, RESCUE, TRAIL, SKIRMISH, TOWN, ROOM, LEADER, RESULT }
 
+const FILMS: Array[Stage] = [Stage.CINEMATIC, Stage.ENDING, Stage.RESCUE, Stage.LEADER]
 const QUIT_DELAY: float = 0.15
 const START: String = "Begin"
 const QUIT: String = "Quit"
 const RETRY: String = "Fight again"
+const WALK_ON: String = "Keep walking"
 const TO_TITLE: String = "Title screen"
 const THANKS: String = (
 	"This is the end of the demo. Amihan and Langit will return.\n"
@@ -47,7 +49,7 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if stage in [Stage.CINEMATIC, Stage.ENDING, Stage.RESCUE] and event.is_action_pressed("skip"):
+	if stage in FILMS and event.is_action_pressed("skip"):
 		get_viewport().set_input_as_handled()
 		cinematic.skip()
 	elif stroll != null and stroll.is_open() and event.is_action_pressed("menu"):
@@ -168,8 +170,17 @@ func _show_town() -> void:
 	_clear()
 	_screen.show_bars(false)
 	_screen.reveal(0.8)
-	_walk_through(Town.new(_camera, visit), Stage.TOWN)
-	stroll.door_used.connect(func(door: Door) -> void: _go_through(_show_room.bind(door.id)))
+	var town: Town = Town.new(_camera, visit)
+	town.leader_met.connect(_go_through.bind(_meet_leader))
+	_walk_through(town, Stage.TOWN)
+	town.door_used.connect(func(door: Door) -> void: _go_through(_show_room.bind(door.id)))
+
+
+## The story of the demo ends with this film.
+func _meet_leader() -> void:
+	_clear()
+	_play_film(Cinematic.CAINTA, _show_thanks)
+	_enter(Stage.LEADER)
 
 
 func _show_room(id: StringName) -> void:
@@ -209,7 +220,7 @@ func _end_skirmish(won: bool) -> void:
 
 
 func _show_thanks() -> void:
-	_show_result("Fin", THANKS, [TO_TITLE])
+	_show_result("Fin", THANKS, [WALK_ON, TO_TITLE])
 
 
 func _show_result(heading: String, message: String, choices: Array[String]) -> void:
@@ -231,6 +242,8 @@ func _on_picked(choice: String) -> void:
 			_start_cinematic()
 		RETRY:
 			_retry.call()
+		WALK_ON:
+			_go_through(_show_town)
 		TO_TITLE, PauseMenu.QUIT:
 			_show_title()
 		PauseMenu.RESUME:

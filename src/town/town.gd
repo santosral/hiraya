@@ -2,6 +2,9 @@ class_name Town
 extends Stroll
 ## Cainta. Nobody attacks here, because only the road knows about encounters.
 
+## Amihan speaks to the leader for the first time.
+signal leader_met
+
 const TALKS: Array[Talk] = [
 	preload("res://data/talks/cainta_guard.tres"),
 	preload("res://data/talks/cainta_gardener.tres"),
@@ -9,6 +12,8 @@ const TALKS: Array[Talk] = [
 	preload("res://data/talks/cainta_weaver.tres"),
 	preload("res://data/talks/cainta_child.tres"),
 ]
+
+const LEADER: Talk = preload("res://data/talks/cainta_datu.tres")
 
 var _visit: Visit
 
@@ -20,7 +25,7 @@ func _init(camera: CameraRig, visit: Visit) -> void:
 
 func _ready() -> void:
 	add_child(TownStage.new())
-	talks = TALKS
+	talks.assign(TALKS + [LEADER])
 	doors = TownMap.doors()
 	var walls: Walls = Walls.new()
 	for block: Rect2 in TownMap.blocks():
@@ -36,6 +41,15 @@ func _ready() -> void:
 func _physics_process(_delta: float) -> void:
 	_visit.at = walker.position
 	_visit.kaito_at = follower.position
+
+
+func _begin_talk(talk: Talk) -> void:
+	if talk != LEADER or _visit.has_met_leader:
+		super(talk)
+		return
+	_visit.has_met_leader = true
+	_leave()
+	leader_met.emit()
 
 
 func _aim() -> void:

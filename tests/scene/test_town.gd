@@ -13,6 +13,8 @@ func before_each() -> void:
 	var camera: CameraRig = CameraRig.new()
 	add_child_autofree(camera)
 	_visit = Visit.new()
+	# The first talk with the leader is a film, which belongs to Main.
+	_visit.has_met_leader = true
 	_town = Town.new(camera, _visit)
 	add_child_autofree(_town)
 	await wait_physics_frames(2)

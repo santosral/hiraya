@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Talk" format=3]
+
+[ext_resource type="Script" path="res://src/road/talk.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+sprite = "datu"
+at = Vector3(21.6, 0, -1.2)
+faces = -1.0
+lines = PackedStringArray("Datu Banaag: The river is quiet this morning. Sit with it a while.", "Amihan: The stone is warmer here. I think Langit likes your town.", "Datu Banaag: Then Cainta has a dragon for a guest. Let it sleep as long as it likes.")
