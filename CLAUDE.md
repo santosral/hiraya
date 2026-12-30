@@ -67,7 +67,7 @@ Headless Godot renders nothing, so screenshots and `--write-movie` need a window
 - Conventional Commits, title only: `feat: add turn order queue`. No scope, body or co-author.
 - One behavior per commit, tests included. Keep it as small as it can be while `verify` still passes.
 - Commit refactors, formatting and dependency changes separately from behavior.
-- Git hooks reject bad titles and commits over 200 hand-written lines. Split the commit; do not use `--no-verify`.
+- Git hooks reject bad titles, commits over 200 hand-written lines, unformatted scripts, and commits that need a file you did not add. Fix or split the commit; do not use `--no-verify`.
 
 ## Decisions and errors
 

@@ -1,2 +1,2 @@
 #!/bin/sh
-exec .venv/Scripts/python.exe tools/check_commit_size.py
+.venv/Scripts/python.exe tools/check_commit_size.py && exec .venv/Scripts/python.exe tools/check_commit_alone.py
