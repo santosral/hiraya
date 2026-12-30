@@ -54,6 +54,19 @@ func test_nobody_walks_through_water_or_houses() -> void:
 	assert_eq(wrong, [] as Array[Vector2])
 
 
+func test_the_near_leaves_never_cover_her() -> void:
+	assert_gt(_town.leaves.size(), 3)
+	for leaf: SpriteActor in _town.leaves:
+		for z: float in [TownMap.NEAR - 0.4, 1.1, -3.5]:
+			_town.walker.position = Vector3(leaf.position.x, 0.0, z)
+			_town._seen = _town.walker.position
+			_town._aim()
+			var top: float = leaf.get_aabb().end.y
+			var tip: Vector2 = _town._camera.unproject_position(leaf.position + Vector3.UP * top)
+			var feet: Vector2 = _town._camera.unproject_position(_town.walker.position)
+			assert_gt(tip.y, feet.y, str(_town.walker.position))
+
+
 func test_the_town_has_its_own_music() -> void:
 	assert_eq(Audio.current_music, "cainta")
 	var room: Room = Room.new(_town._camera, &"smithy")

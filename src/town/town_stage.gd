@@ -28,10 +28,6 @@ const BANANAS: Array[Vector3] = [
 	Vector3(17.4, 0, -7.6),
 	Vector3(24.6, 0, -7.2),
 ]
-## Plants between the camera and the street, out of focus.
-const NEAR_PLANTS: Array[Vector3] = [
-	Vector3(-19.6, 0, 6.6), Vector3(-6.0, 0, 7.2), Vector3(6.1, 0, 7.4), Vector3(24.4, 0, 6.4)
-]
 const FERNS: Array[Vector3] = [
 	Vector3(-23.4, 0, -4.6),
 	Vector3(-17.0, 0, -4.6),
@@ -156,8 +152,6 @@ func _add_plants() -> void:
 		_add_plant("palm", spot, 1.0, int(spot.x))
 	for spot: Vector3 in BANANAS:
 		_add_plant("banana", spot, 1.15, int(spot.x))
-	for spot: Vector3 in NEAR_PLANTS:
-		_add_plant("banana", spot, 1.5, int(spot.x))
 	for spot: Vector3 in FERNS:
 		_add_plant("fern", spot, 1.0, int(spot.x))
 	for spot: Vector3 in HENS:
