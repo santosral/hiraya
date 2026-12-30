@@ -25,16 +25,16 @@ func _render_sprite(sprite_name: String, sprite: Dictionary, output: String) -> 
 	add_child(viewport)
 	var rect: ColorRect = ColorRect.new()
 	rect.size = viewport.size
-	var material: ShaderMaterial = ShaderMaterial.new()
-	material.shader = load("res://%s.gdshader" % sprite["shader"])
-	material.set_shader_parameter("target_size", Vector2(size))
-	rect.material = material
 	viewport.add_child(rect)
-	_apply(material, sprite.get("params", {}), 0.0)
 	var animations: Dictionary = sprite["animations"]
 	for animation: String in animations:
 		var data: Dictionary = animations[animation]
 		var count: int = data["frames"]
+		# A new one each time, or settings of the last animation would leak into this one.
+		var material: ShaderMaterial = ShaderMaterial.new()
+		material.shader = load("res://%s.gdshader" % sprite["shader"])
+		material.set_shader_parameter("target_size", Vector2(size))
+		rect.material = material
 		_apply(material, sprite.get("params", {}), 0.0)
 		for index: int in count:
 			# A looping animation must not repeat its first frame at the end.
