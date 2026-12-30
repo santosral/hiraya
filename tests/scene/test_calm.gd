@@ -52,6 +52,10 @@ func test_no_battle_indoors_and_every_door_leads_back() -> void:
 		await _open(Main.Stage.ROOM)
 		await _pace(FAR, 1.5)
 		assert_eq(_stages, [Main.Stage.ROOM] as Array[Main.Stage], door.id)
+		await wait_physics_frames(60)
+		var kaito: Follower = _main.stroll.follower
+		assert_true(kaito.is_visible_in_tree(), "Kaito in %s" % door.id)
+		assert_lt(kaito.position.distance_to(_main.stroll.walker.position), 1.6, door.id)
 		_put(_main.stroll.doors[0].at)
 		await wait_process_frames(3)
 		await _open(Main.Stage.TOWN)

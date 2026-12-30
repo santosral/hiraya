@@ -101,7 +101,7 @@ func _put(at: Vector3) -> void:
 
 
 func test_at_least_five_people_talk_and_say_all_their_lines() -> void:
-	assert_gte(_town.talks.size(), 5)
+	assert_gte(Town.TALKS.size() + Room.TALKS.size(), 5, "besides the leader")
 	for talk: Talk in _town.talks:
 		assert_gte(talk.lines.size(), 2, talk.sprite)
 		_put(talk.at + Vector3(-1.1, 0.0, 0.7))
@@ -117,11 +117,32 @@ func test_at_least_five_people_talk_and_say_all_their_lines() -> void:
 
 ## Whoever is told about a task or a way out will look for it.
 func test_nobody_promises_what_the_town_does_not_have() -> void:
-	assert_gte(_town.talks.size(), 5)
-	for talk: Talk in _town.talks:
-		for line: String in talk.lines:
-			for word: String in ["quest", "reward", "find my", "bring me", "come back", "for sale"]:
-				assert_false(line.to_lower().contains(word), line)
+	var said: Array[String] = [Main.THANKS]
+	for talk: Talk in _town.talks + Room.TALKS.values():
+		said.append_array(talk.lines)
+	for id: String in VoiceLines.ids():
+		if id.begins_with("cainta_"):
+			said.append(VoiceLines.text(id))
+	assert_gt(said.size(), 25)
+	for line: String in said:
+		for word: String in ["quest", "reward", "find my", "bring me", "come back", "for sale"]:
+			assert_false(line.to_lower().contains(word), line)
+
+
+func test_only_the_two_houses_open() -> void:
+	var houses: Array = TownMap.doors().map(func(door: Door) -> String: return door.prompt)
+	assert_eq(houses, ["Enter the guest house", "Enter the smithy"])
+	watch_signals(_town)
+	for x: float in range(int(TownMap.WEST), int(TownMap.EAST) + 1):
+		for z: float in [-4.0, -2.4, -0.8, 1.2, 3.0]:
+			_town.walker.position = Vector3(x, 0.0, z)
+			assert_has(houses + ["", "Talk"], _town._prompt(), str(_town.walker.position))
+	for x: float in [TownMap.WEST + 0.5, TownMap.EAST - 0.5]:
+		_put(Vector3(x, 0.0, 1.2))
+		await wait_process_frames(3)
+		assert_eq(_town.hud.prompt_text(), "", "at the end of the street")
+		await _accept()
+		assert_signal_not_emitted(_town, "door_used")
 
 
 func _hold(actions: Array, frames: int) -> void:
