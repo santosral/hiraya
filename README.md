@@ -15,13 +15,13 @@ The characters and the story are invented. The people and places borrow names fr
 1. The opening film and the duel on the beach
 2. The rescue
 3. The road to Cainta, with random battles
-4. The town of Cainta (in progress)
+4. The town of Cainta
 
 It takes about 15 minutes. All voices have subtitles.
 
 | Action | Keyboard | Gamepad |
 |---|---|---|
-| Walk | Arrow keys or WASD | D-pad |
+| Walk | Arrow keys or WASD | Left stick or D-pad |
 | Choose, talk, open a door | Enter or Space | A |
 | Go back | Escape | B |
 | Pause, skip a film | Escape | Start |
