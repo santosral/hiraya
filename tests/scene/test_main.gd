@@ -1,6 +1,8 @@
 extends GutTest
 ## Walks through the whole game with real input events.
 
+const AMBUSH_AT: Vector3 = Vector3(43.0, 0.0, 1.0)
+
 var _main: Main
 var _stages: Array[Main.Stage] = []
 
@@ -39,6 +41,16 @@ func test_winning_leads_to_the_road_and_never_back_to_the_title() -> void:
 	)
 
 
+func test_the_rescue_and_the_camp_can_be_skipped() -> void:
+	_main._start_rescue()
+	await wait_process_frames(3)
+	_press("skip")
+	# The film needs over a minute by itself.
+	await wait_until(func() -> bool: return _main.stage == Main.Stage.TRAIL, 8.0)
+	assert_eq(_stages, [Main.Stage.RESCUE, Main.Stage.TRAIL])
+	assert_false(Audio.is_speaking(), "no line of the film goes on over the road")
+
+
 func test_the_gate_ends_the_demo_for_now() -> void:
 	_main._start_journey()
 	_main.road.walker.position = RoadMap.GATE
@@ -51,6 +63,10 @@ func test_the_gate_ends_the_demo_for_now() -> void:
 
 func test_a_battle_on_the_road_returns_to_the_same_spot_with_full_health() -> void:
 	var before: Vector3 = await _get_ambushed()
+	assert_almost_eq(before, AMBUSH_AT, Vector3.ONE, "the spot is where she really walked")
+	for hero: Combatant in _main.battle.state.living(true):
+		hero.hp = 50
+		hero.mp = 0
 	BattleDriver.finish(_main.battle, true)
 	await _reach(Main.Stage.TRAIL)
 	assert_almost_eq(_main.road.walker.position, before, Vector3.ONE * 0.01)
@@ -196,7 +212,7 @@ func _finish_battle(won: bool) -> void:
 func _get_ambushed() -> Vector3:
 	if _main.stage != Main.Stage.TRAIL:
 		_main._start_journey()
-	_main.road.walker.position = Vector3(43.0, 0.0, 1.0)
+	_main.road.walker.position = AMBUSH_AT
 	_main.journey.encounters.walk(500.0, false)
 	Input.action_press(&"walk_right")
 	await _reach(Main.Stage.SKIRMISH)
