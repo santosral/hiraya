@@ -8,6 +8,13 @@ Failures worth learning from, newest first. Raw failures are in `artifacts/error
 - **guarded:** a check, pin or hook now prevents or catches it
 - **documented:** written down, because a guard is not worth it
 
+## 2026-12-31: A command would have run web text as code
+
+- **Error:** a search for other projects ended in `| . /dev/stdin`, which runs the search results as shell commands
+- **Cause:** a slip while joining several commands into one.
+- **Fix:** Claude Code's permission check blocked it before it ran. The pages were read with the web tools instead.
+- **Status:** documented. Never send downloaded text to a shell or an interpreter; save it, or read it with a web tool.
+
 ## 2026-12-30: The bot's tour of Cainta failed on slow frames
 
 - **Error:** `test_town_tour.gd` missed the innkeeper in 2 of 6 runs while the computer was busy
