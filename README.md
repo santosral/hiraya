@@ -89,7 +89,7 @@ The game is written in GDScript, and Python only runs the tools. To make new ass
 | `tools/` | Checks, the playtest, and the makers of sprites, sounds and voices |
 | `docs/` | Specs, decisions, reviews, lore and the error log |
 
-Start with [the spec of the current chapter](docs/specs/road-to-cainta.md). [CLAUDE.md](CLAUDE.md) holds the rules for code, commits and assets, and people follow them too.
+Start with [the spec of the current chapter](docs/specs/road-to-cainta.md). [The workflow](docs/workflow.md) shows how a change gets from idea to game. [CLAUDE.md](CLAUDE.md) holds the rules for code, commits and assets, and people follow them too.
 
 ## Status
 
